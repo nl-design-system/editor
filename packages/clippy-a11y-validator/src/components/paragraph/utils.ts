@@ -151,8 +151,12 @@ export const replaceWithHeading = (paragraph: HTMLElement, level: number): void 
   changeTagName(paragraph, `h${level}`);
 };
 
-export const convertToHeadingCorrections = (context: ValidationContext): ElementValidationCorrectionList =>
+export const convertToHeadingCorrections = (
+  context: ValidationContext,
+  solutionId?: string,
+): ElementValidationCorrectionList =>
   headingLevelOptions(context).map((level) => ({
     execute: (paragraph) => () => replaceWithHeading(paragraph, level),
     label: { en: `Convert to heading level ${level}`, nl: `Omzetten naar kopniveau ${level}` },
+    solutionId,
   }));

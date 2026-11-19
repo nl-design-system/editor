@@ -13,7 +13,7 @@ export const resemblesHeading: ValidationCondition = (paragraph) =>
 
 export const paragraphShouldNotResembleHeading = defineValidation({
   condition: not(resemblesHeading),
-  corrections: (_paragraph, context) => convertToHeadingCorrections(context),
+  corrections: (_paragraph, context) => convertToHeadingCorrections(context, '89e584a4-f1a9-4a55-a785-e68494af52a7'),
   documentationId: 'eaff75d3-c9ae-4a03-81b0-05050d7d8b5a',
   messages,
   rule: paragraphValidationRules.PARAGRAPH_SHOULD_NOT_RESEMBLE_HEADING,
