@@ -28,10 +28,6 @@ const correctionList = (
   context: ValidationContext,
 ) => (typeof corrections === 'function' ? corrections(element, context) : corrections);
 
-/** A correction's solution id, filled in from the payload. Absent when the rule names none. */
-const solutionIdFor = (solutionId: string | undefined, payload: ViolationPayload | undefined) =>
-  solutionId === undefined ? {} : { solutionId: replaceTextPlaceholders(solutionId, payload) };
-
 /**
  * Runs one validation against one element, producing the parts of a violation that depend on that
  * element. `undefined` when the element satisfies the validation.
@@ -52,7 +48,7 @@ const validateElement = (
       corrections: correctionList(corrections, element, context)?.map(({ execute, label, solutionId }) => ({
         execute: execute(element, context),
         ...localisedLabel(label, locales, elementPayload),
-        ...solutionIdFor(solutionId, elementPayload),
+        ...(solutionId === undefined ? {} : { solutionId }),
       })),
       focus: focus?.(element),
       payload: elementPayload,
@@ -68,7 +64,7 @@ const validateElement = (
     corrections: correctionList(corrections, element, context)?.map(({ execute, label, solutionId }) => ({
       execute: execute(element, context),
       ...localisedLabel(label, locales, documentPayload),
-      ...solutionIdFor(solutionId, documentPayload),
+      ...(solutionId === undefined ? {} : { solutionId }),
     })),
     focus: focus?.(element, context),
     payload: documentPayload,
