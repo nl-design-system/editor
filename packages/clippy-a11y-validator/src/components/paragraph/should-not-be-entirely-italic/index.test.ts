@@ -25,7 +25,10 @@ describe('paragraphShouldNotBeEntirelyItalic', () => {
         },
       ],
       element: fragment.querySelector('p'),
-      messages: getDocumentationComponentRuleById(paragraphShouldNotBeEntirelyItalic.documentationId),
+      messages: getDocumentationComponentRuleById(paragraphShouldNotBeEntirelyItalic.documentationId, [
+        'c105953a-7124-421c-b4ce-1999ffe1793f',
+        '77bb06bc-47df-4d55-9902-48f641399160',
+      ]),
       rule: 'PARAGRAPH_SHOULD_NOT_BE_ENTIRELY_ITALIC',
       scope: 'element',
       severity: 'warning',
