@@ -264,7 +264,6 @@ export class ClippyHub {
   /** The correction runs right after this event, so validation is scheduled rather than run now. */
   readonly #handleCorrection = (event: Event): void => {
     if ((event as CorrectValidationIssueEvent).detail?.identifier !== this.#identifier) return;
-    if (this.drawer) this.drawer.open = false;
     this.scheduleValidation();
   };
 

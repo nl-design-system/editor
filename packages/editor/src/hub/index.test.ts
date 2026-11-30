@@ -478,7 +478,7 @@ describe('ClippyHub drawer session', () => {
     ]);
   });
 
-  it('closes its drawer when a validation issue is corrected', async () => {
+  it('keeps its drawer open when a validation issue is corrected', async () => {
     hub = new ClippyHub({ identifier: IDENTIFIER, target });
     openValidations();
     await expect.poll(() => hub?.drawer?.open).toBe(true);
@@ -487,7 +487,7 @@ describe('ClippyHub drawer session', () => {
       new CustomEvent(CustomEvents.CORRECT_VALIDATION_ISSUE, { detail: { identifier: IDENTIFIER } }),
     );
 
-    expect(hub.drawer!.open).toBe(false);
+    expect(hub.drawer!.open).toBe(true);
   });
 
   it('scrolls a focused violation into view by default, without highlighting it', async () => {
