@@ -171,8 +171,8 @@ importers:
         specifier: 0.12.2
         version: 0.12.2
       '@nl-design-system-community/clippy-components':
-        specifier: 3.10.1
-        version: 3.10.1
+        specifier: 3.11.2
+        version: 3.11.2
       lit:
         specifier: 3.3.3
         version: 3.3.3
@@ -312,8 +312,8 @@ importers:
         specifier: workspace:*
         version: link:../clippy-alt-text-wizard
       '@nl-design-system-community/clippy-components':
-        specifier: 3.10.1
-        version: 3.10.1
+        specifier: 3.11.2
+        version: 3.11.2
       '@tabler/icons':
         specifier: 3.50.0
         version: 3.50.0
@@ -565,8 +565,8 @@ importers:
         specifier: workspace:*
         version: link:../clippy-alt-text-wizard
       '@nl-design-system-community/clippy-components':
-        specifier: 3.10.1
-        version: 3.10.1
+        specifier: 3.11.2
+        version: 3.11.2
       '@nl-design-system-community/drupal-ckeditor-plugin':
         specifier: workspace:*
         version: link:../drupal-ckeditor-plugin/dist/clippy
@@ -2203,11 +2203,11 @@ packages:
   '@nl-design-system-candidate/skip-link-tokens@1.0.4':
     resolution: {integrity: sha512-MD1+m55nRqkj2eATcBNOLE8N5jWfvjJg2ax+POX8zXm49wJcBGTS6B/kK4kzIPbMuivYnxVtNlmA+Cz/upFBZA==}
 
-  '@nl-design-system-community/clippy-components@3.10.1':
-    resolution: {integrity: sha512-Y7+JZ4kOaw2Ex9IbtnGfuiD2malApWGoC/oDCXv4P4fT2s1M1v4DNCnlzXi07sgrIVOi/cTfRr7F0uYYicik2g==}
+  '@nl-design-system-community/clippy-components@3.11.2':
+    resolution: {integrity: sha512-Rv+5vS8QudlMu+QkRg2w1AoTp8wbCC4F4n3sCEd8kn17ETKKc7ZMHKGLihg4/8aZfTuXWkZRcz2AcKydbU9Y9w==}
 
-  '@nl-design-system-community/design-tokens-schema@2.8.0':
-    resolution: {integrity: sha512-7PwDw4Kmb8ohV2IbtcRp8E5AyVUqgBcxtpW7Dz0i9Uc6srUxnQqbBGeJBIim5wnv1ENZQk+fVga3ZVPIPyxzZg==}
+  '@nl-design-system-community/design-tokens-schema@2.8.1':
+    resolution: {integrity: sha512-aw7TrS37NGRITm03kyGSswpQpiboI+GEjkyUt/A8eoQgs6oKSg5n0YNxjGMx6CFfw/UIt66U3B+cVZJJ49CRCg==}
 
   '@nl-design-system-community/documentation-components@1.0.0':
     resolution: {integrity: sha512-p0VrtsHLqn+dE64nsi5Q9o4q8ILOfdMrxWxnUe2/1gJL/hCWGwyjk3TKCq/flG/f8dlp/69FPlX8+qp1JgNcGA==}
@@ -9890,7 +9890,7 @@ snapshots:
 
   '@nl-design-system-candidate/skip-link-tokens@1.0.4': {}
 
-  '@nl-design-system-community/clippy-components@3.10.1':
+  '@nl-design-system-community/clippy-components@3.11.2':
     dependencies:
       '@amsterdam/design-system-css': 4.5.0
       '@gemeente-denhaag/iconbutton': 3.2.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -9913,7 +9913,7 @@ snapshots:
       '@nl-design-system-candidate/paragraph-css': 3.0.0
       '@nl-design-system-candidate/paragraph-tokens': 1.1.3
       '@nl-design-system-candidate/skip-link-tokens': 1.0.4
-      '@nl-design-system-community/design-tokens-schema': 2.8.0
+      '@nl-design-system-community/design-tokens-schema': 2.8.1
       '@nl-design-system-community/ma-navigation-bar-css': 0.0.1
       '@projectwallace/css-parser': 0.19.3
       '@tabler/icons': 3.50.0
@@ -9931,6 +9931,7 @@ snapshots:
       colorjs.io: 0.7.1
       debounce: 3.0.0
       dequal: 2.0.3
+      dlv: 1.1.3
       lit: 3.3.3
       memoize: 11.0.0
       react: 19.3.1
@@ -9940,7 +9941,7 @@ snapshots:
       - '@amsterdam/design-system-assets'
       - '@amsterdam/design-system-tokens'
 
-  '@nl-design-system-community/design-tokens-schema@2.8.0':
+  '@nl-design-system-community/design-tokens-schema@2.8.1':
     dependencies:
       '@nl-design-system-candidate/button-tokens': 1.0.0
       '@nl-design-system-candidate/code-block-tokens': 2.0.3
