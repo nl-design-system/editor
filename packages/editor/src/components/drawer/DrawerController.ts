@@ -1,4 +1,5 @@
 import type { ReactiveController, ReactiveControllerHost } from 'lit';
+import { BODY_SCROLL, pageStyles } from './page-styles';
 
 type DrawerHost = ReactiveControllerHost & HTMLElement & { open: boolean; updateComplete: Promise<boolean> };
 
@@ -18,6 +19,15 @@ const elementAtCentre = (): Element | null => {
   return element && ![...openHosts].some((host) => host.contains(element)) ? element : null;
 };
 
+const pageScroller = (): Element =>
+  document.documentElement.hasAttribute(BODY_SCROLL) ? document.body : document.documentElement;
+
+const adoptPageStyles = () => {
+  if (!document.adoptedStyleSheets.includes(pageStyles)) {
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, pageStyles];
+  }
+};
+
 const updatePageWidth = () => {
   const [openHost] = openHosts;
   const root = document.documentElement;
@@ -27,22 +37,27 @@ const updatePageWidth = () => {
   if (style.marginInlineEnd === margin) return;
   const anchor = elementAtCentre();
   const before = anchor?.getBoundingClientRect().top ?? 0;
+  const { scrollTop: previousScrollTop } = pageScroller();
   if (margin) {
+    adoptPageStyles();
     style.marginInlineEnd = margin;
     style.maxInlineSize = `calc(100% - ${margin})`;
+    root.setAttribute(BODY_SCROLL, '');
   } else {
     style.removeProperty('margin-inline-end');
     style.removeProperty('max-inline-size');
+    root.removeAttribute(BODY_SCROLL);
   }
-  const shift = anchor ? anchor.getBoundingClientRect().top - before : 0;
-  if (shift) globalThis.scrollBy({ behavior: 'instant', top: shift });
+  const scroller = pageScroller();
+  const top = anchor ? scroller.scrollTop + anchor.getBoundingClientRect().top - before : previousScrollTop;
+  scroller.scrollTo({ behavior: 'instant', top });
 };
 
 /**
- * Docking of a `clippy-sidebar`: narrows the page by the width of the open drawer while keeping
- * the text at the centre of the viewport in place, keeps scrolling over it away from the page,
- * and keeps one drawer open per page. Fires a `toggle` event (a `ToggleEvent`) on the host once
- * it shows a change of its open state.
+ * Docking of a `clippy-sidebar`: narrows the page by the width of the open drawer and scrolls it in
+ * `<body>` while keeping the text at the centre of the viewport in place, keeps scrolling over it
+ * away from the page, and keeps one drawer open per page. Fires a `toggle` event (a `ToggleEvent`)
+ * on the host once it shows a change of its open state.
  */
 export class DrawerController implements ReactiveController {
   readonly #host: DrawerHost;
