@@ -64,6 +64,8 @@ export default css`
     min-block-size: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--basis-color-action-1-border-default) var(--basis-color-action-1-bg-default);
     padding-inline: var(--basis-space-inline-xl);
     padding-block-end: var(--basis-space-block-xl);
   }

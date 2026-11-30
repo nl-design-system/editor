@@ -16,6 +16,7 @@ pageStyles.replaceSync(`
       min-block-size: 0;
       overflow-y: auto;
       scroll-padding: inherit;
+      scrollbar-width: inherit;
     }
   }
 `);
