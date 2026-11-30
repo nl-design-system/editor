@@ -103,6 +103,19 @@ describe('<clippy-sidebar>', () => {
     expect(document.documentElement.style.marginInlineEnd).toBe('');
   });
 
+  it('shows a thin scrollbar in the brand colours of the drawer', async () => {
+    const drawer = createDrawer();
+    drawer.style.setProperty('--basis-color-action-1-border-default', 'rgb(128, 61, 149)');
+    drawer.style.setProperty('--basis-color-action-1-bg-default', 'rgb(246, 238, 249)');
+    drawer.open = true;
+    document.body.replaceChildren(drawer);
+    await drawer.updateComplete;
+
+    const { scrollbarColor, scrollbarWidth } = getComputedStyle(part(drawer, 'body'));
+    expect(scrollbarColor).toBe('rgb(128, 61, 149) rgb(246, 238, 249)');
+    expect(scrollbarWidth).toBe('thin');
+  });
+
   describe('on a long page scrolled to the middle', () => {
     const sentence = 'Een lange zin die bij een smallere pagina over meer regels wordt verdeeld. ';
 
@@ -180,6 +193,15 @@ describe('<clippy-sidebar>', () => {
         document.body.getBoundingClientRect().top + 100 - scrollTop,
         0,
       );
+    });
+
+    it('keeps the scrollbar style of the page while the body scrolls it', async () => {
+      Object.assign(document.documentElement.style, { scrollbarColor: 'red blue', scrollbarWidth: 'thin' });
+      await openDrawer();
+
+      const { scrollbarColor, scrollbarWidth } = getComputedStyle(document.body);
+      expect(scrollbarColor).toBe('rgb(255, 0, 0) rgb(0, 0, 255)');
+      expect(scrollbarWidth).toBe('thin');
     });
 
     it('keeps the scroll padding of the page while the body scrolls it', async () => {
