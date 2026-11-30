@@ -1,0 +1,177 @@
+---
+import iconChevronLeft from '@tabler/icons/outline/chevron-left.svg?raw';
+---
+
+<html lang="en" dir="ltr" class="ma-theme clippy-theme utrecht-root">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preview - Clippy Editor - NL Design System</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      import '@fontsource/fira-sans/400.css';
+      import '@fontsource/fira-sans/700.css';
+      import '@fontsource/source-sans-pro/400.css';
+      import '@fontsource/source-sans-pro/700.css';
+      import '@nl-design-system-community/ma-design-tokens/dist/theme.css';
+      import '@utrecht/design-tokens/dist/theme.css';
+      import '@utrecht/component-library-css/dist/index.css';
+      import '@nl-design-system-community/editor/theme.css';
+      import '@nl-design-system-candidate/button-css/button.css';
+      import { PageReview } from '@nl-design-system-community/editor/page-review';
+
+      const mount = document.querySelector<HTMLElement>('.preview-header__review');
+      if (mount) {
+        PageReview.mount({ mount });
+      }
+    </script>
+  </head>
+  <body class="utrecht-body">
+    <header class="preview-header">
+      <a class="preview-header__back nl-button nl-button--subtle" href="/en/demo">
+        <span class="preview-header__icon" aria-hidden="true">
+          <Fragment set:html={iconChevronLeft} />
+        </span>
+        <span class="nl-button__label">Back to editor</span>
+      </a>
+      <div class="preview-header__review"></div>
+    </header>
+
+    <main class="preview-content" data-clippy-demo>
+      <h1>Example page</h1>
+      <p>
+        Among the cities that <strong>have</strong>
+        <em>long</em> adorned the
+        <strong>
+          <em>comital</em>
+        </strong>{' '}
+        crown of Holland like so many precious gems, and whose power and wealth provided a firm support for the
+        authority of the Count, Haarlem, as is well known, was one of the most important.
+      </p>
+
+      <h3>Location and trade</h3>
+      <p>
+        Built on the banks of a river of which it made use as two arms to reach, on the one side, the Haarlemmermeer and
+        the surrounding lands, and on the other the IJ, and through the IJ, the Zuiderzee, it had already early taken
+        advantage of this favourable position to <a href="https://example.com">conduct a trade</a>.
+      </p>
+
+      <h3>Merchant shipping</h3>
+      <p>
+        Merchant shipping flourished and many ships sailed out to <a href="https://example.com">distant shores</a>. The
+        city grew and its inhabitants became prosperous.
+      </p>
+
+      <h4>That is not allowed</h4>
+      <p>
+        This is an example of an incorrect heading structure: heading 3 is followed here by a heading 4, while heading 3
+        has not yet been closed. This gives a validation error in the margin.
+      </p>
+
+      <h2>Images</h2>
+      <img alt="Example image 800×400 pixels" src="https://placehold.co/800x400" />
+
+      <h2>Lists</h2>
+
+      <h3>Correct list</h3>
+      <ul>
+        <li>First item</li>
+        <li>Second item</li>
+        <li>Third item</li>
+      </ul>
+
+      <h3>Incorrect numbered list</h3>
+      <p>
+        1 - First item
+        <br />2 - Second item
+        <br />3 - Third item
+      </p>
+
+      <h2></h2>
+
+      <h2>Table</h2>
+      <table>
+        <tbody>
+          <tr>
+            <th>Name</th>
+            <th colspan="3">Description</th>
+          </tr>
+          <tr>
+            <td>Row 1, cell 1</td>
+            <td>Row 1, cell 2</td>
+            <td>Row 1, cell 3</td>
+            <td>Row 1, cell 4</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Description list</h2>
+      <dl>
+        <dt>Accessibility</dt>
+        <dd>Designing and developing products so that people with disabilities can use them.</dd>
+        <dt>WCAG</dt>
+        <dd>Web Content Accessibility Guidelines — international guidelines for accessible web content.</dd>
+      </dl>
+      <p>
+        <a href="https://example.com">A link</a> at the very bottom
+      </p>
+
+      <h2>Language choices</h2>
+      <p>
+        This document also contains fragments in other languages. Use the "Language choices" overview to quickly
+        navigate to a specific language fragment.
+      </p>
+      <p lang="de">
+        Dieser Absatz ist auf Deutsch geschrieben und zeigt, wie ein Sprachwechsel im Dokument dargestellt wird.
+      </p>
+      <p>Back to the document language, English.</p>
+      <p lang="fr">
+        Ce paragraphe est rédigé en français et illustre comment un changement de langue apparaît dans le document.
+      </p>
+      <p>This paragraph has no language attribute and therefore falls back to the document language (English).</p>
+      <p lang="ar" dir="rtl">
+        هذه الفقرة باللغة العربية وتتدفق من اليمين إلى اليسار.
+      </p>
+    </main>
+
+    <style>
+      .preview-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin-inline: auto;
+        padding-inline: var(--basis-space-inline-xl, 1.5rem);
+        padding-block: var(--basis-space-block-md, 1rem);
+      }
+
+      .preview-header__back {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--basis-space-inline-sm, 0.5rem);
+      }
+
+      .preview-header__icon {
+        display: inline-flex;
+      }
+
+      .preview-header__icon :global(svg) {
+        inline-size: 1.25em;
+        block-size: 1.25em;
+      }
+
+      .preview-content {
+        min-inline-size: 0;
+        max-width: 1200px;
+        margin-inline: auto;
+        padding-inline: var(--basis-space-inline-xl, 1.5rem);
+        padding-block: var(--basis-space-block-xl, 1.5rem);
+      }
+
+      .preview-content :global(img) {
+        max-width: 100%;
+        height: auto;
+      }
+    </style>
+  </body>
+</html>
