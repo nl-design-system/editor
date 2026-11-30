@@ -48,7 +48,7 @@ export interface ClippyHubOptions {
    */
   ignores?: string;
   adaptViolations?: (violationsMap: ViolationsMap) => ViolationsMap;
-  /** Shows the violation of a focused drawer item. Defaults to scrolling it into view. */
+  /** Shows the violation of a focused drawer item. Defaults to putting the caret in it and scrolling it into view. */
   focusViolation?: (violation: Violation) => void;
   validations?: readonly Validation[];
 }
@@ -57,7 +57,8 @@ const DEFAULT_IGNORES = '[data-clippy-ignore]';
 
 const identifiers = new Set<string>();
 
-const scrollIntoView = ({ element }: Violation): void => {
+const showViolation = ({ element }: Violation): void => {
+  element.ownerDocument.defaultView?.getSelection()?.collapse(element, 0);
   element.scrollIntoView({ behavior: 'smooth', block: 'center' });
 };
 
@@ -95,7 +96,7 @@ export class ClippyHub {
     adaptViolations = (violationsMap) => violationsMap,
     colorSchemeElement,
     createDrawer = true,
-    focusViolation = scrollIntoView,
+    focusViolation = showViolation,
     identifier,
     ignores,
     target,

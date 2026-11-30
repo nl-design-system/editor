@@ -156,4 +156,21 @@ describe('ClippyPlugin', () => {
     instance.execute('redo');
     expect(instance.getData()).toBe('<h1>Eerste</h1><h2>Tweede</h2><p>Tekst</p>');
   });
+
+  it('puts the caret in an empty paragraph it focuses, not at the end of the one before', async () => {
+    const instance = await createEditor('<p>Eerste</p><p></p><p>Derde</p>');
+    const plugin = instance.plugins.get(ClippyPlugin) as unknown as {
+      _focusViolation: (violation: Violation) => void;
+    };
+    const emptyParagraph = instance.ui.getEditableElement()!.children[1]!;
+    const range = document.createRange();
+    range.selectNode(emptyParagraph);
+    range.collapse(true);
+
+    plugin._focusViolation({ element: emptyParagraph, range } as Violation);
+
+    const position = instance.model.document.selection.getFirstPosition();
+    expect(position?.parent).toBe(instance.model.document.getRoot()!.getChild(1));
+    expect(position?.offset).toBe(0);
+  });
 });
