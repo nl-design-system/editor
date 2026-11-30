@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import './index';
 import type { Drawer } from './index';
+import { BODY_SCROLL } from './page-styles';
 
 const createDrawer = (children = '<h3 slot="header">Titel</h3><p>Inhoud</p>'): Drawer => {
   const drawer = document.createElement('clippy-sidebar');
@@ -105,6 +106,9 @@ describe('<clippy-sidebar>', () => {
   describe('on a long page scrolled to the middle', () => {
     const sentence = 'Een lange zin die bij een smallere pagina over meer regels wordt verdeeld. ';
 
+    const pageScroller = () =>
+      document.documentElement.hasAttribute(BODY_SCROLL) ? document.body : document.documentElement;
+
     const scrollParagraphToCentre = (): HTMLParagraphElement => {
       const paragraphs = Array.from({ length: 60 }, () =>
         Object.assign(document.createElement('p'), { textContent: sentence.repeat(12) }),
@@ -115,13 +119,74 @@ describe('<clippy-sidebar>', () => {
       firstCharacter.setStart(paragraph.firstChild!, 0);
       firstCharacter.setEnd(paragraph.firstChild!, 1);
       const { height, top } = firstCharacter.getBoundingClientRect();
-      globalThis.scrollBy({ behavior: 'instant', top: top - globalThis.innerHeight / 2 + height / 2 });
-      expect(globalThis.scrollY).toBeGreaterThan(0);
+      pageScroller().scrollBy({ behavior: 'instant', top: top - globalThis.innerHeight / 2 + height / 2 });
+      expect(pageScroller().scrollTop).toBeGreaterThan(0);
       return paragraph;
     };
 
     afterEach(() => {
+      document.body.scrollTo({ behavior: 'instant', top: 0 });
       globalThis.scrollTo({ behavior: 'instant', top: 0 });
+    });
+
+    it('scrolls the page in the body beside it while it is open', async () => {
+      const drawer = createDrawer();
+      document.body.replaceChildren(drawer);
+      scrollParagraphToCentre();
+      const root = document.documentElement;
+
+      drawer.open = true;
+      await drawer.updateComplete;
+
+      expect(root.hasAttribute(BODY_SCROLL)).toBe(true);
+      expect(globalThis.scrollY).toBe(0);
+      expect(root.scrollHeight).toBeLessThanOrEqual(root.clientHeight);
+      expect(document.body.scrollTop).toBeGreaterThan(0);
+      expect(document.body.getBoundingClientRect().right).toBeLessThanOrEqual(drawer.getBoundingClientRect().left);
+      const { bottom } = document.body.getBoundingClientRect();
+      const marginBottom = Number.parseFloat(getComputedStyle(document.body).marginBlockEnd);
+      expect(Math.abs(bottom + marginBottom - globalThis.innerHeight)).toBeLessThanOrEqual(1);
+
+      drawer.open = false;
+      await drawer.updateComplete;
+
+      expect(root.hasAttribute(BODY_SCROLL)).toBe(false);
+      expect(globalThis.scrollY).toBeGreaterThan(0);
+    });
+
+    it('keeps scrolling the page in the viewport while it covers the whole screen', async () => {
+      const drawer = createDrawer();
+      drawer.style.setProperty('--clippy-drawer-inline-size', '100vw');
+      document.body.replaceChildren(drawer);
+      scrollParagraphToCentre();
+
+      drawer.open = true;
+      await drawer.updateComplete;
+
+      expect(document.documentElement.hasAttribute(BODY_SCROLL)).toBe(false);
+      expect(globalThis.scrollY).toBeGreaterThan(0);
+    });
+
+    it('scrolls absolutely positioned page content along with the body', async () => {
+      const marker = Object.assign(document.createElement('div'), { textContent: 'Markering' });
+      Object.assign(marker.style, { insetBlockStart: '100px', position: 'absolute' });
+      await openDrawer();
+      document.body.append(marker);
+      scrollParagraphToCentre();
+
+      const { scrollTop } = document.body;
+      expect(scrollTop).toBeGreaterThan(0);
+      expect(marker.getBoundingClientRect().top).toBeCloseTo(
+        document.body.getBoundingClientRect().top + 100 - scrollTop,
+        0,
+      );
+    });
+
+    it('keeps the scroll padding of the page while the body scrolls it', async () => {
+      document.documentElement.style.scrollPaddingBlockStart = '50px';
+      await openDrawer();
+
+      expect(getComputedStyle(document.body).scrollPaddingBlockStart).toBe('50px');
     });
 
     it('keeps the text at the centre of the viewport in place when it opens', async () => {
