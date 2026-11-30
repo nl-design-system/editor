@@ -10,7 +10,7 @@ import type { ValidationItem } from '@/components/validations/validation-item';
 import type { ViolationsMap } from '@/types/validation';
 import '@/components/validation-filters';
 import '@nl-design-system-community/clippy-components/clippy-button';
-import { CustomEvents, type FilterChangeEvent, type FocusNodeEvent } from '@/events';
+import { CustomEvents, type FilterChangeEvent } from '@/events';
 import { localizeHost } from '@/localization';
 import validationsViewStyles from './styles';
 
@@ -75,13 +75,11 @@ export class ValidationsView extends LitElement {
     super.connectedCallback();
     localizeHost(this);
     globalThis.addEventListener(CustomEvents.FILTER_CHANGE, this.#handleFilterChange);
-    globalThis.addEventListener(CustomEvents.FOCUS_NODE, this.#focusNode);
     globalThis.addEventListener(CustomEvents.FOCUS_VALIDATION_ITEM_IN_DRAWER, this.#focusValidationItem);
   }
 
   override disconnectedCallback() {
     globalThis.removeEventListener(CustomEvents.FILTER_CHANGE, this.#handleFilterChange);
-    globalThis.removeEventListener(CustomEvents.FOCUS_NODE, this.#focusNode);
     globalThis.removeEventListener(CustomEvents.FOCUS_VALIDATION_ITEM_IN_DRAWER, this.#focusValidationItem);
     super.disconnectedCallback();
   }
@@ -89,16 +87,6 @@ export class ValidationsView extends LitElement {
   // Clears the focused group so the full, filterable validation list is shown.
   readonly #showAllValidations = () => {
     this.focusedValidationGroup = null;
-  };
-
-  readonly #focusNode = (event: Event) => {
-    const { range } = (event as FocusNodeEvent).detail;
-    if (!range) return;
-
-    const selection = globalThis.getSelection();
-    if (selection) {
-      selection.collapse(range.startContainer, range.startOffset);
-    }
   };
 
   readonly #focusValidationItem = async (event: CustomEventInit<{ range: Range; identifier: string }>) => {

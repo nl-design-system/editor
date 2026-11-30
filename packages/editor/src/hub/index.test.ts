@@ -426,12 +426,13 @@ describe('ClippyHub drawer session', () => {
     await expect.poll(() => document.activeElement).toBe(trigger);
   });
 
-  it('keeps the validations view open and hands the violation of a picked item to focusViolation', async () => {
+  it('keeps the validations view open and leaves a picked item, selection included, to focusViolation', async () => {
     target.innerHTML = '<h1>Titel</h1><p></p>';
     const focused: Violation[] = [];
     hub = new ClippyHub({ focusViolation: (violation) => focused.push(violation), identifier: IDENTIFIER, target });
     const validationsView = hub.drawer!.querySelector('clippy-validations-view')!;
     await hub.validate();
+    globalThis.getSelection()?.removeAllRanges();
 
     openValidations();
     await expect.poll(() => focusButtons(validationsView).length).toBe(1);
@@ -439,6 +440,7 @@ describe('ClippyHub drawer session', () => {
     await validationsView.updateComplete;
 
     expect(focused.map(({ element }) => element)).toEqual([target.querySelector('p')]);
+    expect(globalThis.getSelection()?.rangeCount).toBe(0);
     expect(hub.drawer!.open).toBe(true);
     expect(validationsView.hidden).toBe(false);
   });
@@ -503,6 +505,22 @@ describe('ClippyHub drawer session', () => {
 
     await expect.poll(() => heading.getBoundingClientRect().bottom <= window.innerHeight).toBe(true);
     expect(highlightedText()).toEqual([]);
+  });
+
+  it('puts the caret inside a focused violation by default, not before it', async () => {
+    target.innerHTML = '<h1>Titel</h1><p>Tekst</p><p></p>';
+    const empty = target.querySelectorAll('p')[1]!;
+    hub = new ClippyHub({ identifier: IDENTIFIER, target });
+    const validationsView = hub.drawer!.querySelector('clippy-validations-view')!;
+    await hub.validate();
+
+    openValidations();
+    await expect.poll(() => focusButtons(validationsView).length).toBe(1);
+    focusButtons(validationsView)[0]?.click();
+
+    const selection = globalThis.getSelection();
+    expect(selection?.anchorNode).toBe(empty);
+    expect(selection?.anchorOffset).toBe(0);
   });
 });
 

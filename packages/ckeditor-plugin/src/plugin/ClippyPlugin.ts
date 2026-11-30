@@ -197,24 +197,15 @@ export class ClippyPlugin extends Plugin {
     };
   }
 
-  private readonly _focusViolation = ({ range }: Violation) => {
-    if (!range) {
+  private readonly _focusViolation = ({ element }: Violation) => {
+    const { editing, model } = this.editor;
+    const viewElement = editing.view.domConverter.mapDomToView(element);
+    if (!viewElement?.is('element')) {
       return;
     }
-    const domConverter = this.editor.editing.view.domConverter;
-
-    // from DOM to virtual view layer, without CKEditor injected DOM artifacts.
-    const viewRange = domConverter.domRangeToView(range);
-    if (!viewRange) {
-      return;
-    }
-
-    // map view range to model range
-    const modelRange = this.editor.editing.mapper.toModelRange(viewRange);
-
-    // set the view selection, triggering a DOM render
-    this.editor.model.change((writer) => writer.setSelection(modelRange));
+    model.change((writer) => writer.setSelection(editing.mapper.toModelRange(editing.view.createRangeOn(viewElement))));
     this.editor.focus();
+    element.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
   override destroy(): void {
