@@ -16,3 +16,12 @@
 [dir="rtl"] #drupal-off-canvas-wrapper[data-offset-left]:not([data-offset-left="0"]) {
   translate: var(--clippy-drupal-open-drawer-inline-size, 0) 0;
 }
+
+@media screen {
+  html[data-clippy-body-scroll] body {
+    /* stylelint-disable-next-line custom-property-pattern */
+    margin-block-start: var(--drupal-displace-offset-top, 0) !important;
+    padding-block-start: 0 !important;
+    scroll-padding-block-start: 0 !important;
+  }
+}
