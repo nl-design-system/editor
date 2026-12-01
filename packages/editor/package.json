@@ -171,7 +171,7 @@
     "@utrecht/textbox-css": "4.1.0",
     "@utrecht/unordered-list-css": "4.0.0",
     "lit": "3.3.3",
-    "prosemirror-model": "1.25.12"
+    "prosemirror-model": "1.25.13"
   },
   "devDependencies": {
     "@custom-elements-manifest/analyzer": "0.11.0",
