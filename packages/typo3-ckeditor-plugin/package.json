@@ -1,6 +1,6 @@
 {
   "name": "@nl-design-system-community/typo3-ckeditor-plugin",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "license": "EUPL-1.2",
   "publishConfig": {
     "access": "public",

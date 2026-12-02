@@ -1,5 +1,11 @@
 # @nl-design-system-community/editor
 
+## 4.0.3
+
+### Patch Changes
+
+- 20704fc: Mark the language name shown in the language selector with its own language, so screen readers pronounce it correctly.
+
 ## 4.0.2
 
 ### Patch Changes
