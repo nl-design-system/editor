@@ -1,0 +1,840 @@
+/* ==========================================================================
+ * NLDS
+ * ==========================================================================
+ */
+
+.utrecht-theme {
+  --utrecht-breadcrumb-nav-item-first-padding-inline-start:0;
+  --utrecht-page-body-content-padding-inline-start: 1.2em;
+  --utrecht-page-body-content-padding-inline-end: 1.2em;
+  --utrecht-page-padding-inline-start: 0em;
+  --utrecht-page-padding-inline-end: 0em;
+  --utrecht-space-around:1;
+  --utrecht-separator-color:#d6e5f5;
+
+  --utrecht-heading-1-font-size: 2rem;
+  --utrecht-heading-2-font-size: 1.5rem;
+  --utrecht-heading-3-font-size: 1.25rem;
+  --utrecht-heading-4-font-size: 1.125rem;
+  --utrecht-heading-5-font-size: 1rem;
+  --utrecht-heading-6-font-size: 0.875rem;
+
+  --utrecht-heading-1-line-height: 1.25;
+  --utrecht-heading-2-line-height: 1.25;
+  --utrecht-heading-3-line-height: 1.25;
+  --utrecht-heading-4-line-height: 1.25;
+  --utrecht-heading-5-line-height: 1.5;
+  --utrecht-heading-6-line-height: 1.5;
+
+  --utrecht-heading-6-margin-block-start: 1rem;
+  --utrecht-heading-font-weight: 600;
+  --utrecht-navigation-link-is-current-font-weight: 600;
+  
+  --utrecht-unordered-list-padding-inline-start: 1ch;
+
+  --utrecht-breadcrumb-nav-margin-block-end: 0;
+  --utrecht-breadcrumb-nav-line-height: 32px; 
+  
+  --utrecht-accordion-button-gap: .5ch;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--utrecht-heading-font-weight);
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: var(--utrecht-heading-1-font-size);
+}
+
+h2 {
+  font-size: var(--utrecht-heading-2-font-size);
+}
+
+h3 {
+  font-size: var(--utrecht-heading-3-font-size);
+}
+
+h4 {
+  font-size: var(--utrecht-heading-4-font-size);
+}
+
+h5 {
+  font-size: var(--utrecht-heading-5-font-size);
+}
+
+h6 {
+  font-size: var(--utrecht-heading-6-font-size);
+}
+
+.flexible-grid-container-3 {
+  gap: 2rem;
+}
+
+.utrecht-contact-card {
+  --utrecht-heading-2-font-size: 1.5rem;
+}
+
+.utrecht-contact-card__section .utrecht-heading-3 {
+  font-size: var(--utrecht-heading-3-font-size);
+}
+
+/*@media only screen and (max-width: 59.9375rem) {
+  .utrecht-page-body__content {
+    padding-inline: 1.8rem;
+  }
+}
+
+@media only screen and (max-width: 35rem) {
+  .utrecht-page-body__content {
+    padding-inline: 1.2rem;
+  }
+}*/
+
+/* accordion icon size */
+.utrecht-accordion__button-icon {
+    --utrecht-icon-size: 16px;
+}
+
+
+/* Breadcrumbs */
+.hero-header-layout-breadcrumbs-wrapper {
+  padding-bottom: 0;
+}
+
+.utrecht-page-header__content {
+  padding-bottom: 0;
+}
+
+.utrecht-breadcrumb-nav.grid-wrap {
+  padding-block-start: 1.5rem;
+}
+
+.utrecht-breadcrumb-nav__separator, 
+.utrecht-breadcrumb-nav__separator--html-li {
+  line-height: 20px;
+}
+
+.utrecht-form-fieldset__legend {
+    text-transform:none;
+}
+
+body .utrecht-radio-button {
+    border-color: var(--_utrecht-radio-button-border-color);
+    border-width: var(--_utrecht-radio-button-border-width);
+    border-style: solid;
+}
+
+body .utrecht-checkbox--custom, 
+body .utrecht-custom-checkbox {
+    border-color: var(--utrecht-checkbox-border-color);
+    border-width: var(--utrecht-checkbox-border-width);
+    border-style: solid;
+}
+
+body .utrecht-form-label.utrecht-form-label--openforms {
+    margin: 0 0 1em;
+}
+
+.utrecht-navigation__link--mobile {
+    --utrecht-navigation-link-mobile-transition-duration: 0;  
+}
+
+.upper {
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.tile-navigation__item {
+  min-height: 6.25rem;
+}
+
+
+.tile-navigation__item.tile-navigation__item--darkblue:hover {
+  background-color:var(--utrecht-button-primary-action-hover-background-color);
+}
+
+.tile-navigation__icon {
+  --utrecht-icon-size: 2rem;
+}
+
+.tile-navigation__text {
+  font-weight:600;
+}
+
+.tile-navigation__link {
+  padding: 1rem 2rem 1rem 1rem;
+}
+
+.tile-navigation__link:after {
+  right:1rem;
+}
+
+.tile-navigation--bg-lightblue {
+    background-color: #c3ddf1;
+    margin-left: -1.8rem;
+    margin-right: -1.8rem;
+}
+
+@media only screen and (min-width: 35em) {
+    .tile-navigation--bg-lightblue {
+        padding: 1rem 1.8rem;
+    }
+}
+
+@media screen and (max-width: 35rem) {
+  .hero-header-layout-header-wrapper+.utrecht-page-body__content .tile-navigation {
+      margin: 0;
+      background: none;
+      padding: 2rem 0;
+  }
+}
+
+.utrecht-card--link {
+  cursor: auto;
+}
+
+.utrecht-card__heading,
+.utrecht-card__heading .utrecht-card__header {
+  margin-block-start: 0;
+  font-size: var(--utrecht-heading-3-font-size, revert);
+}
+
+.grid-columns:has(.utrecht-card)>.flexible-grid-item .utrecht-card .utrecht-card__body,
+.utrecht-card__body p:first-child {
+  margin-block-start:0;
+}
+
+.grid-columns:has(.frame-type-sitepackage_spotlight_klein)>.flexible-grid-item,
+.flexible-grid-item .utrecht-card,
+.flexible-grid-item div[id^="c"] {
+  height:100%;
+}
+
+.utrecht-spotlight-section {
+    height: calc(100% - var(--utrecht-space-row-xl));
+}
+
+.utrecht-link--html-a:any-link:not(.utrecht-navigation__link--is-current):hover {
+    font-weight: inherit;
+}
+
+b, strong,
+.los a:not([class^=cta]),
+.utrecht-rich-text a.button.sec, .button.sec {
+  font-weight: 600;
+}
+
+article .contact .upper {
+  font-size:var(--utrecht-heading-2-font-size);
+  padding-top: 1em;
+}
+
+.button.sec:first-letter,
+button:not(.unstyled-button,.utrecht-button):first-letter, input[type=submit]:first-letter {
+    text-transform: uppercase;
+    letter-spacing: 0;
+}
+
+/*.utrecht-breadcrumb-nav__separator, .utrecht-breadcrumb-nav__separator--html-li {
+    transform: translateY(-1px);  
+}*/
+
+.alderman-info h3 {
+    font-weight: var(--utrecht-heading-3-font-weight, var(--utrecht-heading-font-weight, bold));
+    line-height: var(--utrecht-heading-3-line-height);
+    margin-block-end: calc(var(--utrecht-space-around, 0) * var(--utrecht-heading-3-margin-block-end, 0));
+    margin-block-start: calc(var(--utrecht-space-around, 0) * var(--utrecht-heading-3-margin-block-start, 0));
+    page-break-after: avoid;
+}
+
+.utrecht-rich-text + .frame-type-sitepackage_faq {
+  margin-top:1rem;
+}
+
+/* wie zit er in de raad fix */
+html:has(link[rel="canonical"][href*="/gemeenteraad/"]) .ce-textpic .ce-gallery .gallery-position-left {
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+html:has(link[rel="canonical"][href*="/gemeenteraad/"]) .ce-textpic .ce-columns-4 .ce-column {
+  width:100%;
+}
+
+@media screen and (min-width: 35em) {
+    html:has(link[rel="canonical"][href*="/gemeenteraad/"]) .ce-textpic .ce-gallery.ce-columns-4 .gallery-position-left {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media screen and (max-width: 35em) {
+  html:has(link[rel="canonical"][href*="/gemeenteraad/"]) .ce-gallery.ce-columns-4,
+  html:has(link[rel="canonical"][href*="/gemeenteraad/"]) .ce-gallery figure,
+  html:has(link[rel="canonical"][href*="/gemeenteraad/"]) .ce-gallery figure .utrecht-link,
+  html:has(link[rel="canonical"][href*="/gemeenteraad/"]) .ce-gallery figure .utrecht-img {
+    width:100%;
+  }
+}
+
+.gemeenteraad .utrecht-toptask-nav {
+  display:flex;
+}
+
+@media only screen and (max-width: 39.99em) {
+  .gemeenteraad {
+    flex-direction: column;
+  }
+}
+    
+
+/* page split en subnav fix */
+@media only screen and (min-width: 50em) {
+    .subnav {
+        min-width: 0;
+    }
+}
+
+#page-content .split>div+div {
+    max-width: 20rem;
+}
+
+@media only screen and (max-width: 50em) {
+  #page-content .split>div+div {
+      min-width: 100%;
+  }
+}
+
+#page-content .split>div {
+    width: 100%;
+}
+
+.frame-type-sitepackage_spotlight_klein .utrecht-heading-2 {
+  hyphens: auto;
+}
+
+/* social icons */
+.social-icons .utrecht-link-social {
+  line-height:0;
+}
+
+/* city of utrecht grid fix */
+#c417189 > .ce-textpic,
+#c388649 > .ce-textpic {
+  display: block;
+}
+
+
+/* ==========================================================================
+ * figure table 
+ * ==========================================================================
+ */
+
+figure.table {
+    display: flex;
+    flex-direction: column;
+}
+
+figure.table > figcaption {
+    margin: 1em 0 0;
+    font-size: 1.125em;
+    text-align: left;
+    font-weight: bold;
+    order: 0;
+    color: #000000;
+}
+
+figure.table > table {
+    order: 1;
+}
+
+/* flexibele weergave oplossing */
+.flexibel.utrecht-page-body__content {
+    --utrecht-page-body-content-padding-inline-start: 1rem;
+    --utrecht-page-body-content-padding-inline-end: 1rem;
+}
+
+/* ==========================================================================
+ * OL fixes 
+ * ==========================================================================
+ */
+
+.utrecht-rich-text ol {
+    list-style-type: auto;
+    margin-inline-start: 2ch;
+}
+
+.utrecht-rich-text ol ol {
+    padding-inline-start: 0;
+}
+
+.utrecht-rich-text ol>li {
+    margin-block-end: var(--utrecht-ordered-list-item-margin-block-end, var(--utrecht-unordered-list-item-margin-block-end));
+    margin-block-start: var(--utrecht-ordered-list-item-margin-block-start, var(--utrecht-unordered-list-item-margin-block-start));
+    padding-inline-start: var(--utrecht-ordered-list-item-padding-inline-start, var(--utrecht-unordered-list-item-padding-inline-start, 1ch));
+}
+
+.ce-intext.ce-left ol, .ce-intext.ce-left ul {
+  overflow:visible;
+}
+
+/* ==========================================================================
+ * UL fixes 
+ * ==========================================================================
+ */
+
+.utrecht-contact-card__section ul,
+.utrecht-rich-text ul {
+    box-sizing: border-box;
+    font-family: var(--utrecht-document-font-family, inherit);
+    font-size: var(--utrecht-unordered-list-font-size, var(--utrecht-document-font-size, inherit));
+    line-height: var(--utrecht-unordered-list-line-height, var(--utrecht-document-line-height, inherit));
+    margin-block-end: calc(var(--utrecht-space-around, 0) * var(--utrecht-unordered-list-margin-block-end, var(--utrecht-paragraph-margin-block-end, 0)));
+    margin-block-start: calc(var(--utrecht-space-around, 0) * var(--utrecht-unordered-list-margin-block-start, var(--utrecht-paragraph-margin-block-start, 0)));
+    padding-inline-start: var(--utrecht-unordered-list-padding-inline-start, 1ch);
+    text-align: start;
+    --utrecht-space-around: 1;
+}
+
+.utrecht-contact-card__section ul ul,
+.utrecht-rich-text ul ul {
+  margin-block-start:0;
+  margin-block-end:0;
+}
+
+.utrecht-contact-card__section ul>li,
+.utrecht-rich-text ul>li {
+    margin-block-end: var(--utrecht-unordered-list-item-margin-block-end);
+    margin-block-start: var(--utrecht-unordered-list-item-margin-block-start);
+    padding-inline-start: var(--utrecht-unordered-list-item-padding-inline-start, 1ch);
+}
+
+.utrecht-contact-card__section ul>li::marker,
+.utrecht-rich-text ul>li::marker {
+  color: var(--utrecht-unordered-list-marker-color);
+}
+
+.utrecht-contact-card__section ul>li::marker,
+.utrecht-rich-text ul>li::marker {
+  content:"●";
+}
+
+.utrecht-contact-card__section ul ul>li::marker,
+.utrecht-rich-text ul ul>li::marker {
+  content:"○";
+}
+
+.utrecht-contact-card__section ul ul ul>li::marker,
+.utrecht-rich-text ul ul ul>li::marker {
+  content:"◆";
+}
+
+.utrecht-contact-card__section ul ul ul ul>li::marker,
+.utrecht-rich-text ul ul ul ul>li::marker {
+  content:"◇";
+}
+
+.utrecht-contact-card__section ul ul ul ul ul>li::marker,
+.utrecht-rich-text ul ul ul ul ul>li::marker {
+  content:"■";
+}
+
+.utrecht-contact-card__section ul ul ul ul ul ul>li::marker,
+.utrecht-rich-text ul ul ul ul ul ul>li::marker {
+  content:"□";
+}
+
+.utrecht-contact-card__section ul ul ul ul ul ul ul>li::marker,
+.utrecht-rich-text ul ul ul ul ul ul ul>li::marker {
+  content:"▲";
+}
+
+.utrecht-contact-card__section ul ul ul ul ul ul ul ul>li::marker,
+.utrecht-rich-text ul ul ul ul ul ul ul ul>li::marker {
+  content:"△";
+}
+
+/* ==========================================================================
+ * Hr component fixes 
+ * ==========================================================================
+ */
+
+hr {
+    border-color: var(--utrecht-separator-color);
+    border-style: solid;
+    border-width: 0 0 var(--utrecht-separator-block-size) 0;
+    margin-block-end: calc(var(--utrecht-space-around, 0) * var(--utrecht-separator-margin-block-end, 0));
+    margin-block-start: calc(var(--utrecht-space-around, 0) * var(--utrecht-separator-margin-block-start, 0));
+}
+
+/* ==========================================================================
+ * Overig & Diverse fixes
+ * Losse correcties en uitzonderingen. 
+ * ==========================================================================
+ */
+
+/* Zwemlocatie-tabbladen/timetables. */
+
+.location-timetable-sidebar .tabs-tab:nth-child(2) {
+  display:none;
+}
+
+utrecht-icon-kroon {
+  color:#FF7F00;
+}
+
+/* header paddings */
+
+@media only screen and (max-width: 59.9375rem) {
+    header .grid-wrap {
+        padding: 1.25em 1.2em 1em 2em;
+    }
+}
+
+@media only screen and (max-width: 35em) {
+    header .grid-wrap {
+        padding: 1.25em 1.2em 1em 2em;
+    }
+}
+
+
+/* ==========================================================================
+ * Toptaken
+ * ==========================================================================
+ */
+/*
+.utrecht-toptask-link {
+  --utrecht-toptask-link-min-inline-size: 4rem;
+  --utrecht-toptask-link-max-inline-size: 100%;
+}*/
+
+.bodycopy .toptaken {
+  margin:0;
+}
+.utrecht-toptask-nav {
+  --utrecht-toptask-link-max-inline-size: 100%;
+  --utrecht-toptask-link-min-inline-size: 4rem;
+
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+}
+
+@media only screen and (min-width: 35em) {
+  .utrecht-toptask-nav {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .home-toptasks-contact .utrecht-toptask-nav {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media only screen and (min-width: 60em) {
+  .utrecht-toptask-nav {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .home-toptasks-contact .utrecht-toptask-nav {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  #c332980 .utrecht-toptask-nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+}
+
+@media screen and (min-width: 60em) {
+  .home-toptasks-contact {
+    display: grid;
+    grid-template-columns: 70% 1fr;
+  }
+}
+
+@media only screen and (max-width: 35em) {
+  .toptaken .icon-wrapper, #toptaken .icon-wrapper {
+    top: auto;
+    transform: none;
+  }
+}
+
+@media only screen and (min-width: 60em) {
+    .bodycopy .toptaken ul {
+        grid-template-columns: 1fr 1fr 1fr;
+        /* width: 66%; */
+    }
+}
+
+@media only screen and (min-width: 35em) {
+    .bodycopy .toptaken ul {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1em;
+    }
+}
+/* ==========================================================================
+ * Toptaken / contact (homepage)
+ * Toptaken-grid even hoog als het contactblok; blokken op 50%;
+ * witruimte onder het contactblok ook onder de toptaken.
+ * ==========================================================================
+ */
+@media only screen and (min-width: 60em) {
+  /* Wrapper van de nav krijgt de hoogte van het contactblok:
+     kolomhoogte minus de 32px margin die het contactblok eronder heeft. */
+  .home-toptasks-contact__toptasks > div:has(> .utrecht-toptask-nav) {
+    block-size: calc(100% - 32px);
+  }
+
+  /* De 6 toptaken vullen die hoogte; twee gelijke rijen = elk blok 50%. */
+  .home-toptasks-contact__toptasks .utrecht-toptask-nav {
+    block-size: 100%;
+    grid-template-rows: repeat(2, 1fr);
+  }
+}
+
+
+
+
+/* ==========================================================================
+ * Footer
+ * ==========================================================================
+ */
+/* Footeropmaak en sociale links. */
+
+.footer--new {
+  --utrecht-link-list-link-font-weight: 400;
+  --utrecht-heading-1-margin-block-start: 0;
+}
+
+.footer--new li {
+  margin-bottom: .3rem;
+}
+
+@media screen and (min-width: 35em) {
+    html[dir="rtl"] footer .social {
+      left: 2.4em;
+      right: auto;
+    }
+}
+
+/* ==========================================================================
+ * Toegankelijkheid & Basis
+ * ==========================================================================
+ */
+
+dd p {
+  margin-top:0;
+}
+
+/* ==========================================================================
+ * Layout & Structure
+ * ==========================================================================
+ */
+/*/.grid-columns:has(.utrecht-card) {
+//  gap: 0;
+//}*/
+
+/* ==========================================================================
+ * KCM
+ * ==========================================================================
+ */
+
+.kcmsurvey-iframe__container {
+    border-top: 3px solid #D6E5F5 !important;
+    border-bottom: 3px solid #D6E5F5 !important;
+    box-sizing: content-box;
+    margin: 0 0 2em !important;
+    padding: 1em 0 1.25em !important;
+    max-width: 738px;
+    transition: none !important;
+}
+
+/* margin fix bij gebrek aan een .bannerstrip ervoor*/
+.bottomlinks {
+  margin: 4rem 0 0;
+}
+
+
+/* ==========================================================================
+ * Wijken
+ * ==========================================================================
+ */
+
+html:has(link[rel="canonical"][href*="/wijken/"]) .grid-columns {
+  column-gap: 2.5rem;
+}
+
+/* contact block */
+
+@media only screen and (max-width: 50em) {
+
+   .utrecht-contact-card__content {
+     display: block;
+   }
+}
+
+.utrecht-contact-card .utrecht-heading-2 > span {
+  font-weight:400;
+}
+
+
+/* ==========================================================================
+ * CE gallery
+ * ==========================================================================
+ */
+
+@media screen and (max-width: 34.9em) {
+    .ce-intext.ce-right .ce-gallery {
+        margin: 0;
+    }
+
+   .ce-right .ce-column .figure {
+        margin: 0 0 1.2rem;
+    }
+
+    .ce-right .ce-gallery {
+        float:none;
+    }
+
+    .gallery-position-right .ce-column {
+        justify-content:normal!important;
+    }
+}
+
+.bannerset.aside .ce-image {
+  padding: 0 .8em;
+}
+
+.ce-gallery figure {
+  margin:0;
+}
+
+.ce-gallery .gallery-position-center figure,
+.ce-gallery .gallery-position-right figure {
+  margin-left:1.2em;
+  margin-right:1.2em;
+}
+
+.ce-textpic .ce-gallery .gallery-position-left {
+  gap:1.2em;
+  margin-right:0;
+  margin-left:0;
+}
+
+.ce-gallery.gallery-position-right {
+  width: auto;
+}
+
+.grid-columns:has(>.grid-column-1of2):not(:has(>:is(.grid-column-1of3,.grid-column-2of3,.grid-column-1of4,.grid-column-1of5,.grid-column-2of5,.grid-column-3of5,.grid-column-1of6))):has(>.grid-column>.frame-type-textpic)>.grid-column>.frame-type-textpic>.ce-textpic>.ce-bodytext>:last-child {
+  margin-block-start: unset;
+}
+
+/* ==========================================================================
+ * Readspeaker
+ * ==========================================================================
+ */
+
+@media only screen and (min-width: 59.9375rem) {
+  .rs_href {
+    position:relative;
+    padding-left: 1.75em;
+  }
+  
+  .rs_href img {
+    position: absolute;
+    left:0;
+  }
+}
+
+@media only screen and (max-width: 59.9375rem) {
+  .rs_href {
+    margin-right:.5em;
+  }
+}
+
+
+/* ==========================================================================
+ * Pando & header/menu finetuning
+ * ==========================================================================
+ */
+
+@media only screen and (max-width: 59.9375rem) {
+
+  .utrecht-page-body {
+    padding-top: 4rem;
+  }
+  
+  #header .secondary {
+    /*width: calc(100% - 4rem);
+    position: absolute;
+    right: 2rem;*/
+  }
+  
+  #search.hidden {
+    display:flex;
+  }
+
+  .search-dropdown {
+      top: 38px;
+  }
+
+  #search input[type=text] {
+    display: inline-block;
+    padding: .55em 1em .58em 2em;
+    width: 100%;
+    border: 1px solid #cc0000;
+    background: #fff url(/alternet_sitepackage/Images/svg/icoon-zoek-rood.svg) .5em 50% no-repeat;
+    background-size: 1em;
+    color: #1d1d1c;
+    line-height: 1.2em;
+    max-width: none;
+    flex: 1;
+  }
+
+  #search input[type=submit] {
+    -webkit-appearance: none;
+    display: block;
+    width: 6.6em;
+    margin: 0;
+    padding: .7em 0;
+    border: 1px solid #cc0000;
+    background: #c00;
+    color: #fff;
+    text-align: center;
+    line-height: 1.2em;
+  }
+  
+  #search #searchBar {
+    position: absolute;
+    left:0;
+    padding: 2rem 1.8rem 0;
+    width: 100%;
+  }
+
+  #search .returnlink,
+  #search .pRightLabel {
+    display:none;
+  }
+
+  #search .search-wrapper {
+    display:flex;
+  }
+
+  #search .tx-solr-q {
+    max-width: none;
+  }
+
+  #search .button {
+    margin:0;
+  }
+
+  #search fieldset {
+    border:0;
+  }
+
+  .links .mobile .search-toggler {
+    display:none;
+  }
+  
+}
