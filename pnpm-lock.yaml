@@ -556,8 +556,8 @@ importers:
         specifier: 3.0.0
         version: 3.0.0
       '@nl-design-system-candidate/paragraph-css':
-        specifier: 2.1.3
-        version: 2.1.3
+        specifier: 3.0.0
+        version: 3.0.0
       '@nl-design-system-community/ckeditor-plugin':
         specifier: workspace:*
         version: link:../ckeditor-plugin
