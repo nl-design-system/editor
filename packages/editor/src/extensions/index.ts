@@ -1,5 +1,5 @@
 import { msg } from '@lit/localize';
-import { mergeAttributes } from '@tiptap/core';
+import { Mark, mergeAttributes } from '@tiptap/core';
 import Blockquote from '@tiptap/extension-blockquote';
 import Bold from '@tiptap/extension-bold';
 import BubbleMenu from '@tiptap/extension-bubble-menu';
@@ -35,6 +35,19 @@ const globalAttributes = {
   lang: {},
 } as const;
 
+const TextLanguage = Mark.create({
+  name: 'textLanguage',
+  addAttributes() {
+    return globalAttributes;
+  },
+  parseHTML() {
+    return [{ tag: 'span[lang]' }];
+  },
+  renderHTML({ HTMLAttributes }) {
+    return ['span', HTMLAttributes, 0];
+  },
+});
+
 export interface EditorExtensionsOptions extends ValidationOptions {
   /** Read once, when the extensions are built: the editor is recreated to change it. */
   readonly: boolean;
@@ -58,6 +71,7 @@ export const editorExtensions = ({ identifier, readonly, scheduleValidation, val
     },
   }),
   Text,
+  TextLanguage,
   Heading.extend({
     addAttributes() {
       return {

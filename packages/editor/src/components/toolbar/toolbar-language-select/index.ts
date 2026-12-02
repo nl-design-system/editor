@@ -59,7 +59,11 @@ export class FormatSelect extends LitElement {
   }
 
   #getCurrentLanguage(): string | null {
-    return this.editor?.state.selection.$anchor.node().attrs['lang'] || this.#lang;
+    return (
+      this.editor?.getAttributes('textLanguage')['lang'] ||
+      this.editor?.state.selection.$anchor.node().attrs['lang'] ||
+      this.lang
+    );
   }
 
   readonly #handleValueChange = (event: Event) => {
@@ -67,16 +71,20 @@ export class FormatSelect extends LitElement {
 
     if (!this.editor) return;
 
-    const currentNodeType = this.editor.state.selection.$anchor.node().type.name;
-
-    // Unset `dir` when language is set to empty string, and `matchTextDirection` is true.
-
+    const { selection } = this.editor.state;
     const languageOption = languageOptions.find((option) => isSameLanguage(option.lang, value));
+    const attributes =
+      this.matchTextDirection && languageOption?.dir ? { dir: languageOption.dir, lang: value } : { lang: value };
 
-    this.editor.commands.updateAttributes(
-      currentNodeType,
-      this.matchTextDirection && languageOption?.dir ? { dir: languageOption.dir, lang: value } : { lang: value },
-    );
+    if (!selection.empty) {
+      if (value) {
+        this.editor.commands.setMark('textLanguage', attributes);
+      } else {
+        this.editor.commands.unsetMark('textLanguage');
+      }
+    } else {
+      this.editor.commands.updateAttributes(selection.$anchor.node().type.name, attributes);
+    }
   };
 
   override render() {
