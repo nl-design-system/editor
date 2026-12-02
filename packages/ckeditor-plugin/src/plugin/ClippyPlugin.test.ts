@@ -19,6 +19,13 @@ const createEditor = async (html: string): Promise<Editor> => {
   document.body.append(element);
 
   editor = await ClassicEditor.create(element, {
+    heading: {
+      options: [
+        { class: 'ck-heading_paragraph', model: 'paragraph', title: 'Paragraph' },
+        { class: 'ck-heading_heading1', model: 'heading1', title: 'Heading 1', view: 'h1' },
+        { class: 'ck-heading_heading2', model: 'heading2', title: 'Heading 2', view: 'h2' },
+      ],
+    },
     licenseKey: 'GPL',
     plugins: [Essentials, Paragraph, Heading, ClippyPlugin],
   });
@@ -106,5 +113,47 @@ describe('ClippyPlugin', () => {
 
     expect(violation.corrections?.map(({ label }) => label)).toEqual(corrections.map(({ label }) => label));
     violation.corrections?.forEach(({ execute }, index) => expect(execute).not.toBe(corrections[index]?.execute));
+  });
+
+  it('applies a fix as an undoable step without clearing earlier undo history', async () => {
+    const instance = await createEditor('<h1>Eerste</h1><h1>Tweede</h1>');
+    const plugin = instance.plugins.get(ClippyPlugin) as unknown as {
+      _patchCorrectionsForCKEditor: (map: ViolationsMap) => ViolationsMap;
+      _violationsMap: ViolationsMap;
+    };
+
+    instance.model.change((writer) => {
+      const paragraph = writer.createElement('paragraph');
+      writer.insertText('Tekst', paragraph);
+      writer.append(paragraph, instance.model.document.getRoot()!);
+    });
+    const beforeFix = instance.getData();
+
+    const range = document.createRange();
+    const violation = {
+      corrections: [{ execute: () => {} }],
+      display: 'block',
+      element: document.createElement('h1'),
+      messages: { title: 'Er is meer dan één kop 1.' },
+      rule: 'HEADING_LEVEL_ONE_MUST_BE_UNIQUE',
+      scope: 'document',
+      severity: 'error',
+    } as Violation;
+    const violationsMap: ViolationsMap = new Map([[range, violation]]);
+    plugin._violationsMap = violationsMap;
+    plugin._patchCorrectionsForCKEditor(violationsMap);
+
+    violation.corrections?.[0]?.execute();
+    expect(instance.getData()).toBe('<h1>Eerste</h1><h2>Tweede</h2><p>Tekst</p>');
+
+    instance.execute('undo');
+    expect(instance.getData()).toBe(beforeFix);
+
+    instance.execute('undo');
+    expect(instance.getData()).toBe('<h1>Eerste</h1><h1>Tweede</h1>');
+
+    instance.execute('redo');
+    instance.execute('redo');
+    expect(instance.getData()).toBe('<h1>Eerste</h1><h2>Tweede</h2><p>Tekst</p>');
   });
 });

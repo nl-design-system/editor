@@ -186,8 +186,8 @@ export class ClippyPlugin extends Plugin {
         const before = tempDiv.innerHTML;
         targetExecute();
         if (tempDiv.innerHTML !== before) {
-          // setData uses CKEditor's model pipeline, keeping the undo/redo state valid.
-          this.editor.setData(tempDiv.innerHTML);
+          // A plain setData is not undoable and clears the undo stack, so mark the batch undoable.
+          this.editor.data.set(tempDiv.innerHTML, { batchType: { isUndoable: true } });
           return;
         }
       }
