@@ -21,10 +21,10 @@
     "test:validate-html": "clippy-validate-html dist --skip [slot=value] --skip [data-clippy-demo]"
   },
   "dependencies": {
-    "@astrojs/mdx": "8.1.2",
-    "@astrojs/react": "7.1.2",
-    "@astrojs/sitemap": "3.7.4",
-    "@astrojs/ts-plugin": "1.10.12",
+    "@astrojs/mdx": "8.1.6",
+    "@astrojs/react": "7.1.9",
+    "@astrojs/sitemap": "3.7.6",
+    "@astrojs/ts-plugin": "1.11.0",
     "@fontsource/fira-sans": "5.3.0",
     "@fontsource/source-sans-pro": "5.3.0",
     "@nl-design-system-candidate/button-css": "2.0.0",
@@ -39,24 +39,24 @@
     "@nl-design-system-community/editor-react": "workspace:*",
     "@nl-design-system-community/ma-design-tokens": "9.1.0",
     "@nl-design-system-community/typo3-ckeditor-plugin": "workspace:*",
-    "@tabler/icons": "3.50.0",
+    "@tabler/icons": "3.54.0",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "@utrecht/component-library-css": "9.0.16",
-    "@utrecht/design-tokens": "8.0.0",
+    "@utrecht/component-library-css": "9.0.17",
+    "@utrecht/design-tokens": "8.2.0",
     "astro": "7.4.13",
-    "ckeditor5": "49.0.1",
-    "mermaid": "12.3.0",
+    "ckeditor5": "49.1.0",
+    "mermaid": "12.4.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remark-custom-header-id": "1.0.0",
-    "xstate": "5.33.3"
+    "xstate": "5.33.4"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
+    "@axe-core/playwright": "4.14.1",
     "@nl-design-system-community/clippy-a11y-validator": "workspace:*",
     "@nl-design-system/tsconfig": "1.0.5",
-    "@types/node": "22.20.5",
+    "@types/node": "22.20.7",
     "typescript": "6.0.3"
   }
 }
