@@ -1,5 +1,12 @@
 # @nl-design-system-community/editor
 
+## 4.0.4
+
+### Patch Changes
+
+- de7b2d5: Put the caret inside an empty paragraph when you jump to its notification, instead of at the end of the paragraph before it, and scroll the page to it while the drawer is open.
+- a613c40: Scroll the page in `<body>` while a drawer is open, so the page scrollbar sits beside the drawer instead of next to the drawer's own scrollbar at the screen edge.
+
 ## 4.0.3
 
 ### Patch Changes

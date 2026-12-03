@@ -1,5 +1,16 @@
 # @nl-design-system-community/drupal-ckeditor-plugin
 
+## 0.7.5
+
+### Patch Changes
+
+- b77053a: Start the page's scroll area below the Drupal toolbar while a drawer is open, so the toolbar no longer covers the top of the page scrollbar.
+- Updated dependencies [de7b2d5]
+- Updated dependencies [a613c40]
+- Updated dependencies [5fc7f8b]
+  - @nl-design-system-community/ckeditor-plugin@0.5.5
+  - @nl-design-system-community/editor@4.0.4
+
 ## 0.7.4
 
 ### Patch Changes
