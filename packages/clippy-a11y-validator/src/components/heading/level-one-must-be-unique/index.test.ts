@@ -22,11 +22,11 @@ describe('headingLevelOneMustBeUnique', () => {
   });
 
   it('offers the level of the preceding heading first, then one level below', () => {
-    const [violation] = validate('<h1>Eerste</h1><h3>Sectie</h3><h1>Tweede</h1>');
+    const [violation] = validate('<h1>Eerste</h1><h2>Sectie</h2><h1>Tweede</h1>');
 
     expect(violation?.corrections?.map(({ label }) => label)).toEqual([
+      'Omzetten naar kopniveau 2',
       'Omzetten naar kopniveau 3',
-      'Omzetten naar kopniveau 4',
     ]);
   });
 
