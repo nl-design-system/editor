@@ -6,7 +6,7 @@ export const messages: ValidationMessagesByLocale = {
       '<p class="nl-paragraph">Kopniveau <strong>{headingLevel}</strong> volgt direct op kopniveau <strong>{precedingHeadingLevel}</strong></p>',
     href: 'https://nldesignsystem.nl/richtlijnen/content/tekstopmaak/koppen/#kopniveaus',
     solutions: [
-      '<p class="nl-paragraph">Gebruik kopniveau <strong>{expectedHeadingLevel}</strong>, zodat er geen kopniveau wordt overgeslagen.</p>',
+      '<p class="nl-paragraph">Kies een kopniveau dat aansluit op kopniveau <strong>{precedingHeadingLevel}</strong>: hetzelfde niveau, of één niveau dieper voor een onderliggende kop.</p>',
     ],
   },
 };

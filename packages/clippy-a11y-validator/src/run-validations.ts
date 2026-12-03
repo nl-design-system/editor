@@ -1,6 +1,12 @@
 import type { Fragment } from './types/fragment.ts';
 import type { ByLocale } from './types/messages.ts';
-import type { Validation, Violation, ViolationPayload } from './types/validation.ts';
+import type {
+  Validation,
+  ValidationContext,
+  ValidationCorrections,
+  Violation,
+  ViolationPayload,
+} from './types/validation.ts';
 import type { LocaleOptions, ValidatorRunOptions } from './types/validator.ts';
 import { matchingElements, DocumentContext } from './document-context.ts';
 import { resolveLocalised, resolveMessages } from './messages.ts';
@@ -15,6 +21,12 @@ const localisedLabel = (
   label === undefined
     ? {}
     : { label: replaceTextPlaceholders(resolveLocalised(label, locale, fallbackLocale), payload) };
+
+const correctionList = (
+  corrections: ValidationCorrections | undefined,
+  element: HTMLElement,
+  context: ValidationContext,
+) => (typeof corrections === 'function' ? corrections(element, context) : corrections);
 
 /**
  * Runs one validation against one element, producing the parts of a violation that depend on that
@@ -31,9 +43,10 @@ const validateElement = (
     if (condition(element)) return undefined;
 
     const elementPayload = payload?.(element);
+    const context = documentContext.for(element);
     return {
-      corrections: corrections?.map(({ execute, label }) => ({
-        execute: execute(element, documentContext.for(element)),
+      corrections: correctionList(corrections, element, context)?.map(({ execute, label }) => ({
+        execute: execute(element, context),
         ...localisedLabel(label, locales, elementPayload),
       })),
       focus: focus?.(element),
@@ -47,7 +60,7 @@ const validateElement = (
 
   const documentPayload = payload?.(element, context);
   return {
-    corrections: corrections?.map(({ execute, label }) => ({
+    corrections: correctionList(corrections, element, context)?.map(({ execute, label }) => ({
       execute: execute(element, context),
       ...localisedLabel(label, locales, documentPayload),
     })),

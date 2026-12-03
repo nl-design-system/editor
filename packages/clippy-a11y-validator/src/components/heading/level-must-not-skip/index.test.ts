@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { initializeRuleTest } from '../../../test-helpers/initialize-rule-test.ts';
+import { Validator } from '../../../validator.ts';
 import { headingLevelMustNotSkip } from './index.ts';
 
 const { fragment, validate, validator } = initializeRuleTest([headingLevelMustNotSkip]);
@@ -16,19 +17,38 @@ describe('headingLevelMustNotSkip', () => {
       '<p class="nl-paragraph">Kopniveau <strong>3</strong> volgt direct op kopniveau <strong>1</strong></p>',
     );
     expect(violation?.messages.solutions).toEqual([
-      '<p class="nl-paragraph">Gebruik kopniveau <strong>2</strong>, zodat er geen kopniveau wordt overgeslagen.</p>',
+      '<p class="nl-paragraph">Kies een kopniveau dat aansluit op kopniveau <strong>1</strong>: hetzelfde niveau, of één niveau dieper voor een onderliggende kop.</p>',
     ]);
   });
 
-  it('labels its correction', () => {
+  it('offers one level below the preceding heading first, then the same level', () => {
+    const [violation] = validate('<h2>Kosten</h2><h4>Kop</h4>');
+
+    expect(violation?.corrections?.map(({ label }) => label)).toEqual([
+      'Omzetten naar kopniveau 3',
+      'Omzetten naar kopniveau 2',
+    ]);
+  });
+
+  it('never offers level 1, so a skip below the title has a single correction', () => {
     const [violation] = validate('<h1>Titel</h1><h3>Kop</h3>');
 
     expect(violation?.corrections?.map(({ label }) => label)).toEqual(['Omzetten naar kopniveau 2']);
   });
 
+  it('labels its corrections in English', () => {
+    const [violation] = new Validator({ locale: 'en', validations: [headingLevelMustNotSkip] }).validate([
+      Object.assign(document.createElement('div'), { innerHTML: '<h2>Kosten</h2><h4>Kop</h4>' }),
+    ]);
+
+    expect(violation?.corrections?.map(({ label }) => label)).toEqual([
+      'Change to heading level 3',
+      'Change to heading level 2',
+    ]);
+  });
+
   it('reports the levels involved in the payload', () => {
     expect(validate('<h2>Kop</h2><h5>Diep</h5>')[0]?.payload).toEqual({
-      expectedHeadingLevel: 3,
       headingLevel: 5,
       precedingHeadingLevel: 2,
     });
@@ -64,6 +84,14 @@ describe('headingLevelMustNotSkip', () => {
     document.body.replaceChildren(outside, fragment);
     fragment.innerHTML = '<h4>Kop</h4>';
 
+    expect(validator.validate([fragment])).toHaveLength(0);
+  });
+
+  it('retags the heading to the same level as the preceding heading with the second correction', () => {
+    const [violation] = validate('<h2>Kosten</h2><h4 id="kop">Kop</h4>');
+    violation?.corrections?.[1]?.execute();
+
+    expect(fragment.innerHTML).toBe('<h2>Kosten</h2><h2 id="kop">Kop</h2>');
     expect(validator.validate([fragment])).toHaveLength(0);
   });
 

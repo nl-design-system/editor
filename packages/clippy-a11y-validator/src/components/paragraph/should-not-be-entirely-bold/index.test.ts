@@ -43,10 +43,14 @@ describe('paragraphShouldNotBeEntirelyBold', () => {
     expect(validator.validate([fragment])).toHaveLength(0);
   });
 
-  it('offers removing the bold first and converting to a heading second', () => {
-    const [violation] = validate(`<p><strong>${LONG}</strong></p>`);
+  it('offers removing the bold first, then converting to a heading at each level', () => {
+    const [violation] = validate(`<h2>Sectie</h2><p><strong>${LONG}</strong></p>`);
 
-    expect(violation?.corrections?.map(({ label }) => label)).toEqual(['Dikgedrukt verwijderen', 'Omzetten naar kop']);
+    expect(violation?.corrections?.map(({ label }) => label)).toEqual([
+      'Dikgedrukt verwijderen',
+      'Omzetten naar kopniveau 3',
+      'Omzetten naar kopniveau 2',
+    ]);
   });
 
   it('converts the paragraph to a heading one level below the preceding heading', () => {
