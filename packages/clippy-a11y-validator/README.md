@@ -127,6 +127,9 @@ the elements before and after it. Add `corrections` for the fixes the validator 
 to fill placeholders such as `{text}` in the messages. A correction always receives the context, so a fix can depend
 on the document even when the issue lies in the element itself.
 
+`corrections` can also be a function of the element and the context, for fixes whose number or wording depends on the
+document, such as one correction per heading level the element can move to.
+
 ## Rules
 
 Each rule lives in its own folder under [`src/components`](src/components), grouped by element, e.g.

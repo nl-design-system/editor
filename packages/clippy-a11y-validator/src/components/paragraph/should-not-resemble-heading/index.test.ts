@@ -15,10 +15,25 @@ describe('paragraphShouldNotResembleHeading', () => {
     expect(violation?.messages.solutions?.join('')).toContain('Verander de alinea in een kop.');
   });
 
-  it('labels its correction', () => {
+  it('offers one level below the preceding heading first, then the same level', () => {
+    const [violation] = validate('<h2>Kosten</h2><p><strong>Wat neemt u mee?</strong></p>');
+
+    expect(violation?.corrections?.map(({ label }) => label)).toEqual([
+      'Omzetten naar kopniveau 3',
+      'Omzetten naar kopniveau 2',
+    ]);
+  });
+
+  it('offers only level 2 when no heading precedes it', () => {
     const [violation] = validate('<p><strong>Wat neemt u mee?</strong></p>');
 
-    expect(violation?.corrections?.map(({ label }) => label)).toEqual(['Omzetten naar kop']);
+    expect(violation?.corrections?.map(({ label }) => label)).toEqual(['Omzetten naar kopniveau 2']);
+  });
+
+  it('never offers level 1 after the title', () => {
+    const [violation] = validate('<h1>Titel</h1><p><strong>Wat neemt u mee?</strong></p>');
+
+    expect(violation?.corrections?.map(({ label }) => label)).toEqual(['Omzetten naar kopniveau 2']);
   });
 
   it('treats b the same as strong', () => {
@@ -67,11 +82,18 @@ describe('paragraphShouldNotResembleHeading', () => {
     expect(validator.validate([fragment])).toHaveLength(0);
   });
 
-  it('converts to a level 1 when no heading precedes it', () => {
+  it('converts to the same level as the preceding heading with the second correction', () => {
+    const [violation] = validate('<h2>Kosten</h2><p><strong>Wat neemt u mee?</strong></p>');
+    violation?.corrections?.[1]?.execute();
+
+    expect(fragment.innerHTML).toBe('<h2>Kosten</h2><h2>Wat neemt u mee?</h2>');
+  });
+
+  it('converts to a level 2 when no heading precedes it', () => {
     const [violation] = validate('<p><strong>Paspoort aanvragen</strong></p>');
     violation?.corrections?.[0]?.execute();
 
-    expect(fragment.innerHTML).toBe('<h1>Paspoort aanvragen</h1>');
+    expect(fragment.innerHTML).toBe('<h2>Paspoort aanvragen</h2>');
   });
 
   it('does not propose a level beyond 6', () => {

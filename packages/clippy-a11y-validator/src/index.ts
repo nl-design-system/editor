@@ -10,9 +10,9 @@ export { and, not, or } from './utils/combinators.ts';
 export { changeTagName, ownDescendants, textLines, trimmedText, unwrapElement, visibleTextNodes } from './utils/dom.ts';
 export {
   containsEmphasis,
-  expectedHeadingLevel,
   hasHeadingLength,
   headingLevel,
+  headingLevelOptions,
   precedingHeading,
 } from './components/heading/utils.ts';
 export { hasHeaderColumn, hasHeaderRow, tableRows } from './components/table/utils.ts';
@@ -38,8 +38,6 @@ export type {
   ElementValidationDefinition,
   DocumentValidation,
   DocumentValidationCondition,
-  DocumentValidationCorrection,
-  DocumentValidationCorrectionList,
   DocumentValidationDefinition,
   FocusViolationFunction,
   ValidationCondition,
@@ -52,4 +50,5 @@ export type {
   ViolationCorrection,
   ViolationCorrectionList,
   ViolationPayload,
+  ValidationCorrections,
 } from './types/validation.ts';

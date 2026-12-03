@@ -12,13 +12,28 @@ describe('headingLevelOneMustBeUnique', () => {
     expect(violation?.severity).toBe('error');
     expect(violation?.scope).toBe('document');
     expect(violation?.messages.title).toBe('Meer dan één kop van niveau 1 op de pagina');
-    expect(violation?.messages.solutions?.join('')).toContain('kopniveau 2');
+    expect(violation?.messages.solutions?.join('')).toContain('aansluit op de kop ervoor');
   });
 
   it('labels its correction', () => {
     const [violation] = validate('<h1>Eerste</h1><h1>Tweede</h1>');
 
     expect(violation?.corrections?.map(({ label }) => label)).toEqual(['Omzetten naar kopniveau 2']);
+  });
+
+  it('offers the level of the preceding heading first, then one level below', () => {
+    const [violation] = validate('<h1>Eerste</h1><h2>Sectie</h2><h1>Tweede</h1>');
+
+    expect(violation?.corrections?.map(({ label }) => label)).toEqual([
+      'Omzetten naar kopniveau 2',
+      'Omzetten naar kopniveau 3',
+    ]);
+  });
+
+  it('offers a single level when the preceding heading is level 6', () => {
+    const [violation] = validate('<h1>Eerste</h1><h6>Diep</h6><h1>Tweede</h1>');
+
+    expect(violation?.corrections?.map(({ label }) => label)).toEqual(['Omzetten naar kopniveau 6']);
   });
 
   it('reports the duplicate, not the first heading', () => {
