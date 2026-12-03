@@ -4,7 +4,7 @@ import { defineValidation } from '../../../define-validation.ts';
 import { not } from '../../../utils/combinators.ts';
 import { hasHeadingLength } from '../../heading/utils.ts';
 import { paragraphValidationRules } from '../constants.ts';
-import { isEntirelyBold, replaceWithHeading } from '../utils.ts';
+import { convertToHeadingCorrections, isEntirelyBold } from '../utils.ts';
 import { messages } from './messages.ts';
 
 /** Short, entirely bold text reads as a heading rather than as prose. */
@@ -13,12 +13,7 @@ export const resemblesHeading: ValidationCondition = (paragraph) =>
 
 export const paragraphShouldNotResembleHeading = defineValidation({
   condition: not(resemblesHeading),
-  corrections: [
-    {
-      execute: (paragraph, context) => () => replaceWithHeading(paragraph, context),
-      label: { en: 'Convert to heading', nl: 'Omzetten naar kop' },
-    },
-  ],
+  corrections: (_paragraph, context) => convertToHeadingCorrections(context),
   documentationId: 'eaff75d3-c9ae-4a03-81b0-05050d7d8b5a',
   messages,
   rule: paragraphValidationRules.PARAGRAPH_SHOULD_NOT_RESEMBLE_HEADING,

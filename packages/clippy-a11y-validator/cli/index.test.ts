@@ -150,13 +150,14 @@ describe('validate-html', () => {
 
     expect(stderr).toContain('warning: PARAGRAPH_SHOULD_NOT_BE_ENTIRELY_BOLD — Hele alinea is dikgedrukt');
     expect(stderr).toContain('Dikgedrukt verwijderen');
-    expect(stderr).toContain('Omzetten naar kop');
+    expect(stderr).toContain('Omzetten naar kopniveau 3');
+    expect(stderr).toContain('Omzetten naar kopniveau 2');
     expect(stderr).toContain('Skip');
   });
 
   it('leaves an issue with several corrections alone when it is skipped or goes unanswered', async () => {
     const [skipped, unanswered] = await Promise.all([
-      runWithInput(`${DOWN}${DOWN}${ENTER}`, FIXTURE, '--diff'),
+      runWithInput(`${DOWN}${DOWN}${DOWN}${ENTER}`, FIXTURE, '--diff'),
       run(FIXTURE, '--diff'),
     ]);
 

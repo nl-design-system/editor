@@ -48,7 +48,7 @@ describe('headingShouldNotBeTooLong', () => {
     });
     fragment.innerHTML = `<p><strong>${'a'.repeat(61)}</strong></p>`;
     const [violation] = boldThenHeading.validate([fragment]);
-    violation?.corrections?.find(({ label }) => label === 'Omzetten naar kop')?.execute();
+    violation?.corrections?.find(({ label }) => label === 'Omzetten naar kopniveau 2')?.execute();
 
     expect(boldThenHeading.validate([fragment]).map(({ rule }) => rule)).toEqual(['HEADING_SHOULD_NOT_BE_TOO_LONG']);
   });

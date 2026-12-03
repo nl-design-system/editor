@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { DocumentContext } from '../../document-context.ts';
 import { render } from '../../test-helpers/render.ts';
-import { containsEmphasis, expectedHeadingLevel, hasHeadingLength, headingLevel, precedingHeading } from './utils.ts';
+import { containsEmphasis, hasHeadingLength, headingLevel, headingLevelOptions, precedingHeading } from './utils.ts';
 
 /** The context a document validation would receive for the element `selector` matches inside `fragment`. */
 const contextFor = (fragment: Element, selector: string) =>
@@ -94,7 +94,7 @@ describe('precedingHeading', () => {
   });
 });
 
-describe('expectedHeadingLevel', () => {
+describe('headingLevelOptions', () => {
   let fragment: HTMLElement;
 
   beforeEach(() => {
@@ -102,21 +102,30 @@ describe('expectedHeadingLevel', () => {
     document.body.replaceChildren(fragment);
   });
 
-  const levelFor = (html: string, selector: string): number => {
+  const optionsFor = (html: string, selector: string, currentLevel?: number): number[] => {
     fragment.innerHTML = html;
-    return expectedHeadingLevel(contextFor(fragment, selector));
+    return headingLevelOptions(contextFor(fragment, selector), { currentLevel });
   };
 
-  it('is level one without a preceding heading', () => {
-    expect(levelFor('<p>tekst</p>', 'p')).toBe(1);
+  it('is level two without a preceding heading', () => {
+    expect(optionsFor('<p>tekst</p>', 'p')).toEqual([2]);
   });
 
-  it('is one level below the nearest preceding heading', () => {
-    expect(levelFor('<h2>Kop</h2><p>tekst</p>', 'p')).toBe(3);
+  it('offers one level below the preceding heading, then its level', () => {
+    expect(optionsFor('<h2>Kop</h2><p>tekst</p>', 'p')).toEqual([3, 2]);
   });
 
-  it('never goes deeper than level six', () => {
-    expect(levelFor('<h6>Kop</h6><p>tekst</p>', 'p')).toBe(6);
+  it('puts the level nearest the current level first', () => {
+    expect(optionsFor('<h3>Kop</h3><p>tekst</p>', 'p', 1)).toEqual([3, 4]);
+    expect(optionsFor('<h2>Kop</h2><p>tekst</p>', 'p', 5)).toEqual([3, 2]);
+  });
+
+  it('never offers level 1', () => {
+    expect(optionsFor('<h1>Kop</h1><p>tekst</p>', 'p')).toEqual([2]);
+  });
+
+  it('offers a single level six after a level six', () => {
+    expect(optionsFor('<h6>Kop</h6><p>tekst</p>', 'p')).toEqual([6]);
   });
 });
 

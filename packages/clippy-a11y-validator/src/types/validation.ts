@@ -51,19 +51,17 @@ export type ElementValidationCorrection<E extends HTMLElement = HTMLElement> = {
   label?: ByLocale<string>;
 };
 
-/** A correction receives the surrounding document whatever the scope of its rule. */
-export type DocumentValidationCorrection<E extends HTMLElement = HTMLElement> = ElementValidationCorrection<E>;
-
 export type ElementValidationCorrectionList<E extends HTMLElement = HTMLElement> = ElementValidationCorrection<E>[];
 
-export type DocumentValidationCorrectionList<E extends HTMLElement = HTMLElement> = DocumentValidationCorrection<E>[];
+export type ValidationCorrections<E extends HTMLElement = HTMLElement> =
+  ElementValidationCorrectionList<E> | ((element: E, context: ValidationContext) => ElementValidationCorrectionList<E>);
 
 export type ElementValidationDefinition<
   S extends Selector = Selector,
   E extends HTMLElement = ElementFor<S>,
 > = SharedValidationDefinition<S> & {
   condition: ValidationCondition<E>;
-  corrections?: ElementValidationCorrectionList<E>;
+  corrections?: ValidationCorrections<E>;
   focus?: (element: E) => FocusViolationFunction;
   payload?: (element: E) => ViolationPayload;
   scope: 'element';
@@ -74,7 +72,7 @@ export type DocumentValidationDefinition<
   E extends HTMLElement = ElementFor<S>,
 > = SharedValidationDefinition<S> & {
   condition: DocumentValidationCondition<E>;
-  corrections?: DocumentValidationCorrectionList<E>;
+  corrections?: ValidationCorrections<E>;
   focus?: (element: E, context: ValidationContext) => FocusViolationFunction;
   payload?: (element: E, context: ValidationContext) => ViolationPayload;
   scope: 'document';
