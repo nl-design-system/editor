@@ -1,5 +1,15 @@
 # @nl-design-system-community/ckeditor-plugin
 
+## 0.5.5
+
+### Patch Changes
+
+- de7b2d5: Put the caret inside an empty paragraph when you jump to its notification, instead of at the end of the paragraph before it, and scroll the page to it while the drawer is open.
+- 5fc7f8b: Make fixes applied from the validations sidebar undoable, and stop them from clearing the existing undo history.
+- Updated dependencies [de7b2d5]
+- Updated dependencies [a613c40]
+  - @nl-design-system-community/editor@4.0.4
+
 ## 0.5.4
 
 ### Patch Changes
