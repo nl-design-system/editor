@@ -7,13 +7,14 @@ import {
 } from '@nl-design-system-community/clippy-a11y-validator';
 import { createTwoFilesPatch, FILE_HEADERS_ONLY } from 'diff';
 import { Window } from 'happy-dom';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { readdirSync, statSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { extname, join, relative, resolve } from 'node:path';
 import { parseArgs, styleText } from 'node:util';
 
 const MANIFEST = join(import.meta.dirname, '..', 'package.json');
 
-const { name: PACKAGE_NAME } = JSON.parse(readFileSync(MANIFEST, 'utf8')) as { name: string };
+const { name: PACKAGE_NAME } = JSON.parse(await readFile(MANIFEST, 'utf8')) as { name: string };
 
 const HTML_EXTENSIONS = ['.htm', '.html'];
 
@@ -36,10 +37,13 @@ Options:
                     document changes. When an issue offers more than one, ask
                     which; without an answer on stdin, it is left as it is.
                     Nothing is written to disk
+  --root <selector> Use this CSS selector as starting point
+                    Repeatable
   --skip <selector> Drop everything matching this CSS selector before validating,
                     for demo or example markup that is wrong on purpose.
                     Repeatable
   --help, -h        Show this help
+  --verbose, -v     Log more about the process
 
 Exit codes:
   0                 No issues above info severity found
@@ -121,18 +125,34 @@ async function chooseCorrection({ html, labels, rule, severity, title }: Correct
   return choice === SKIP ? null : choice;
 }
 
-async function collectViolations(files: readonly string[], fix: boolean, skip: readonly string[]) {
+async function collectViolations(
+  files: readonly string[],
+  fix: boolean,
+  skip: readonly string[],
+  rootSelectors?: string[],
+  verbose?: boolean,
+) {
   const byFile: ({ file: string } & Awaited<ReturnType<typeof validateDocument>>)[] = [];
-
   for (const file of files) {
-    byFile.push({ file, ...(await validateDocument(file, fix, skip)) }); // NOSONAR: one prompt at a time
+    byFile.push({ file, ...(await validateDocument(file, fix, skip, rootSelectors, verbose)) });
   }
 
   return byFile;
 }
 
-async function validateDocument(file: string, fix: boolean, skip: readonly string[]) {
-  const document = new DOMParser().parseFromString(readFileSync(file, 'utf8'), 'text/html');
+async function validateDocument(
+  file: string,
+  fix: boolean,
+  skip: readonly string[],
+  rootSelectors: string[] = ['body'],
+  verbose: boolean = false,
+) {
+  const fileContent = await readFile(file, 'utf8');
+  const document = new DOMParser().parseFromString(fileContent, 'text/html');
+
+  if (verbose) {
+    console.log(`Validate ${file}`);
+  }
 
   for (const selector of skip) {
     try {
@@ -143,7 +163,9 @@ async function validateDocument(file: string, fix: boolean, skip: readonly strin
   }
 
   const validator = new Validator({ validations: Object.values(coreValidations) });
-  const violations = validator.validate([document.body]);
+  const roots = Array.from(document.querySelectorAll(rootSelectors.join(', ')));
+  const violations = validator.validate(roots);
+
   // Projected before correcting, so the report shows the markup as found.
   const reported = violations.map(({ element, messages, rule, scope, severity }) => ({
     html: element.outerHTML,
@@ -192,7 +214,9 @@ const { positionals, values } = parseArgs({
     'allow-warnings': { default: false, type: 'boolean' },
     diff: { default: false, type: 'boolean' },
     help: { default: false, short: 'h', type: 'boolean' },
+    root: { multiple: true, type: 'string' },
     skip: { multiple: true, type: 'string' },
+    verbose: { default: false, short: 'v', type: 'boolean' },
   },
 });
 
@@ -216,9 +240,13 @@ const files = positionals.flatMap((argument) => {
 
 if (files.length === 0) fail(`No HTML files found in ${positionals.join(', ')}.`);
 
-const results = await collectViolations(files, values['diff'], values['skip'] ?? []).catch((error: unknown) =>
-  fail(firstLineOf(error)),
-);
+const results = await collectViolations(
+  files,
+  values['diff'],
+  values['skip'] ?? [],
+  values['root'] ?? [],
+  values['verbose'] ?? false,
+).catch((error: unknown) => fail(firstLineOf(error)));
 
 let total = 0;
 let failing = 0;
