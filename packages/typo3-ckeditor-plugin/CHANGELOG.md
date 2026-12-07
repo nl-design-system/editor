@@ -1,5 +1,16 @@
 # @nl-design-system-community/typo3-ckeditor-plugin
 
+## 0.3.7
+
+### Patch Changes
+
+- Updated dependencies [de7b2d5]
+- Updated dependencies [a613c40]
+- Updated dependencies [5fc7f8b]
+- Updated dependencies [49a217f]
+  - @nl-design-system-community/ckeditor-plugin@0.5.5
+  - @nl-design-system-community/editor@4.0.4
+
 ## 0.3.6
 
 ### Patch Changes
