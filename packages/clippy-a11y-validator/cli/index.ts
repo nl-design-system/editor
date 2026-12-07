@@ -162,6 +162,14 @@ async function validateDocument(
     }
   }
 
+  for (const selector of rootSelectors) {
+    try {
+      document.querySelector(selector);
+    } catch {
+      throw new Error(`${selector} is not a valid CSS selector.`);
+    }
+  }
+
   const validator = new Validator({ validations: Object.values(coreValidations) });
   const roots = Array.from(document.querySelectorAll(rootSelectors.join(', ')));
   const violations = validator.validate(roots);
@@ -244,7 +252,7 @@ const results = await collectViolations(
   files,
   values['diff'],
   values['skip'] ?? [],
-  values['root'] ?? [],
+  values['root'],
   values['verbose'] ?? false,
 ).catch((error: unknown) => fail(firstLineOf(error)));
 
