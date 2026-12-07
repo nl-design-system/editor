@@ -27,12 +27,28 @@ npx clippy-validate-html <path...> [options]
 
 Each path is an `.html` or `.htm` file, or a directory to search for them.
 
-| Option              | Description                                                                                                                                                                                                      |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--allow-warnings`  | Exit with `0` when no issues of `error` severity are found.                                                                                                                                                      |
-| `--diff`            | Apply the correction of each issue and show how each document changes. When an issue offers several, ask which one to apply; without an answer on stdin, the issue is left as it is. Nothing is written to disk. |
-| `--skip <selector>` | Remove everything matching this CSS selector before validating, e.g. demo markup that is wrong on purpose. Repeat the option for more selectors.                                                                 |
-| `--help`, `-h`      | Show the usage.                                                                                                                                                                                                  |
+| Option              | Description                                                                                                                                                                                                                                                                                                    |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--allow-warnings`  | Exit with `0` when no issues of `error` severity are found.                                                                                                                                                                                                                                                    |
+| `--diff`            | Apply the correction of each issue and show how each document changes. When an issue offers several, ask which one to apply; without an answer on stdin, the issue is left as it is. Nothing is written to disk.                                                                                               |
+| `--config <path>`   | Tune the rules with the [settings](#validating-content) this TypeScript or JavaScript module exports by default. Without it, `clippy-a11y-validator.config.ts` in the working directory is used when it exists. Unlike the library, the command line defaults to `topHeadingLevel` `1`: a standalone document. |
+| `--skip <selector>` | Remove everything matching this CSS selector before validating, e.g. demo markup that is wrong on purpose. Repeat the option for more selectors.                                                                                                                                                               |
+| `--help`, `-h`      | Show the usage.                                                                                                                                                                                                                                                                                                |
+
+For content below a page's own `<h1>`, with longer headings:
+
+```ts
+// clippy-a11y-validator.config.ts
+import type { ValidatorSettings } from '@nl-design-system-community/clippy-a11y-validator';
+
+export default {
+  maxHeadingLength: 90,
+  topHeadingLevel: 2,
+} satisfies ValidatorSettings;
+```
+
+The configuration is a module the command line imports, so it runs as code: only use one you trust. Node.js strips
+the types of a `.ts` file, so use only TypeScript syntax that can be erased, such as types and `satisfies`, not `enum`.
 
 Every issue is printed with its severity, rule, title and the offending markup:
 
