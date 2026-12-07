@@ -96,7 +96,7 @@ describe('Validator', () => {
     expect(validator.validate([fragment])[0]?.messages.title).toBe('Alinea ziet eruit als een kop');
   });
 
-  it('hands an element validation nothing but its element', () => {
+  it('hands an element validation its element and the settings, nothing about the document', () => {
     const received: unknown[][] = [];
     const spy: Validation = {
       condition: (...args: unknown[]) => {
@@ -113,7 +113,7 @@ describe('Validator', () => {
 
     new Validator({ validations: [spy] }).validate([fragment]);
 
-    expect(received).toEqual([[fragment.querySelector('h1')]]);
+    expect(received).toEqual([[fragment.querySelector('h1'), { settings: { maxHeadingLength: 60 } }]]);
   });
 
   it('lets a document validation read the nearest earlier match across fragments, in the order they are given', () => {

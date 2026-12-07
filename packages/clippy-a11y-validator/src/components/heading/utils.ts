@@ -1,14 +1,13 @@
 import type { ValidationCondition, ValidationContext } from '../../types/validation.ts';
 import { selectors } from '../../consts/selectors.ts';
+import { defaultSettings } from '../../settings.ts';
 import { trimmedText } from '../../utils/dom.ts';
-
-/** Whether the text of an element is short enough to pass for a heading. Length is likely to become configurable */
-const MAX_HEADING_LENGTH = 60;
 
 /** The deepest level the HTML heading elements offer, so a correction never proposes an `h7`. */
 const MAX_HEADING_LEVEL = 6;
 
-export const hasHeadingLength = (element: Element): boolean => trimmedText(element).length <= MAX_HEADING_LENGTH;
+export const hasHeadingLength = (element: Element, maxLength: number = defaultSettings.maxHeadingLength): boolean =>
+  trimmedText(element).length <= maxLength;
 
 export const headingLevel = (element: Element): number => Number.parseInt(element.tagName.slice(1), 10);
 

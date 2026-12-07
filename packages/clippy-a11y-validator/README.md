@@ -80,6 +80,19 @@ Pass `severities` to run only some of the validations:
 validator.validate([content], { severities: ['error', 'warning'] });
 ```
 
+Pass `settings` to tune the rules to your content:
+
+```ts
+const validator = new Validator({
+  settings: { maxHeadingLength: 90 },
+  validations: Object.values(coreValidations),
+});
+```
+
+| Setting            | Description                                                                                     |
+| ------------------ | ----------------------------------------------------------------------------------------------- |
+| `maxHeadingLength` | Headings with more characters are reported by `HEADING_SHOULD_NOT_BE_TOO_LONG`. Defaults to 60. |
+
 ### Violations
 
 Each violation has:
@@ -122,10 +135,10 @@ const abbreviationMustHaveTitle = defineValidation({
 const unregister = validator.register(abbreviationMustHaveTitle);
 ```
 
-`condition` returns `true` when the element is fine. A `document` scoped validation also receives a context to look at
-the elements before and after it. Add `corrections` for the fixes the validator can apply, primary first, and `payload`
-to fill placeholders such as `{text}` in the messages. A correction always receives the context, so a fix can depend
-on the document even when the issue lies in the element itself.
+`condition` returns `true` when the element is fine. It also receives a context with the `settings`; for a `document`
+scoped validation, the context can also look at the elements before and after it. Add `corrections` for the fixes the
+validator can apply, primary first, and `payload` to fill placeholders such as `{text}` in the messages. A correction
+always receives the context, so a fix can depend on the document even when the issue lies in the element itself.
 
 ## Rules
 
