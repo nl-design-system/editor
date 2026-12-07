@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { initializeRuleTest } from '../../../test-helpers/initialize-rule-test.ts';
+import { Validator } from '../../../validator.ts';
 import { headingMustStartAtLevelOne } from './index.ts';
 
-const { fragment, validate, validator } = initializeRuleTest([headingMustStartAtLevelOne]);
+const { fragment, validate, validator } = initializeRuleTest([headingMustStartAtLevelOne], { topHeadingLevel: 1 });
 
 describe('headingMustStartAtLevelOne', () => {
   it('flags a document whose first heading is not a level 1', () => {
@@ -52,6 +53,13 @@ describe('headingMustStartAtLevelOne', () => {
 
   it('does not report a document without any headings', () => {
     expect(validate('<p>alleen tekst</p><ul><li>item</li></ul>')).toHaveLength(0);
+  });
+
+  it("does not report content below the page's own level 1, the default", () => {
+    const below = new Validator({ validations: [headingMustStartAtLevelOne] });
+    fragment.innerHTML = '<h2>Kop</h2><p>tekst</p>';
+
+    expect(below.validate([fragment])).toHaveLength(0);
   });
 
   it('retags the heading to a level 1 when corrected', () => {

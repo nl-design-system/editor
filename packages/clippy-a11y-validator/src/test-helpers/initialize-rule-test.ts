@@ -1,5 +1,6 @@
 import { beforeEach } from 'vitest';
 import type { Validation, Violation } from '../types/validation.ts';
+import type { ValidatorSettings } from '../types/validator.ts';
 import { Validator } from '../validator.ts';
 
 export type RuleTest = {
@@ -12,9 +13,9 @@ export type RuleTest = {
  * The fixture every rule test needs. Call once per file, at module scope; the fragment is reused across tests, so
  * it stays safe to destructure.
  */
-export const initializeRuleTest = (validations: readonly Validation[]): RuleTest => {
+export const initializeRuleTest = (validations: readonly Validation[], settings?: ValidatorSettings): RuleTest => {
   const fragment = document.createElement('div');
-  const validator = new Validator({ validations });
+  const validator = new Validator({ settings, validations });
 
   const validate = (html: string): Violation[] => {
     fragment.innerHTML = html;

@@ -14,11 +14,16 @@ export const headingLevel = (element: Element): number => Number.parseInt(elemen
 export const precedingHeading = ({ precedingMatches }: ValidationContext): HTMLElement | null =>
   precedingMatches(selectors.HEADING)[0] ?? null;
 
-/** One level below the nearest preceding heading, so the element slots into the outline without skipping. */
+/**
+ * One level below the nearest preceding heading, so the element slots into the outline without skipping. Without one,
+ * the outline's top level.
+ */
 export const expectedHeadingLevel = (context: ValidationContext): number => {
   const preceding = precedingHeading(context);
 
-  return preceding === null ? 1 : Math.min(headingLevel(preceding) + 1, MAX_HEADING_LEVEL);
+  return preceding === null
+    ? context.settings.topHeadingLevel
+    : Math.min(headingLevel(preceding) + 1, MAX_HEADING_LEVEL);
 };
 
 export const containsEmphasis: ValidationCondition = (element) =>

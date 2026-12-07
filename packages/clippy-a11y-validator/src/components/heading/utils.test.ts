@@ -1,11 +1,12 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { DocumentContext } from '../../document-context.ts';
+import { defaultSettings } from '../../settings.ts';
 import { render } from '../../test-helpers/render.ts';
 import { containsEmphasis, expectedHeadingLevel, hasHeadingLength, headingLevel, precedingHeading } from './utils.ts';
 
 /** The context a document validation would receive for the element `selector` matches inside `fragment`. */
-const contextFor = (fragment: Element, selector: string) =>
-  new DocumentContext([fragment]).for(fragment.querySelector<HTMLElement>(selector)!);
+const contextFor = (fragment: Element, selector: string, settings = defaultSettings) =>
+  new DocumentContext([fragment], settings).for(fragment.querySelector<HTMLElement>(selector)!);
 
 describe('hasHeadingLength', () => {
   it('is true up to the maximum heading length', () => {
@@ -102,13 +103,15 @@ describe('expectedHeadingLevel', () => {
     document.body.replaceChildren(fragment);
   });
 
-  const levelFor = (html: string, selector: string): number => {
+  const levelFor = (html: string, selector: string, settings = defaultSettings): number => {
     fragment.innerHTML = html;
-    return expectedHeadingLevel(contextFor(fragment, selector));
+    return expectedHeadingLevel(contextFor(fragment, selector, settings));
   };
 
-  it('is level one without a preceding heading', () => {
-    expect(levelFor('<p>tekst</p>', 'p')).toBe(1);
+  it('is the top heading level without a preceding heading', () => {
+    expect(levelFor('<p>tekst</p>', 'p')).toBe(2);
+    expect(levelFor('<p>tekst</p>', 'p', { ...defaultSettings, topHeadingLevel: 1 })).toBe(1);
+    expect(levelFor('<p>tekst</p>', 'p', { ...defaultSettings, topHeadingLevel: 4 })).toBe(4);
   });
 
   it('is one level below the nearest preceding heading', () => {
