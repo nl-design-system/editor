@@ -213,6 +213,20 @@ describe('validate-html', () => {
     expect(stdout).toContain('4 issue(s) found in 1 document(s).');
   });
 
+  it('validates only within the elements matching --root', async () => {
+    const { stdout } = await run(FIXTURE, '--root', 'section:first-of-type');
+
+    expect(stdout).toContain('1 issue(s) found in 1 document(s).');
+    expect(stdout).toContain('warning: PARAGRAPH_SHOULD_NOT_BE_ENTIRELY_BOLD');
+    expect(stdout).not.toContain('PARAGRAPH_SHOULD_NOT_BE_EMPTY');
+  });
+
+  it('validates within every --root it is given', async () => {
+    const { stdout } = await run(FIXTURE, '--root', 'section:first-of-type', '--root', 'section:last-of-type');
+
+    expect(stdout).toContain('20 issue(s) found in 1 document(s).');
+  });
+
   it('exits with 0 when every issue found has info severity', async () => {
     const { code, stdout } = await run(FIXTURE, '--skip', 'section');
 
@@ -245,6 +259,13 @@ describe('validate-html', () => {
 
     expect(stderr).toContain('[[nonsense is not a valid CSS selector.');
     expect(stderr).not.toContain('at UtilityScript');
+    expect(code).toBe(2);
+  });
+
+  it('refuses a --root that is not a valid CSS selector', async () => {
+    const { code, stderr } = await run(FIXTURE, '--root', 'section', '--root', '[[nonsense');
+
+    expect(stderr).toBe('[[nonsense is not a valid CSS selector.\n');
     expect(code).toBe(2);
   });
 
