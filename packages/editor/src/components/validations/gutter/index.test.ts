@@ -331,5 +331,21 @@ describe('<clippy-validations-gutter>', () => {
         .poll(() => flag(indicatorFor(gutter, heading)!).right)
         .toBeCloseTo(content.getBoundingClientRect().left, 0);
     });
+
+    it('aligns to the children of a display: contents review root', async () => {
+      const { gutter, heading } = await renderOverlay(
+        '<div style="max-inline-size: 30rem; margin-inline: auto"><main style="display: contents"><h1>Titel</h1><p>Tekst</p><h3>Overgeslagen</h3></main></div>',
+      );
+
+      const box = gutter.getBoundingClientRect();
+      expect(box.width).toBeGreaterThan(0);
+      expect(box.height).toBeGreaterThan(0);
+      const indicator = indicators(gutter)[0].getBoundingClientRect();
+      expect(indicator.top).toBeCloseTo(heading.getBoundingClientRect().top, 0);
+      expect(flag(indicators(gutter)[0]).right).toBeCloseTo(
+        document.querySelector('h1')!.getBoundingClientRect().left,
+        0,
+      );
+    });
   });
 });
