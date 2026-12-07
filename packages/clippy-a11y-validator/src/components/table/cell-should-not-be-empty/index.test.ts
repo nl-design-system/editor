@@ -32,6 +32,12 @@ describe('tableCellShouldNotBeEmpty', () => {
     expect(validate('<table><tbody><tr><td>C1</td><th>H1</th></tr></tbody></table>')).toHaveLength(0);
   });
 
+  it('accepts a cell that contains only an element with the img role', () => {
+    expect(
+      validate('<table><tbody><tr><td><div role="img" aria-label="Kleurblok"></div></td></tr></tbody></table>'),
+    ).toHaveLength(0);
+  });
+
   it('ignores elements that are not cells', () => {
     expect(validate('<table><caption></caption><tbody><tr></tr></tbody></table>')).toHaveLength(0);
   });
