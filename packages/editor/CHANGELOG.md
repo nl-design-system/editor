@@ -1,5 +1,12 @@
 # @nl-design-system-community/editor
 
+## 4.0.5
+
+### Patch Changes
+
+- Updated dependencies [63ef622]
+  - @nl-design-system-community/clippy-a11y-validator@1.1.0
+
 ## 4.0.4
 
 ### Patch Changes

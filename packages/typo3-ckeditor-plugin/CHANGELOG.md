@@ -1,5 +1,12 @@
 # @nl-design-system-community/typo3-ckeditor-plugin
 
+## 0.3.8
+
+### Patch Changes
+
+- @nl-design-system-community/editor@4.0.5
+  - @nl-design-system-community/ckeditor-plugin@0.5.6
+
 ## 0.3.7
 
 ### Patch Changes
