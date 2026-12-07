@@ -20,7 +20,12 @@ export { isEmptyOrWhitespace } from './utils/text.ts';
 export { getDocumentationComponentRuleById } from './documentation.ts';
 export { resolveMessages } from './messages.ts';
 export { Validator } from './validator.ts';
-export type { LocaleOptions, ValidatorConstructorOptions, ValidatorRunOptions } from './types/validator.ts';
+export type {
+  LocaleOptions,
+  ValidatorConstructorOptions,
+  ValidatorRunOptions,
+  ValidatorSettings,
+} from './types/validator.ts';
 export type {
   ByLocale,
   Locale,
@@ -33,6 +38,7 @@ export type { CoreSelector, ElementFor, Selector } from './types/selector.ts';
 export type {
   CorrectViolationFunction,
   ElementValidation,
+  ElementValidationContext,
   ElementValidationCorrection,
   ElementValidationCorrectionList,
   ElementValidationDefinition,
