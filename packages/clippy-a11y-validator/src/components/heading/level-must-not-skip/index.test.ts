@@ -54,6 +54,14 @@ describe('headingLevelMustNotSkip', () => {
     expect(validate('<section><h2>Kosten</h2></section><h4>Kop</h4>')).toHaveLength(1);
   });
 
+  it('accepts the first heading of a section, whatever the headings before the section', () => {
+    expect(validate('<h2>Referenties</h2><section role="note"><h4>Belangrijk</h4></section>')).toHaveLength(0);
+  });
+
+  it('flags a skip within a section', () => {
+    expect(validate('<h1>Titel</h1><section><h2>Kosten</h2><h4>Kop</h4></section>')).toHaveLength(1);
+  });
+
   it('flags each skip separately', () => {
     expect(validate('<h1>Een</h1><h3>Twee</h3><h5>Drie</h5>')).toHaveLength(2);
   });

@@ -5,11 +5,17 @@ import { headingValidationRules } from '../constants.ts';
 import { expectedHeadingLevel, headingLevel, precedingHeading } from '../utils.ts';
 import { messages } from './messages.ts';
 
+const SECTIONING_CONTENT = 'article, aside, nav, section';
+
+/** A heading inside a section only continues the headings before it in that section. */
 export const headingLevelMustNotSkip = defineValidation({
   condition: (heading, context) => {
     const preceding = precedingHeading(context);
+    const section = heading.closest(SECTIONING_CONTENT);
 
-    return preceding === null || headingLevel(heading) <= headingLevel(preceding) + 1;
+    if (preceding === null || (section !== null && !section.contains(preceding))) return true;
+
+    return headingLevel(heading) <= headingLevel(preceding) + 1;
   },
   corrections: [
     {
