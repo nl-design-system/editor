@@ -10,6 +10,12 @@ export type LocaleOptions = {
 export type ValidatorSettings = {
   /** Headings with more characters are reported by `HEADING_SHOULD_NOT_BE_TOO_LONG`. Defaults to 60. */
   maxHeadingLength?: number;
+  /**
+   * The level the content's outline starts at. `2`, the default, suits content below the page's own `<h1>`;
+   * `1` suits a standalone document and turns on `HEADING_MUST_START_AT_LEVEL_ONE`; deeper levels suit content
+   * nested further down the page.
+   */
+  topHeadingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 };
 
 export type ValidatorConstructorOptions = LocaleOptions & {
