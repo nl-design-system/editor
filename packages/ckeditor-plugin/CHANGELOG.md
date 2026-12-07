@@ -1,5 +1,11 @@
 # @nl-design-system-community/ckeditor-plugin
 
+## 0.5.6
+
+### Patch Changes
+
+- @nl-design-system-community/editor@4.0.5
+
 ## 0.5.5
 
 ### Patch Changes

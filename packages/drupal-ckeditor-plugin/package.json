@@ -1,6 +1,6 @@
 {
   "name": "@nl-design-system-community/drupal-ckeditor-plugin",
-  "version": "0.7.5",
+  "version": "0.7.6",
   "license": "EUPL-1.2",
   "publishConfig": {
     "access": "public",

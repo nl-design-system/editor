@@ -1,5 +1,11 @@
 # @nl-design-system-community/clippy-a11y-validator
 
+## 1.1.0
+
+### Minor Changes
+
+- 63ef622: Add command line options `--root <selector>` and `--verbose`.
+
 ## 1.0.0
 
 ### Major Changes
