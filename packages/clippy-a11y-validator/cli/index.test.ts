@@ -87,6 +87,16 @@ describe('validate-html', () => {
     ]);
   });
 
+  it('expects a standalone document that starts with an h1, unless topHeadingLevel says otherwise', async () => {
+    const [standalone, embedded] = await Promise.all([
+      run(FIXTURE, '--skip', 'h1'),
+      run(FIXTURE, '--skip', 'h1', '--settings', '{"topHeadingLevel":2}'),
+    ]);
+
+    expect(standalone.stdout).toContain('info: HEADING_MUST_START_AT_LEVEL_ONE');
+    expect(embedded.stdout).not.toContain('HEADING_MUST_START_AT_LEVEL_ONE');
+  });
+
   it('leaves the well-formed heading outline of the fixture alone', async () => {
     const { stdout } = await run(FIXTURE);
 
@@ -214,7 +224,7 @@ describe('validate-html', () => {
   });
 
   it('validates only within the elements matching --root', async () => {
-    const { stdout } = await run(FIXTURE, '--root', 'section:first-of-type');
+    const { stdout } = await run(FIXTURE, '--root', 'section:first-of-type', '--settings', '{"topHeadingLevel":2}');
 
     expect(stdout).toContain('1 issue(s) found in 1 document(s).');
     expect(stdout).toContain('warning: PARAGRAPH_SHOULD_NOT_BE_ENTIRELY_BOLD');
@@ -222,9 +232,42 @@ describe('validate-html', () => {
   });
 
   it('validates within every --root it is given', async () => {
-    const { stdout } = await run(FIXTURE, '--root', 'section:first-of-type', '--root', 'section:last-of-type');
+    const { stdout } = await run(
+      FIXTURE,
+      '--root',
+      'section:first-of-type',
+      '--root',
+      'section:last-of-type',
+      '--settings',
+      '{"topHeadingLevel":2}',
+    );
 
     expect(stdout).toContain('20 issue(s) found in 1 document(s).');
+  });
+
+  it('tunes the rules with --settings', async () => {
+    const [standard, tuned] = await Promise.all([
+      run(FIXTURE, '--skip', 'section'),
+      run(FIXTURE, '--skip', 'section', '--settings', '{"maxHeadingLength":10}'),
+    ]);
+
+    expect(standard.stdout).not.toContain('HEADING_SHOULD_NOT_BE_TOO_LONG');
+    expect(tuned.stdout).toContain('info: HEADING_SHOULD_NOT_BE_TOO_LONG');
+    expect(tuned.stdout).toContain('<h1>Paspoort aanvragen</h1>');
+  });
+
+  it.each([
+    ['{maxHeadingLength:10}', '--settings expects a JSON object, not {maxHeadingLength:10}.'],
+    ['[10]', '--settings expects a JSON object, not [10].'],
+    ['{"maxLength":10}', '--settings has an unknown setting: maxLength.'],
+    ['{"maxHeadingLength":"lang"}', 'maxHeadingLength in --settings expects a positive whole number.'],
+    ['{"topHeadingLevel":7}', 'topHeadingLevel in --settings expects a whole number from 1 to 6.'],
+    ['{"topHeadingLevel":2.5}', 'topHeadingLevel in --settings expects a whole number from 1 to 6.'],
+  ])('refuses --settings %s', async (settings, message) => {
+    const { code, stderr } = await run(FIXTURE, '--settings', settings);
+
+    expect(stderr).toBe(`${message}\n`);
+    expect(code).toBe(2);
   });
 
   it('exits with 0 when every issue found has info severity', async () => {
