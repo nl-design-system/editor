@@ -213,8 +213,16 @@ export class Gutter extends LitElement {
     }
   }
 
+  #contentBox(content: HTMLElement): DOMRect {
+    if (getComputedStyle(content).display !== 'contents') return content.getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(content);
+    if (this.parentNode === content) range.setEndBefore(this);
+    return range.getBoundingClientRect();
+  }
+
   #alignTo(content: HTMLElement): void {
-    const box = content.getBoundingClientRect();
+    const box = this.#contentBox(content);
     Object.assign(this.style, {
       blockSize: `${box.height}px`,
       inlineSize: `${box.width}px`,
