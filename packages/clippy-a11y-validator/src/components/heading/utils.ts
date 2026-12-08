@@ -26,9 +26,8 @@ export const headingLevelOptions = (
   const preceding = precedingHeading(context);
   if (preceding === null) return [];
 
-  const sameLevel = headingLevel(preceding);
-  const levelBelow = Math.min(sameLevel + 1, MAX_HEADING_LEVEL);
-  const levels = [...new Set([levelBelow, sameLevel])].filter((level) => level > 1);
+  const deepest = Math.min(headingLevel(preceding) + 1, MAX_HEADING_LEVEL);
+  const levels = Array.from({ length: deepest - 1 }, (_, index) => deepest - index);
   if (currentLevel === undefined) return levels;
 
   return levels.sort((a, b) => Math.abs(a - currentLevel) - Math.abs(b - currentLevel));

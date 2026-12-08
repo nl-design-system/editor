@@ -17,7 +17,7 @@ describe('headingLevelMustNotSkip', () => {
       '<p class="nl-paragraph">Kopniveau <strong>3</strong> volgt direct op kopniveau <strong>1</strong></p>',
     );
     expect(violation?.messages.solutions).toEqual([
-      '<p class="nl-paragraph">Kies een kopniveau dat aansluit op kopniveau <strong>1</strong>: hetzelfde niveau, of één niveau dieper voor een onderliggende kop.</p>',
+      '<p class="nl-paragraph">Kies een kopniveau dat aansluit op kopniveau <strong>1</strong>: één niveau dieper voor een onderliggende kop, of hetzelfde of een hoger niveau voor een nieuwe sectie.</p>',
     ]);
   });
 
@@ -25,6 +25,17 @@ describe('headingLevelMustNotSkip', () => {
     const [violation] = validate('<h2>Kosten</h2><h4>Kop</h4>');
 
     expect(violation?.corrections?.map(({ label }) => label)).toEqual([
+      'Omzetten naar kopniveau 3',
+      'Omzetten naar kopniveau 2',
+    ]);
+  });
+
+  it('offers every level that closes a section, nearest the current level first', () => {
+    const [violation] = validate('<h1>1</h1><h2>2</h2><h3>3</h3><h4>4</h4><h5>5</h5><h6>6</h6><h4>4</h4><h6>6</h6>');
+
+    expect(violation?.corrections?.map(({ label }) => label)).toEqual([
+      'Omzetten naar kopniveau 5',
+      'Omzetten naar kopniveau 4',
       'Omzetten naar kopniveau 3',
       'Omzetten naar kopniveau 2',
     ]);
