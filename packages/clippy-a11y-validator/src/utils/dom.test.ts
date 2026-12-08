@@ -52,6 +52,13 @@ describe('changeTagName', () => {
     expect(heading?.className).toBe('lead');
   });
 
+  it('keeps language, direction and lint-ignore attributes', () => {
+    const container = render('<div><p lang="en" dir="rtl" data-random-attribute="value">tekst</p></div>');
+    changeTagName(container.querySelector('p')!, 'h2');
+
+    expect(container.innerHTML).toBe('<h2 lang="en" dir="rtl" data-random-attribute="value">tekst</h2>');
+  });
+
   it('moves the child nodes rather than reserialising them', () => {
     const container = render('<div><p><strong>dik</strong> en gewoon</p></div>');
     const strong = container.querySelector('strong')!;
