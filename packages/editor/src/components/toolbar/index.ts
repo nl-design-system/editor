@@ -485,7 +485,7 @@ export class Toolbar extends LitElement {
         <div class="clippy-toolbar__start">
           ${visibleGroups.map(
             (group) => html`
-              <div class="clippy-toolbar__group" role="group">
+              <div class="clippy-toolbar__group" role="group" focusgroup="toolbar inline">
                 ${group.map((itemId) => {
                   const renderer = renderers.get(itemId);
                   return renderer ? renderer() : nothing;
