@@ -89,6 +89,15 @@ describe('<clippy-toolbar>', () => {
       expect(groups.length).toBeGreaterThan(0);
     });
 
+    it('makes each group a single Tab stop with arrow-key navigation', async () => {
+      const toolbar = document.querySelector(tag)!;
+      const groups = toolbar.shadowRoot!.querySelectorAll('.clippy-toolbar__start [role="group"]');
+
+      for (const group of groups) {
+        expect(group.getAttribute('focusgroup')).toBe('toolbar inline');
+      }
+    });
+
     it('renders the toolbar wrapper with role="toolbar"', async () => {
       const toolbar = document.querySelector(tag)!;
       const wrapper = toolbar.shadowRoot!.querySelector('[role="toolbar"]');
