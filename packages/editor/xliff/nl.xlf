@@ -452,7 +452,7 @@
       </trans-unit>
       <trans-unit id="sd866c761109e386d">
         <source>Editor content</source>
-        <target>Inhoud van de editor</target>
+        <target>Inhoud van de tekstbewerker</target>
       </trans-unit>
       <trans-unit id="sd8f1677c72280555">
         <source>Language: <x id="0" equiv-text="${language}"/></source>

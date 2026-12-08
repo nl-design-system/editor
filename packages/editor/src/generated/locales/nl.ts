@@ -110,7 +110,7 @@
 'sd6eb63a90ca07de1': `Lijst van taalwisselingen`,
 'sd79022be2c5470fc': `Werkbalk tekstbewerker`,
 'sd830252189685028': `Fouten, waarschuwingen en tips`,
-'sd866c761109e386d': `Inhoud van de editor`,
+'sd866c761109e386d': `Inhoud van de tekstbewerker`,
 'sd8f1677c72280555': str`Taal: ${0}`,
 'sdb81093099bff15f': `Documentoverzicht`,
 'sdf946172dfa0328f': `Superscript`,
