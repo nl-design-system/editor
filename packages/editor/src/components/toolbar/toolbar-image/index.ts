@@ -370,7 +370,7 @@ export class ToolbarImageUpload extends LitElement {
                   <clippy-icon slot="iconStart">
                     ${this.constrainProportions ? unsafeSVG(LockIcon) : unsafeSVG(LockOpenIcon)}
                   </clippy-icon>
-                  ${this.constrainProportions ? msg('Unlock aspect ratio') : msg('Lock aspect ratio')}
+                  ${msg('Lock aspect ratio')}
                 </clippy-button>
 
                 <div class="utrecht-form-field utrecht-form-field--text">
