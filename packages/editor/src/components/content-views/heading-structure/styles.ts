@@ -33,7 +33,7 @@ export default css`
   }
 
   .clippy-heading-structure__button {
-    align-items: baseline;
+    align-items: center;
     display: flex;
     inline-size: 100%;
     justify-content: start;
@@ -47,10 +47,8 @@ export default css`
   }
 
   .clippy-heading-structure__text {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
     min-inline-size: 0;
+    overflow-wrap: anywhere;
   }
 
   .clippy-heading-structure__item[data-level='2'] {
