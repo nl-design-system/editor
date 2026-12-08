@@ -111,21 +111,22 @@ describe('headingLevelOptions', () => {
     expect(optionsFor('<p>tekst</p>', 'p')).toEqual([]);
   });
 
-  it('offers one level below the preceding heading, then its level', () => {
+  it('offers every level from one below the preceding heading up to level 2, deepest first', () => {
     expect(optionsFor('<h2>Kop</h2><p>tekst</p>', 'p')).toEqual([3, 2]);
+    expect(optionsFor('<h4>Kop</h4><p>tekst</p>', 'p')).toEqual([5, 4, 3, 2]);
   });
 
   it('puts the level nearest the current level first', () => {
-    expect(optionsFor('<h3>Kop</h3><p>tekst</p>', 'p', 1)).toEqual([3, 4]);
-    expect(optionsFor('<h2>Kop</h2><p>tekst</p>', 'p', 5)).toEqual([3, 2]);
+    expect(optionsFor('<h3>Kop</h3><p>tekst</p>', 'p', 1)).toEqual([2, 3, 4]);
+    expect(optionsFor('<h4>Kop</h4><p>tekst</p>', 'p', 6)).toEqual([5, 4, 3, 2]);
   });
 
   it('never offers level 1', () => {
     expect(optionsFor('<h1>Kop</h1><p>tekst</p>', 'p')).toEqual([2]);
   });
 
-  it('offers a single level six after a level six', () => {
-    expect(optionsFor('<h6>Kop</h6><p>tekst</p>', 'p')).toEqual([6]);
+  it('offers no level beyond 6 after a level six', () => {
+    expect(optionsFor('<h6>Kop</h6><p>tekst</p>', 'p')).toEqual([6, 5, 4, 3, 2]);
   });
 });
 
