@@ -53,6 +53,12 @@ describe('paragraphShouldNotBeEntirelyBold', () => {
     ]);
   });
 
+  it('offers only removing the bold when no heading precedes it', () => {
+    const [violation] = validate(`<p><strong>${LONG}</strong></p>`);
+
+    expect(violation?.corrections?.map(({ label }) => label)).toEqual(['Dikgedrukt verwijderen']);
+  });
+
   it('converts the paragraph to a heading one level below the preceding heading', () => {
     const [violation] = validate(`<h2>Sectie</h2><p><strong>${LONG}</strong></p>`);
     violation?.corrections?.[1]?.execute();

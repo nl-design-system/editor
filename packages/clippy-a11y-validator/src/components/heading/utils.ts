@@ -19,14 +19,12 @@ export const headingLevel = (element: Element): number => Number.parseInt(elemen
 export const precedingHeading = ({ precedingMatches }: ValidationContext): HTMLElement | null =>
   precedingMatches(selectors.HEADING)[0] ?? null;
 
-const FALLBACK_HEADING_LEVEL = 2;
-
 export const headingLevelOptions = (
   context: ValidationContext,
   { currentLevel }: { currentLevel?: number } = {},
 ): number[] => {
   const preceding = precedingHeading(context);
-  if (preceding === null) return [FALLBACK_HEADING_LEVEL];
+  if (preceding === null) return [];
 
   const sameLevel = headingLevel(preceding);
   const levelBelow = Math.min(sameLevel + 1, MAX_HEADING_LEVEL);
