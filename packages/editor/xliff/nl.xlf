@@ -340,7 +340,7 @@
       </trans-unit>
       <trans-unit id="s17900b503b1e1576">
         <source>Language changes</source>
-        <target>Taalwijzigingen</target>
+        <target>Taalwisselingen</target>
       </trans-unit>
       <trans-unit id="s13e995395f0308c9">
         <source>Language: </source>
@@ -352,7 +352,7 @@
       </trans-unit>
       <trans-unit id="sece974fe6c94a259">
         <source>No language changes found in this document.</source>
-        <target>Geen taalwijzigingen gevonden in dit document.</target>
+        <target>Geen taalwisselingen gevonden in dit document.</target>
       </trans-unit>
       <trans-unit id="s7859e0b546108aae">
         <source>Links</source>

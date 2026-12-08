@@ -38,7 +38,7 @@ describe('<clippy-language-changes>', () => {
         expect(langChanges.shadowRoot?.querySelector('.clippy-language-changes__empty')).not.toBeNull(),
       );
       expect(langChanges.shadowRoot?.querySelector('.clippy-language-changes__empty')?.textContent?.trim()).toContain(
-        'Geen taalwijzigingen gevonden in dit document.',
+        'Geen taalwisselingen gevonden in dit document.',
       );
     });
 
@@ -203,7 +203,7 @@ describe('<clippy-language-changes>', () => {
     it('has a heading and a link to the guidelines in a new tab', async () => {
       await setupWithContent('<p lang="en">Hello</p>');
 
-      await expect.element(page.getByRole('heading', { name: 'Taalwijzigingen', level: 3 })).toBeVisible();
+      await expect.element(page.getByRole('heading', { name: 'Taalwisselingen', level: 3 })).toBeVisible();
       await expect.element(page.getByText(/Dit overzicht toont de taal van het document/)).toBeVisible();
       const link = page.getByRole('link', { name: 'Richtlijnen voor het instellen van de juiste taal' });
       await expect
