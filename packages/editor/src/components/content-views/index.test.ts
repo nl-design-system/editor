@@ -32,7 +32,7 @@ describe('<clippy-content-views>', () => {
     await vi.waitFor(() => expect(page.getByRole('tab').elements()).toHaveLength(3));
     await expect.element(tab('Kopstructuur')).toHaveAttribute('aria-selected', 'false');
     await expect.element(tab('Links')).toHaveAttribute('aria-selected', 'true');
-    await expect.element(tab('Taalwijzigingen')).toHaveAttribute('aria-selected', 'false');
+    await expect.element(tab('Taalwisselingen')).toHaveAttribute('aria-selected', 'false');
     await expect.element(page.getByRole('tabpanel', { name: 'Links' })).toBeVisible();
     await expect.element(page.getByRole('link', { name: 'Contact' }).last()).toBeVisible();
   });
@@ -44,10 +44,10 @@ describe('<clippy-content-views>', () => {
   });
 
   it('switches the Content view when a tab is clicked', async () => {
-    await userEvent.click(tab('Taalwijzigingen'));
+    await userEvent.click(tab('Taalwisselingen'));
 
-    await expect.element(tab('Taalwijzigingen')).toHaveAttribute('aria-selected', 'true');
-    await expect.element(page.getByRole('tabpanel', { name: 'Taalwijzigingen' })).toBeVisible();
+    await expect.element(tab('Taalwisselingen')).toHaveAttribute('aria-selected', 'true');
+    await expect.element(page.getByRole('tabpanel', { name: 'Taalwisselingen' })).toBeVisible();
     await expect.element(page.getByRole('tabpanel', { name: 'Kopstructuur' })).not.toBeInTheDocument();
     expect(contentViews.view).toBe('language-changes');
   });
@@ -70,13 +70,13 @@ describe('<clippy-content-views>', () => {
     await expect.element(tab('Links')).toHaveAttribute('aria-selected', 'true');
 
     await userEvent.keyboard('{End}');
-    await expectFocus('Taalwijzigingen');
+    await expectFocus('Taalwisselingen');
 
     await userEvent.keyboard('{ArrowRight}');
     await expectFocus('Kopstructuur');
 
     await userEvent.keyboard('{ArrowLeft}');
-    await expectFocus('Taalwijzigingen');
+    await expectFocus('Taalwisselingen');
 
     await userEvent.keyboard('{Home}');
     await expectFocus('Kopstructuur');

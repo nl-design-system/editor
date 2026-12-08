@@ -13,7 +13,7 @@ async function setupWithContent(contentHtml: string): Promise<{ linkList: LinkLi
   const linkList = document.body.appendChild(document.createElement('clippy-link-list'));
   linkList.htmlDocument = root;
 
-  await waitFor(() => expect(linkList.shadowRoot?.querySelector('nav')).not.toBeNull());
+  await waitFor(() => expect(linkList.shadowRoot?.querySelector('h3')).not.toBeNull());
 
   await initializeLocale();
   await linkList.updateComplete;
@@ -56,7 +56,7 @@ describe('<clippy-link-list>', () => {
       linkList.ignores = '[data-clippy-ignore]';
       await linkList.updateComplete;
 
-      const items = linkList.shadowRoot?.querySelectorAll('.clippy-link-list__item .nl-link');
+      const items = linkList.shadowRoot?.querySelectorAll('.clippy-link-list__item a');
       expect([...(items ?? [])].map((item) => item.textContent?.trim())).toEqual(['Contact']);
     });
 
@@ -81,9 +81,7 @@ describe('<clippy-link-list>', () => {
       const { linkList } = await setupWithContent('<h1>Titel</h1><p><a href="https://example.com">Bezoek ons</a></p>');
 
       await waitFor(() =>
-        expect(linkList.shadowRoot?.querySelector('.clippy-link-list__item .nl-link')?.textContent?.trim()).toBe(
-          'Bezoek ons',
-        ),
+        expect(linkList.shadowRoot?.querySelector('.clippy-link-list__item a')?.textContent?.trim()).toBe('Bezoek ons'),
       );
     });
 
@@ -111,7 +109,7 @@ describe('<clippy-link-list>', () => {
       );
 
       await waitFor(() =>
-        expect(linkList.shadowRoot?.querySelector('.clippy-link-list__item .nl-link')?.textContent?.trim()).toContain(
+        expect(linkList.shadowRoot?.querySelector('.clippy-link-list__item a')?.textContent?.trim()).toContain(
           '(leeg)',
         ),
       );
@@ -137,11 +135,9 @@ describe('<clippy-link-list>', () => {
       );
 
       await waitFor(() =>
-        expect(linkList.shadowRoot?.querySelector('.clippy-link-list__item .nl-link')?.textContent).toContain('Vet'),
+        expect(linkList.shadowRoot?.querySelector('.clippy-link-list__item a')?.textContent).toContain('Vet'),
       );
-      expect(linkList.shadowRoot?.querySelector('.clippy-link-list__item .nl-link')?.textContent).toContain(
-        'en normaal',
-      );
+      expect(linkList.shadowRoot?.querySelector('.clippy-link-list__item a')?.textContent).toContain('en normaal');
     });
   });
 
@@ -150,7 +146,7 @@ describe('<clippy-link-list>', () => {
       await setupWithContent('<p><a href="/contact">Contact</a></p>');
 
       await expect.element(page.getByRole('heading', { name: 'Links', level: 3 })).toBeVisible();
-      await expect.element(page.getByText(/Dit overzicht toont alle links in de tekst/)).toBeVisible();
+      await expect.element(page.getByText(/Dit overzicht toont alle links in het document/)).toBeVisible();
       const link = page.getByRole('link', { name: 'Richtlijnen voor toegankelijke linkteksten' });
       await expect
         .element(link)
@@ -158,23 +154,44 @@ describe('<clippy-link-list>', () => {
       await expect.element(link).toHaveAttribute('target', '_blank');
     });
 
-    it('explains the view before listing its entries', async () => {
+    it('explains the view before listing its entries under their own heading', async () => {
       const { linkList } = await setupWithContent('<p><a href="/contact">Contact</a></p>');
 
       const guideline = linkList.shadowRoot!.querySelector('.nl-button--secondary')!;
-      const nav = linkList.shadowRoot!.querySelector('nav')!;
-      expect(guideline.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      const heading = linkList.shadowRoot!.querySelector('h4')!;
+      const list = linkList.shadowRoot!.querySelector('ol')!;
+      expect(heading).toHaveTextContent('Lijst van links');
+      expect(guideline.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(heading.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it('shows the list heading when there are no links', async () => {
+      const { linkList } = await setupWithContent('<p>Geen link.</p>');
+
+      const heading = linkList.shadowRoot!.querySelector('h4')!;
+      expect(heading).toHaveTextContent('Lijst van links');
+      expect(heading.nextElementSibling).toHaveTextContent('Geen links gevonden in dit document.');
+    });
+
+    it('describes each link, only for screen readers, as going to a link in the text editor', async () => {
+      const { linkList } = await setupWithContent('<p><a href="/contact">Contact</a> <a href="/over">Over ons</a></p>');
+
+      for (const link of linkList.shadowRoot!.querySelectorAll<HTMLAnchorElement>('a[slot="link"]')) {
+        await expect.element(page.elementLocator(link)).toHaveAccessibleDescription('Ga naar link in de tekstbewerker');
+      }
+      expect(linkList.shadowRoot!.getElementById('clippy-link-list-hint')).toHaveClass('sr-only');
     });
   });
 
   describe('item', () => {
-    it('shows each link in a row, not in a card', async () => {
+    it('shows each link as a card that is a link as a whole', async () => {
       const { linkList } = await setupWithContent('<p><a href="/contact">Contact</a> <a href="/over">Over ons</a></p>');
 
-      const items = [...linkList.shadowRoot!.querySelectorAll('.clippy-link-list__item')];
+      const items = [...linkList.shadowRoot!.querySelectorAll('clippy-card-as-link.clippy-link-list__item')];
       expect(items).toHaveLength(2);
-      expect(linkList.shadowRoot!.querySelector('clippy-card')).toBeNull();
-      expect(items[0].querySelector('a')?.textContent?.trim()).toBe('Contact');
+      expect(items[0]).toHaveAttribute('variant', 'list-item');
+      expect(items[0].querySelector('[slot="header"]')?.textContent?.trim()).toBe('Contact');
+      expect(items[0].querySelector('a[slot="link"]')?.textContent?.trim()).toBe('Contact');
     });
 
     it('marks the row of a link with a validation with its highest severity', async () => {
@@ -244,7 +261,7 @@ describe('<clippy-link-list>', () => {
       linkList.violationsMap = new Map([[linkRange, violation({ range: linkRange, severity: 'warning' })]]);
       await linkList.updateComplete;
 
-      linkList.shadowRoot!.querySelector<HTMLAnchorElement>('a.nl-link')!.click();
+      linkList.shadowRoot!.querySelector<HTMLAnchorElement>('a[slot="link"]')!.click();
 
       expect(details).toHaveLength(1);
       expect(details[0].range.startContainer).toBe(root.querySelector('a'));
@@ -256,7 +273,7 @@ describe('<clippy-link-list>', () => {
       linkList.identifier = 'editor';
       await linkList.updateComplete;
 
-      linkList.shadowRoot!.querySelector<HTMLAnchorElement>('a.nl-link')!.click();
+      linkList.shadowRoot!.querySelector<HTMLAnchorElement>('a[slot="link"]')!.click();
 
       expect(details).toHaveLength(1);
       expect(details[0].identifier).toBe('editor');

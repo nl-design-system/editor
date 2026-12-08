@@ -1,15 +1,17 @@
 import { localized, msg } from '@lit/localize';
 import buttonCss from '@nl-design-system-candidate/button-css/button.css?inline';
 import headingStyle from '@nl-design-system-candidate/heading-css/heading.css?inline';
-import linkStyle from '@nl-design-system-candidate/link-css/link.css?inline';
 import paragraphStyle from '@nl-design-system-candidate/paragraph-css/paragraph.css?inline';
 import { safeCustomElement } from '@nl-design-system-community/clippy-components/lib/decorators';
+import srOnly from '@nl-design-system-community/clippy-components/lib/sr-only';
 import ExternalLinkIcon from '@tabler/icons/outline/external-link.svg?raw';
+import separatorStyle from '@utrecht/separator-css/dist/index.css?inline';
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import { property } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { map } from 'lit/directives/map.js';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
+import '@nl-design-system-community/clippy-components/clippy-card-as-link';
 import '@nl-design-system-community/clippy-components/clippy-icon';
 import type { ViolationsMap, Violation } from '@/types/validation';
 import { CustomEvents, type FocusNodeDetail } from '@/events';
@@ -39,8 +41,9 @@ declare global {
 export class LinkList extends LitElement {
   static override readonly styles = [
     linkListStyles,
-    unsafeCSS(linkStyle),
+    srOnly,
     unsafeCSS(paragraphStyle),
+    unsafeCSS(separatorStyle),
     unsafeCSS(buttonCss),
     unsafeCSS(headingStyle),
   ];
@@ -95,65 +98,68 @@ export class LinkList extends LitElement {
     const links = this.#links;
 
     return html`
-      <div class="clippy-link-list__intro">
-        <h3 class="nl-heading nl-heading--level-3">${msg('Links')}</h3>
-        <p class="nl-paragraph">
-          ${msg(
-            'This view shows all links in the text, with the address they go to. Every link needs a text that says where it goes, also when it is read on its own, for example in the list of links of a screen reader.',
-          )}
-        </p>
-        <a
-          class="nl-button nl-button--secondary"
-          href="https://nldesignsystem.nl/richtlijnen/content/tekstopmaak/linkteksten/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <span class="nl-button__label">${msg('Guidelines for accessible link texts')}</span>
-          <clippy-icon class="nl-button__icon-end">${unsafeSVG(ExternalLinkIcon)}</clippy-icon>
-        </a>
-      </div>
-      <nav aria-label=${msg('Links')}>
-        ${
-          links.length > 0
-            ? html`
-                <ol class="clippy-link-list__list" role="list">
-                  ${map(links, ({ element, href, text, violations }) => {
-                    const [highest] = violations;
-                    const itemClasses = {
-                      [`clippy-link-list__item--${highest?.severity}`]: Boolean(highest),
-                      'clippy-link-list__item': true,
-                    };
-                    return html`
-                      <li class=${classMap(itemClasses)}>
-                        <div class="clippy-link-list__item-content">
-                          <a
-                            class="nl-link"
-                            href="#"
-                            @click=${(e: Event) => {
-                              e.preventDefault();
-                              this.#scrollToLink(element);
-                            }}
-                          >
-                            ${text.trim() || msg('(empty)')}
-                          </a>
-                          ${href ? html`<span class="clippy-link-list__href" title=${href}>${href}</span>` : ''}
-                        </div>
+      <h3 class="nl-heading nl-heading--level-3">${msg('Links')}</h3>
+      <p class="nl-paragraph">
+        ${msg('This view shows all links in the document. Check that links to different destinations have unique and descriptive link texts. This prevents confusion, especially for screen reader users who ask for a list of links.')}
+      </p>
+      <a
+        class="nl-button nl-button--secondary"
+        href="https://nldesignsystem.nl/richtlijnen/content/tekstopmaak/linkteksten/"
+        target="_blank"
+        rel="noreferrer"
+      >
+        <span class="nl-button__label">${msg('Guidelines for accessible link texts')}</span>
+        <clippy-icon class="nl-button__icon-end">${unsafeSVG(ExternalLinkIcon)}</clippy-icon>
+      </a>
+      <hr class="utrecht-separator clippy-link-list__separator" />
+      <h4 class="nl-heading nl-heading--level-4">${msg('List of links')}</h4>
+      ${
+        links.length > 0
+          ? html`
+              <p id="clippy-link-list-hint" class="sr-only">${msg('Go to a link in the text editor')}</p>
+              <ol class="clippy-link-list__list" role="list">
+                ${map(links, ({ element, href, text, violations }) => {
+                  const [highest] = violations;
+                  const itemClasses = {
+                    [`clippy-link-list__item--${highest?.severity}`]: Boolean(highest),
+                    'clippy-link-list__item': true,
+                  };
+                  return html`
+                    <li>
+                      <clippy-card-as-link class=${classMap(itemClasses)} variant="list-item">
+                        <span slot="header" class="clippy-link-list__text">${text.trim() || msg('(empty)')}</span>
+                        <a
+                          slot="link"
+                          href="#"
+                          aria-describedby="clippy-link-list-hint"
+                          @click=${(e: Event) => {
+                            e.preventDefault();
+                            this.#scrollToLink(element);
+                          }}
+                          >${text.trim() || msg('(empty)')}</a
+                        >
+                        ${
+                          href
+                            ? html`<span slot="body" class="clippy-link-list__href" title=${href}>${href}</span>`
+                            : ''
+                        }
                         ${
                           violations.length > 0
                             ? html`<clippy-validation-button
+                                slot="footer"
                                 .violations=${violations}
                                 .identifier=${this.identifier}
                               ></clippy-validation-button>`
                             : nothing
                         }
-                      </li>
-                    `;
-                  })}
-                </ol>
-              `
-            : html` <p class="nl-paragraph clippy-link-list__empty">${msg('No links found in this document.')}</p> `
-        }
-      </nav>
+                      </clippy-card-as-link>
+                    </li>
+                  `;
+                })}
+              </ol>
+            `
+          : html` <p class="nl-paragraph clippy-link-list__empty">${msg('No links found in this document.')}</p> `
+      }
     `;
   }
 }

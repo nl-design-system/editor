@@ -12,13 +12,20 @@ async function setupWithContent(contentHtml: string): Promise<{ langChanges: Lan
   const langChanges = document.body.appendChild(document.createElement('clippy-language-changes'));
   langChanges.htmlDocument = root;
 
-  await waitFor(() => expect(langChanges.shadowRoot?.querySelector('nav')).not.toBeNull());
+  await waitFor(() => expect(langChanges.shadowRoot?.querySelector('h3')).not.toBeNull());
 
   await initializeLocale();
   await langChanges.updateComplete;
 
   return { langChanges };
 }
+
+const itemsOf = (langChanges: LanguageChanges) => [...langChanges.shadowRoot!.querySelectorAll('clippy-card-as-link')];
+const firstItem = (langChanges: LanguageChanges) => langChanges.shadowRoot!.querySelector('clippy-card-as-link')!;
+const linkOf = (item: Element) => item.querySelector<HTMLAnchorElement>('a[slot="link"]')!;
+const quoteOf = (item: Element) => item.querySelector('q[slot="header"]')!;
+const labelOf = (item: Element) => linkOf(item).textContent?.trim();
+const descriptionOf = (item: Element) => item.querySelector('[slot="body"]')?.textContent?.trim();
 
 describe('<clippy-language-changes>', () => {
   beforeEach(() => {
@@ -38,7 +45,7 @@ describe('<clippy-language-changes>', () => {
         expect(langChanges.shadowRoot?.querySelector('.clippy-language-changes__empty')).not.toBeNull(),
       );
       expect(langChanges.shadowRoot?.querySelector('.clippy-language-changes__empty')?.textContent?.trim()).toContain(
-        'Geen taalwijzigingen gevonden in dit document.',
+        'Geen taalwisselingen gevonden in dit document.',
       );
     });
 
@@ -85,13 +92,7 @@ describe('<clippy-language-changes>', () => {
         '<h1>Titel</h1><p lang="en">English.</p><p lang="de">Deutsch.</p><p lang="fr">Français.</p>',
       );
 
-      await waitFor(() =>
-        expect(
-          Array.from(
-            langChanges.shadowRoot?.querySelectorAll('.clippy-language-changes__item .nl-data-badge') ?? [],
-          ).map((b) => b.textContent?.trim()),
-        ).toEqual(['en', 'de', 'fr']),
-      );
+      await waitFor(() => expect(itemsOf(langChanges).map((item) => linkOf(item).lang)).toEqual(['en', 'de', 'fr']));
     });
 
     it('does not emit a duplicate entry when consecutive blocks share the same language', async () => {
@@ -107,95 +108,126 @@ describe('<clippy-language-changes>', () => {
   });
 
   describe('document language', () => {
-    it('shows the document language first', async () => {
+    const headings = (langChanges: LanguageChanges) => [...langChanges.shadowRoot!.querySelectorAll('h4')];
+    const textUnder = (heading: Element) => heading.nextElementSibling?.textContent?.trim();
+
+    it('shows the document language under its own heading, before the list of language changes', async () => {
       const { langChanges } = await setupWithContent('<p lang="en">Hello</p>');
 
-      const documentLanguage = langChanges.shadowRoot!.querySelector('.clippy-language-changes__document-language')!;
-      expect(documentLanguage.querySelector('.nl-data-badge')?.textContent?.trim()).toBe('nl');
-      expect(documentLanguage.textContent).toContain('Documenttaal');
-      expect(
-        documentLanguage.compareDocumentPosition(
-          langChanges.shadowRoot!.querySelector('.clippy-language-changes__item')!,
-        ) & Node.DOCUMENT_POSITION_FOLLOWING,
-      ).toBeTruthy();
+      const [documentLanguage, list] = headings(langChanges);
+      expect(documentLanguage).toHaveTextContent('Documenttaal');
+      expect(textUnder(documentLanguage)).toBe('Nederlands');
+      expect(list).toHaveTextContent('Lijst van taalwisselingen');
+      expect(list.compareDocumentPosition(firstItem(langChanges)) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
-    it('shows the document language when there are no language changes', async () => {
+    it('shows the document language and the list heading when there are no language changes', async () => {
       const { langChanges } = await setupWithContent('<p>Alleen Nederlands</p>');
 
-      expect(
-        langChanges
-          .shadowRoot!.querySelector('.clippy-language-changes__document-language .nl-data-badge')
-          ?.textContent?.trim(),
-      ).toBe('nl');
+      const [documentLanguage, list] = headings(langChanges);
+      expect(textUnder(documentLanguage)).toBe('Nederlands');
+      expect(textUnder(list)).toBe('Geen taalwisselingen gevonden in dit document.');
     });
 
     it('says when the document has no language', async () => {
       document.documentElement.removeAttribute('lang');
       const { langChanges } = await setupWithContent('<p>Tekst</p>');
 
-      expect(
-        langChanges.shadowRoot!.querySelector('.clippy-language-changes__document-language')?.textContent,
-      ).toContain('Niet ingesteld');
+      expect(textUnder(headings(langChanges)[0])).toBe('Niet ingesteld');
     });
   });
 
-  describe('document-language label', () => {
-    it('shows the "(documenttaal)" label when a block language reverts to the document language', async () => {
-      const { langChanges } = await setupWithContent(
-        '<h1>Titel</h1><p lang="en">English.</p><p lang="nl">Terug naar Nederlands.</p>',
-      );
+  describe('description', () => {
+    it('describes a language change by the name of its language', async () => {
+      const { langChanges } = await setupWithContent('<p lang="de">Deutsch.</p>');
 
-      await waitFor(() =>
-        expect(langChanges.shadowRoot?.querySelectorAll('.clippy-language-changes__doc-label').length).toBeGreaterThan(
-          0,
-        ),
-      );
-      expect(
-        langChanges.shadowRoot?.querySelectorAll('.clippy-language-changes__doc-label')[0]?.textContent?.trim(),
-      ).toContain('(documenttaal)');
+      expect(descriptionOf(firstItem(langChanges))).toBe('Taal: Duits');
+    });
+
+    it('shows the language code when it has no name', async () => {
+      const { langChanges } = await setupWithContent('<p lang="123">Onbekend.</p>');
+
+      expect(descriptionOf(firstItem(langChanges))).toBe('Taal: 123');
+    });
+
+    it('adds the direction when it differs from the direction of the document', async () => {
+      const { langChanges } = await setupWithContent('<p lang="ar" dir="rtl">هذه الفقرة</p><p lang="de">Deutsch.</p>');
+
+      expect(itemsOf(langChanges).map(descriptionOf)).toEqual(['Taal: Arabisch, richting: rtl', 'Taal: Duits']);
+    });
+
+    it('spells out a right-to-left direction in an abbreviation', async () => {
+      const { langChanges } = await setupWithContent('<p lang="ar" dir="rtl">هذه الفقرة</p>');
+
+      const abbr = firstItem(langChanges).querySelector('[slot="body"] abbr');
+      expect(abbr).toHaveTextContent('rtl');
+      expect(abbr).toHaveAttribute('title', 'Rechts naar links');
+    });
+
+    it('spells out a left-to-right direction in an abbreviation', async () => {
+      const { langChanges } = await setupWithContent('<p lang="en" dir="ltr">English.</p>');
+      langChanges.htmlDocument!.dir = 'rtl';
+      langChanges.requestUpdate();
+      await langChanges.updateComplete;
+
+      const abbr = firstItem(langChanges).querySelector('[slot="body"] abbr');
+      expect(abbr).toHaveTextContent('ltr');
+      expect(abbr).toHaveAttribute('title', 'Links naar rechts');
+    });
+
+    it('says when a language change goes back to the document language', async () => {
+      const { langChanges } = await setupWithContent('<p lang="en">English.</p><p lang="nl">Terug.</p>');
+
+      expect(descriptionOf(itemsOf(langChanges)[1])).toBe('Taal: Nederlands (documenttaal)');
     });
   });
 
-  describe('preview text', () => {
-    it('shows the full block text when it is within the 20-character preview limit', async () => {
-      const shortText = 'Short text';
-      const { langChanges } = await setupWithContent(`<h1>Titel</h1><p lang="en">${shortText}</p>`);
-
-      await waitFor(() =>
-        expect(
-          langChanges.shadowRoot?.querySelector('.clippy-language-changes__item .nl-link')?.textContent?.trim(),
-        ).toBe(shortText),
-      );
-      expect(
-        langChanges.shadowRoot?.querySelector('.clippy-language-changes__item .nl-link')?.textContent,
-      ).not.toContain('…');
-    });
-
-    it('truncates block text exceeding 20 characters and appends an ellipsis', async () => {
-      const longText = 'This text is definitely longer than twenty characters.';
+  describe('passage text', () => {
+    it('shows the full text of the passage, also when it is long', async () => {
+      const longText = 'This text is definitely longer than twenty characters, and it is not cut off.';
       const { langChanges } = await setupWithContent(`<h1>Titel</h1><p lang="en">${longText}</p>`);
 
-      await waitFor(() =>
-        expect(langChanges.shadowRoot?.querySelector('.clippy-language-changes__item .nl-link')?.textContent).toContain(
-          '…',
-        ),
-      );
-
-      const content =
-        langChanges.shadowRoot?.querySelector('.clippy-language-changes__item .nl-link')?.textContent ?? '';
-      // The visible text before the ellipsis must equal exactly the first 20 characters.
-      expect(content.replace('…', '').trim()).toBe(longText.slice(0, 20));
+      expect(labelOf(firstItem(langChanges))).toBe(longText);
+      expect(quoteOf(firstItem(langChanges)).textContent?.trim()).toBe(longText);
     });
 
-    it('shows "(leeg)" when the language-annotated block is empty', async () => {
+    it('shows "(leeg)" in the document language when the language-annotated block is empty', async () => {
       const { langChanges } = await setupWithContent('<h1>Titel</h1><p lang="en"></p>');
 
-      await waitFor(() =>
-        expect(
-          langChanges.shadowRoot?.querySelector('.clippy-language-changes__item .nl-link')?.textContent?.trim(),
-        ).toContain('(leeg)'),
+      expect(labelOf(firstItem(langChanges))).toBe('(leeg)');
+      expect(linkOf(firstItem(langChanges))).not.toHaveAttribute('lang');
+      expect(quoteOf(firstItem(langChanges))).not.toHaveAttribute('lang');
+    });
+
+    it('shows each language change as a quote, named by its text in the language of the passage', async () => {
+      const { langChanges } = await setupWithContent('<p lang="en">This paragraph is in English.</p>');
+
+      const link = page.getByRole('link', { name: 'This paragraph is in English.' });
+      await expect.element(link).toHaveAttribute('lang', 'en');
+      expect(quoteOf(firstItem(langChanges))).toHaveAttribute('lang', 'en');
+      expect(quoteOf(firstItem(langChanges)).textContent?.trim()).toBe('This paragraph is in English.');
+    });
+
+    it('describes each link, only for screen readers, as going to a language change in the text editor', async () => {
+      const { langChanges } = await setupWithContent('<p lang="en">Hello</p><p lang="de">Hallo</p>');
+
+      for (const item of itemsOf(langChanges)) {
+        await expect
+          .element(page.elementLocator(linkOf(item)))
+          .toHaveAccessibleDescription('Ga naar taalwisseling in de tekstbewerker');
+      }
+      await expect.element(page.getByRole('list')).not.toHaveAttribute('aria-describedby');
+      expect(langChanges.shadowRoot!.getElementById('clippy-language-changes-hint')).toHaveClass('sr-only');
+    });
+
+    it('gives the quote the direction of the passage', async () => {
+      const { langChanges } = await setupWithContent(
+        '<p lang="de">Dieser Absatz ist auf Deutsch.</p><p lang="ar" dir="rtl">هذه الفقرة باللغة العربية.</p>',
       );
+
+      const [german, arabic] = itemsOf(langChanges);
+      expect(quoteOf(german)).toHaveAttribute('dir', 'auto');
+      expect(quoteOf(arabic)).toHaveAttribute('dir', 'rtl');
     });
   });
 
@@ -203,7 +235,7 @@ describe('<clippy-language-changes>', () => {
     it('has a heading and a link to the guidelines in a new tab', async () => {
       await setupWithContent('<p lang="en">Hello</p>');
 
-      await expect.element(page.getByRole('heading', { name: 'Taalwijzigingen', level: 3 })).toBeVisible();
+      await expect.element(page.getByRole('heading', { name: 'Taalwisselingen', level: 3 })).toBeVisible();
       await expect.element(page.getByText(/Dit overzicht toont de taal van het document/)).toBeVisible();
       const link = page.getByRole('link', { name: 'Richtlijnen voor het instellen van de juiste taal' });
       await expect
@@ -222,7 +254,7 @@ describe('<clippy-language-changes>', () => {
       const record = (event: Event) => details.push((event as CustomEvent<FocusNodeDetail>).detail);
       globalThis.addEventListener(CustomEvents.FOCUS_NODE, record);
 
-      langChanges.shadowRoot!.querySelector<HTMLAnchorElement>('a.nl-link')!.click();
+      linkOf(firstItem(langChanges)).click();
 
       globalThis.removeEventListener(CustomEvents.FOCUS_NODE, record);
       expect(details).toHaveLength(1);

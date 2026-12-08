@@ -2,14 +2,15 @@
     // Do not modify this file by hand!
     // Re-generate this file by running lit-localize
 
-    
+    import {html} from 'lit';
     import {str} from '@lit/localize';
 
     /* eslint-disable no-irregular-whitespace */
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
-      's05e9759cfd99c48f': `Uitvullen`,
+      'he9565724b9ea9796': html`Taal: ${0}, richting: ${1}`,
+'s05e9759cfd99c48f': `Uitvullen`,
 's0628c840adfd38af': `Links naar rechts`,
 's086f8585af43643f': `Beschrijf de afbeelding voor schermlezers`,
 's0bdca49248ba4820': `Sneltoetsen`,
@@ -17,15 +18,13 @@
 's0df0e8c4f3c2eba6': `Niet ingesteld`,
 's11fdceabe7befeff': `Toegankelijkheid`,
 's13b294079af53394': `Focus werkbalk`,
-'s13e995395f0308c9': `Taal: `,
 's176287a6bf508b05': `Afbeelding invoegen`,
-'s17900b503b1e1576': `Taalwijzigingen`,
+'s17900b503b1e1576': `Taalwisselingen`,
 's1f7dddc454d49c86': `Fouten, waarschuwingen of tips`,
 's21768e86d19b6e2f': `Tekststijl`,
 's21905715d95b4173': `Focus`,
 's29a1a2dd90ffd24b': `Validatiemeldingen`,
 's2dd973ed898d0cf5': `Horizontale lijn`,
-'s3026ff0b142acfbb': `Dit overzicht toont alle links in de tekst, met het adres waar ze naartoe gaan. Elke link heeft een tekst nodig die zegt waar de link naartoe gaat, ook als die tekst los wordt gelezen, bijvoorbeeld in de lijst met links van een screenreader.`,
 's30b26d80216b4307': `(documenttaal)`,
 's339e7dd71ea9b039': `Meer correcties`,
 's33c26204494fd8c0': `Toon toegankelijkheidsmeldingen`,
@@ -40,6 +39,7 @@
 's4158d5fc29a1f991': `Corrigeren`,
 's417b90913e05bc17': `Voorbeeld`,
 's460bf77c46d93bb4': `Sneltoetsen dialoog sluiten`,
+'s47aca3fac3136317': `Dit overzicht toont alle links in het document. Controleer of links naar verschillende bestemmingen unieke en beschrijvende linkteksten hebben. Dit voorkomt verwarring, vooral voor gebruikers van screenreaders die een lijst van links opvragen.`,
 's47fcbdbeb22c1210': `Afmetingen`,
 's4827add401eae7c7': `Markeren`,
 's48d094fb2ffff8fb': `Tips`,
@@ -64,10 +64,13 @@
 's669b18c6d2d9c95b': `Geen`,
 's67104c1ba3a78a63': `Alle validatiemeldingen tonen`,
 's6be0f6b61f69de1c': `Richtlijnen voor koppen`,
+'s6e25e81e2a70abab': `Ga naar link in de tekstbewerker`,
 's7417792bbe720149': `Opnieuw`,
 's77958f74fde3c368': `Definitielijst`,
 's7859e0b546108aae': `Links`,
 's81ee2fcab3f1742b': `Start typing...`,
+'s829bffa629c673ab': `Lijst van links`,
+'s892c096ef981b1a3': `Ga naar taalwisseling in de tekstbewerker`,
 's8a7f6fa052132a14': `Waarschuwingen`,
 's8b0432eecbd8b034': `Bijwerken`,
 's8bea2885ff2d1272': `Commando`,
@@ -104,9 +107,11 @@
 'sd4de7e5f58aa9a72': `Huidig venster`,
 'sd4f05efa968b90ff': str`Totaal ${0} toegankelijkheidsmeldingen gevonden.`,
 'sd6048d71ae60e1d2': `Doorhalen`,
+'sd6eb63a90ca07de1': `Lijst van taalwisselingen`,
 'sd79022be2c5470fc': `Werkbalk tekstbewerker`,
 'sd830252189685028': `Fouten, waarschuwingen en tips`,
-'sd866c761109e386d': `Inhoud van de editor`,
+'sd866c761109e386d': `Inhoud van de tekstbewerker`,
+'sd8f1677c72280555': str`Taal: ${0}`,
 'sdb81093099bff15f': `Documentoverzicht`,
 'sdf946172dfa0328f': `Superscript`,
 'se3b4c857f91f80d7': `Sneltoetsen`,
@@ -115,7 +120,7 @@
 'se750d38689a2c65b': `Alt-tekst:`,
 'se9dade05a99b3cf7': `Richtlijnen voor toegankelijke linkteksten`,
 'seadaff3e4a442e77': `Geen links gevonden in dit document.`,
-'sece974fe6c94a259': `Geen taalwijzigingen gevonden in dit document.`,
+'sece974fe6c94a259': `Geen taalwisselingen gevonden in dit document.`,
 'sefcf950b3cc4fc3b': `Taal`,
 'sf21fb4f4b9e8911f': `Breedte`,
 'sf76e08ece4d476b7': `(leeg)`,
