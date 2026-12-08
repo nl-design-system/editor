@@ -107,8 +107,8 @@ describe('headingLevelOptions', () => {
     return headingLevelOptions(contextFor(fragment, selector), { currentLevel });
   };
 
-  it('is level two without a preceding heading', () => {
-    expect(optionsFor('<p>tekst</p>', 'p')).toEqual([2]);
+  it('offers no level without a preceding heading', () => {
+    expect(optionsFor('<p>tekst</p>', 'p')).toEqual([]);
   });
 
   it('offers one level below the preceding heading, then its level', () => {

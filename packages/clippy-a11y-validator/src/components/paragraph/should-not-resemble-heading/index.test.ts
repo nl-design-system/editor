@@ -24,10 +24,11 @@ describe('paragraphShouldNotResembleHeading', () => {
     ]);
   });
 
-  it('offers only level 2 when no heading precedes it', () => {
+  it('offers no correction when no heading precedes it', () => {
     const [violation] = validate('<p><strong>Wat neemt u mee?</strong></p>');
 
-    expect(violation?.corrections?.map(({ label }) => label)).toEqual(['Omzetten naar kopniveau 2']);
+    expect(violation?.rule).toBe('PARAGRAPH_SHOULD_NOT_RESEMBLE_HEADING');
+    expect(violation?.corrections).toBeUndefined();
   });
 
   it('never offers level 1 after the title', () => {
@@ -89,13 +90,6 @@ describe('paragraphShouldNotResembleHeading', () => {
     expect(fragment.innerHTML).toBe('<h2>Kosten</h2><h2>Wat neemt u mee?</h2>');
   });
 
-  it('converts to a level 2 when no heading precedes it', () => {
-    const [violation] = validate('<p><strong>Paspoort aanvragen</strong></p>');
-    violation?.corrections?.[0]?.execute();
-
-    expect(fragment.innerHTML).toBe('<h2>Paspoort aanvragen</h2>');
-  });
-
   it('does not propose a level beyond 6', () => {
     const [violation] = validate('<h6>Diep</h6><p><strong>Nog dieper</strong></p>');
     violation?.corrections?.[0]?.execute();
@@ -104,7 +98,7 @@ describe('paragraphShouldNotResembleHeading', () => {
   });
 
   it('drops the bold formatting from the resulting heading', () => {
-    const [violation] = validate('<p><strong>Wat neemt u mee?</strong></p>');
+    const [violation] = validate('<h2>Kosten</h2><p><strong>Wat neemt u mee?</strong></p>');
     violation?.corrections?.[0]?.execute();
 
     expect(fragment.querySelector('strong')).toBeNull();
