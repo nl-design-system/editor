@@ -342,10 +342,6 @@
         <source>Language changes</source>
         <target>Taalwisselingen</target>
       </trans-unit>
-      <trans-unit id="s13e995395f0308c9">
-        <source>Language: </source>
-        <target>Taal: </target>
-      </trans-unit>
       <trans-unit id="s30b26d80216b4307">
         <source>(document language)</source>
         <target>(documenttaal)</target>
@@ -461,6 +457,22 @@
       <trans-unit id="sd866c761109e386d">
         <source>Editor content</source>
         <target>Inhoud van de editor</target>
+      </trans-unit>
+      <trans-unit id="sd8f1677c72280555">
+        <source>Language: <x id="0" equiv-text="${language}"/></source>
+        <target>Taal: <x id="0" equiv-text="${language}"/></target>
+      </trans-unit>
+      <trans-unit id="he9565724b9ea9796">
+        <source>Language: <x id="0" equiv-text="${language}"/>, direction: <x id="1" equiv-text="${this.#directionAbbr(direction)}"/></source>
+        <target>Taal: <x id="0" equiv-text="${language}"/>, richting: <x id="1" equiv-text="${this.#directionAbbr(direction)}"/></target>
+      </trans-unit>
+      <trans-unit id="sd6eb63a90ca07de1">
+        <source>List of language changes</source>
+        <target>Lijst van taalwisselingen</target>
+      </trans-unit>
+      <trans-unit id="s892c096ef981b1a3">
+        <source>Go to a language change in the text editor</source>
+        <target>Ga naar taalwisseling in de tekstbewerker</target>
       </trans-unit>
     </body>
   </file>

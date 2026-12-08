@@ -2,14 +2,15 @@
     // Do not modify this file by hand!
     // Re-generate this file by running lit-localize
 
-    
+    import {html} from 'lit';
     import {str} from '@lit/localize';
 
     /* eslint-disable no-irregular-whitespace */
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
-      's05e9759cfd99c48f': `Uitvullen`,
+      'he9565724b9ea9796': html`Taal: ${0}, richting: ${1}`,
+'s05e9759cfd99c48f': `Uitvullen`,
 's0628c840adfd38af': `Links naar rechts`,
 's086f8585af43643f': `Beschrijf de afbeelding voor schermlezers`,
 's0bdca49248ba4820': `Sneltoetsen`,
@@ -17,7 +18,6 @@
 's0df0e8c4f3c2eba6': `Niet ingesteld`,
 's11fdceabe7befeff': `Toegankelijkheid`,
 's13b294079af53394': `Focus werkbalk`,
-'s13e995395f0308c9': `Taal: `,
 's176287a6bf508b05': `Afbeelding invoegen`,
 's17900b503b1e1576': `Taalwisselingen`,
 's1f7dddc454d49c86': `Fouten, waarschuwingen of tips`,
@@ -68,6 +68,7 @@
 's77958f74fde3c368': `Definitielijst`,
 's7859e0b546108aae': `Links`,
 's81ee2fcab3f1742b': `Start typing...`,
+'s892c096ef981b1a3': `Ga naar taalwisseling in de tekstbewerker`,
 's8a7f6fa052132a14': `Waarschuwingen`,
 's8b0432eecbd8b034': `Bijwerken`,
 's8bea2885ff2d1272': `Commando`,
@@ -104,9 +105,11 @@
 'sd4de7e5f58aa9a72': `Huidig venster`,
 'sd4f05efa968b90ff': str`Totaal ${0} toegankelijkheidsmeldingen gevonden.`,
 'sd6048d71ae60e1d2': `Doorhalen`,
+'sd6eb63a90ca07de1': `Lijst van taalwisselingen`,
 'sd79022be2c5470fc': `Werkbalk tekstbewerker`,
 'sd830252189685028': `Fouten, waarschuwingen en tips`,
 'sd866c761109e386d': `Inhoud van de editor`,
+'sd8f1677c72280555': str`Taal: ${0}`,
 'sdb81093099bff15f': `Documentoverzicht`,
 'sdf946172dfa0328f': `Superscript`,
 'se3b4c857f91f80d7': `Sneltoetsen`,
