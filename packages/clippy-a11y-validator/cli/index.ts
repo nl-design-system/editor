@@ -4,6 +4,7 @@ import {
   getAlternativeCorrections,
   getPrimaryCorrection,
   Validator,
+  type ValidatorSettings,
 } from '@nl-design-system-community/clippy-a11y-validator';
 import { createTwoFilesPatch, FILE_HEADERS_ONLY } from 'diff';
 import { Window } from 'happy-dom';
@@ -37,6 +38,12 @@ Options:
                     document changes. When an issue offers more than one, ask
                     which; without an answer on stdin, it is left as it is.
                     Nothing is written to disk
+  --settings <json> Tune the rules with a JSON object of settings:
+                    maxHeadingLength  report longer headings (default 60)
+                    topHeadingLevel   level 1 to 6 the outline starts at;
+                                      2 for content below a page's own
+                                      h1 (default 1: a standalone
+                                      document that must start with an h1)
   --root <selector> Use this CSS selector as starting point
                     Repeatable
   --skip <selector> Drop everything matching this CSS selector before validating,
@@ -75,6 +82,32 @@ const firstLineOf = (error: unknown): string => {
 function fail(message: string): never {
   process.stderr.write(`${message}\n`);
   process.exit(EXIT_CODE.error);
+}
+
+function parseSettings(json: string): ValidatorSettings {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(json);
+  } catch {
+    fail(`--settings expects a JSON object, not ${json}.`);
+  }
+
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+    fail(`--settings expects a JSON object, not ${json}.`);
+  }
+
+  const { maxHeadingLength, topHeadingLevel, ...unknown } = parsed as Record<string, unknown>;
+  const [unknownSetting] = Object.keys(unknown);
+
+  if (unknownSetting !== undefined) fail(`--settings has an unknown setting: ${unknownSetting}.`);
+  if (maxHeadingLength !== undefined && !(Number.isInteger(maxHeadingLength) && Number(maxHeadingLength) > 0)) {
+    fail('maxHeadingLength in --settings expects a positive whole number.');
+  }
+  if (topHeadingLevel !== undefined && ![1, 2, 3, 4, 5, 6].includes(topHeadingLevel as number)) {
+    fail('topHeadingLevel in --settings expects a whole number from 1 to 6.');
+  }
+
+  return parsed as ValidatorSettings;
 }
 
 /**
@@ -131,10 +164,11 @@ async function collectViolations(
   skip: readonly string[],
   rootSelectors?: string[],
   verbose?: boolean,
+  settings?: ValidatorSettings,
 ) {
   const byFile: ({ file: string } & Awaited<ReturnType<typeof validateDocument>>)[] = [];
   for (const file of files) {
-    byFile.push({ file, ...(await validateDocument(file, fix, skip, rootSelectors, verbose)) });
+    byFile.push({ file, ...(await validateDocument(file, fix, skip, rootSelectors, verbose, settings)) });
   }
 
   return byFile;
@@ -146,6 +180,7 @@ async function validateDocument(
   skip: readonly string[],
   rootSelectors: string[] = ['body'],
   verbose: boolean = false,
+  settings: ValidatorSettings = {},
 ) {
   const fileContent = await readFile(file, 'utf8');
   const document = new DOMParser().parseFromString(fileContent, 'text/html');
@@ -170,7 +205,7 @@ async function validateDocument(
     }
   }
 
-  const validator = new Validator({ validations: Object.values(coreValidations) });
+  const validator = new Validator({ settings, validations: Object.values(coreValidations) });
   const roots = Array.from(document.querySelectorAll(rootSelectors.join(', ')));
   const violations = validator.validate(roots);
 
@@ -223,6 +258,7 @@ const { positionals, values } = parseArgs({
     diff: { default: false, type: 'boolean' },
     help: { default: false, short: 'h', type: 'boolean' },
     root: { multiple: true, type: 'string' },
+    settings: { type: 'string' },
     skip: { multiple: true, type: 'string' },
     verbose: { default: false, short: 'v', type: 'boolean' },
   },
@@ -234,6 +270,11 @@ if (values['help']) {
 }
 
 if (positionals.length === 0) fail(`Missing path argument.\n\n${help()}`);
+
+const settings: ValidatorSettings = {
+  topHeadingLevel: 1,
+  ...(values['settings'] === undefined ? {} : parseSettings(values['settings'])),
+};
 
 const files = positionals.flatMap((argument) => {
   const path = resolve(argument);
@@ -254,6 +295,7 @@ const results = await collectViolations(
   values['skip'] ?? [],
   values['root'],
   values['verbose'] ?? false,
+  settings,
 ).catch((error: unknown) => fail(firstLineOf(error)));
 
 let total = 0;

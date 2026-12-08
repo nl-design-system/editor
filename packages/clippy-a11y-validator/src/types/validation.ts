@@ -1,5 +1,6 @@
 import type { ByLocale, ValidationMessagesByLocale, ResolvedMessages } from './messages.ts';
 import type { ElementFor, Selector } from './selector.ts';
+import type { ValidatorSettings } from './validator.ts';
 
 export type ValidationSeverity = 'error' | 'info' | 'warning';
 
@@ -11,7 +12,12 @@ export type CorrectViolationFunction = () => void;
 
 export type FocusViolationFunction = () => void;
 
-export type ValidationContext = {
+/** What an `element` scoped condition receives besides the element. */
+export type ElementValidationContext = {
+  settings: Required<ValidatorSettings>;
+};
+
+export type ValidationContext = ElementValidationContext & {
   /** Every earlier match in the document, nearest first, excluding the element's ancestors. */
   precedingMatches: (selector: Selector) => HTMLElement[];
   /** The unbroken run of matching previous siblings, nearest first, stopping at the first non-match. */
@@ -62,7 +68,7 @@ export type ElementValidationDefinition<
   S extends Selector = Selector,
   E extends HTMLElement = ElementFor<S>,
 > = SharedValidationDefinition<S> & {
-  condition: ValidationCondition<E>;
+  condition: (element: E, context: ElementValidationContext) => boolean;
   corrections?: ElementValidationCorrectionList<E>;
   focus?: (element: E) => FocusViolationFunction;
   payload?: (element: E) => ViolationPayload;

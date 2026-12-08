@@ -5,7 +5,7 @@ import { Validator } from './validator.ts';
 
 const {
   HEADING_MUST_NOT_BE_EMPTY,
-  // HEADING_MUST_START_AT_LEVEL_ONE,
+  HEADING_MUST_START_AT_LEVEL_ONE,
   PARAGRAPH_SHOULD_NOT_BE_EMPTY,
   PARAGRAPH_SHOULD_NOT_RESEMBLE_HEADING,
   TABLE_MUST_HAVE_HEADINGS,
@@ -96,7 +96,7 @@ describe('Validator', () => {
     expect(validator.validate([fragment])[0]?.messages.title).toBe('Alinea ziet eruit als een kop');
   });
 
-  it('hands an element validation nothing but its element', () => {
+  it('hands an element validation its element and the settings, nothing about the document', () => {
     const received: unknown[][] = [];
     const spy: Validation = {
       condition: (...args: unknown[]) => {
@@ -113,7 +113,9 @@ describe('Validator', () => {
 
     new Validator({ validations: [spy] }).validate([fragment]);
 
-    expect(received).toEqual([[fragment.querySelector('h1')]]);
+    expect(received).toEqual([
+      [fragment.querySelector('h1'), { settings: { maxHeadingLength: 60, topHeadingLevel: 2 } }],
+    ]);
   });
 
   it('lets a document validation read the nearest earlier match across fragments, in the order they are given', () => {
@@ -353,12 +355,15 @@ describe('Validator', () => {
     expect(validator.validate([first, second]).map(({ element }) => element.id)).toEqual(['first', 'second']);
   });
 
-  // it('runs document validations over the composed content it is given', () => {
-  //   const validator = new Validator({ validations: [coreValidations[HEADING_MUST_START_AT_LEVEL_ONE]] });
-  //   fragment.innerHTML = '<h2>Kop</h2>';
+  it('runs document validations over the composed content it is given', () => {
+    const validator = new Validator({
+      settings: { topHeadingLevel: 1 },
+      validations: [coreValidations[HEADING_MUST_START_AT_LEVEL_ONE]],
+    });
+    fragment.innerHTML = '<h2>Kop</h2>';
 
-  //   expect(validator.validate([fragment]).map(({ rule }) => rule)).toEqual([HEADING_MUST_START_AT_LEVEL_ONE]);
-  // });
+    expect(validator.validate([fragment]).map(({ rule }) => rule)).toEqual([HEADING_MUST_START_AT_LEVEL_ONE]);
+  });
 
   it('judges content without its document against a proxy content fragment holding the outline above it', () => {
     const validator = new Validator({ validations: Object.values(coreValidations) });

@@ -67,11 +67,11 @@ describe('paragraphShouldNotResembleHeading', () => {
     expect(validator.validate([fragment])).toHaveLength(0);
   });
 
-  it('converts to a level 1 when no heading precedes it', () => {
+  it('converts to the top heading level when no heading precedes it', () => {
     const [violation] = validate('<p><strong>Paspoort aanvragen</strong></p>');
     violation?.corrections?.[0]?.execute();
 
-    expect(fragment.innerHTML).toBe('<h1>Paspoort aanvragen</h1>');
+    expect(fragment.innerHTML).toBe('<h2>Paspoort aanvragen</h2>');
   });
 
   it('does not propose a level beyond 6', () => {
