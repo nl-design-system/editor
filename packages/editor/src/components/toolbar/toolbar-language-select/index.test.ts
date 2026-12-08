@@ -19,6 +19,11 @@ describe('<clippy-language-select>', () => {
     document.body.innerHTML = '';
   });
 
+  it('names the combobox "Taal" without showing the label', async () => {
+    await expect.element(page.getByRole('combobox', { name: 'Taal' })).toBeInTheDocument();
+    await expect.element(page.getByText('Taal', { exact: true })).toHaveClass('sr-only');
+  });
+
   it('marks the selected language name with its own language', async () => {
     const combobox = page.getByRole('combobox', { name: 'Taal' });
 

@@ -3,6 +3,7 @@ import '@nl-design-system-community/clippy-components/clippy-lang-combobox';
 import { localized, msg } from '@lit/localize';
 import buttonCss from '@nl-design-system-candidate/button-css/button.css?inline';
 import { safeCustomElement } from '@nl-design-system-community/clippy-components/lib/decorators';
+import srOnly from '@nl-design-system-community/clippy-components/lib/sr-only';
 import LanguageIcon from '@tabler/icons/outline/language.svg?raw';
 import { html, LitElement, unsafeCSS } from 'lit';
 import { property } from 'lit/decorators.js';
@@ -36,7 +37,7 @@ export class FormatSelect extends LitElement {
   @property({ type: Boolean }) readOnly = false;
   @property({ type: Boolean }) matchTextDirection = false;
 
-  static override readonly styles = [toolbarLanguageSelectStyles, unsafeCSS(buttonCss)];
+  static override readonly styles = [toolbarLanguageSelectStyles, srOnly, unsafeCSS(buttonCss)];
 
   @editor()
   editor: Editor | undefined;
@@ -83,11 +84,11 @@ export class FormatSelect extends LitElement {
     return html`
       <clippy-lang-combobox
         @change=${this.#handleValueChange}
-        hidden-label=${msg('Language')}
         name="language"
         .options=${languageOptions.map(({ lang }) => lang)}
         value=${this.#getCurrentLanguage() ?? ''}
       >
+        <span slot="label" class="sr-only">${msg('Language')}</span>
         <slot name="icon-start" slot="icon-start">${unsafeSVG(LanguageIcon)}</slot>
       </clippy-lang-combobox>
     `;
