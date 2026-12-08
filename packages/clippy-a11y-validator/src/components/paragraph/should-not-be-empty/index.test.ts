@@ -31,6 +31,15 @@ describe('paragraphShouldNotBeEmpty', () => {
     expect(validate('<p><strong>tekst</strong></p>')).toHaveLength(0);
   });
 
+  it('accepts a paragraph that contains only an image', () => {
+    expect(validate('<p><img src="foto.png" alt="Foto"></p>')).toHaveLength(0);
+  });
+
+  it('accepts a paragraph that contains only a form control', () => {
+    expect(validate('<p><input type="email"></p>')).toHaveLength(0);
+    expect(validate('<p><textarea></textarea></p>')).toHaveLength(0);
+  });
+
   it('ignores elements that are not paragraphs', () => {
     expect(validate('<div></div>')).toHaveLength(0);
   });
