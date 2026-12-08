@@ -1,6 +1,7 @@
 import type { Editor } from '@tiptap/core';
 import { localized, msg, str } from '@lit/localize';
 import { safeCustomElement } from '@nl-design-system-community/clippy-components/lib/decorators';
+import srOnly from '@nl-design-system-community/clippy-components/lib/sr-only';
 import PilcrowIcon from '@tabler/icons/outline/pilcrow.svg?raw';
 import { html, LitElement } from 'lit';
 import '@nl-design-system-community/clippy-components/clippy-combobox';
@@ -28,7 +29,7 @@ export interface SelectOption {
 export class FormatSelect extends LitElement {
   @property({ type: Boolean }) disabled = false;
   @property({ type: Boolean }) readOnly = false;
-  static override readonly styles = [toolbarFormatSelectStyles];
+  static override readonly styles = [toolbarFormatSelectStyles, srOnly];
 
   @editor()
   editor: Editor | undefined;
@@ -86,11 +87,11 @@ export class FormatSelect extends LitElement {
     return html`
       <clippy-combobox
         @change=${this.#handleTextFormatChange}
-        hidden-label=${msg('Text style')}
         name="text-style"
         value=${this.options[this.#selectedIndex]?.value ?? ''}
         .options=${this.options}
       >
+        <span slot="label" class="sr-only">${msg('Text style')}</span>
         <slot name="icon-start" slot="icon-start">${unsafeSVG(PilcrowIcon)}</slot>
       </clippy-combobox>
     `;
