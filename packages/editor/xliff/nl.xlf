@@ -386,10 +386,6 @@
         <source>Show all validations</source>
         <target>Alle validatiemeldingen tonen</target>
       </trans-unit>
-      <trans-unit id="sbf61820a44f73942">
-        <source>Open <x id="0" equiv-text="${count}"/> validations on this line</source>
-        <target><x id="0" equiv-text="${count}"/> validatiemeldingen op deze regel openen</target>
-      </trans-unit>
       <trans-unit id="sa937fce28916575e">
         <source>Solution</source>
         <target>Oplossing</target>
@@ -397,10 +393,6 @@
       <trans-unit id="sbe4967a005d09e76">
         <source>Validations gutter</source>
         <target>Kantlijn met validatiemeldingen</target>
-      </trans-unit>
-      <trans-unit id="s9ff6674bf3e58c36">
-        <source>Open validation '<x id="0" equiv-text="${title}"/>'</source>
-        <target>Validatiemelding '<x id="0" equiv-text="${title}"/>' openen</target>
       </trans-unit>
       <trans-unit id="s339e7dd71ea9b039">
         <source>More corrections</source>
@@ -481,6 +473,42 @@
       <trans-unit id="s47aca3fac3136317">
         <source>This view shows all links in the document. Check that links to different destinations have unique and descriptive link texts. This prevents confusion, especially for screen reader users who ask for a list of links.</source>
         <target>Dit overzicht toont alle links in het document. Controleer of links naar verschillende bestemmingen unieke en beschrijvende linkteksten hebben. Dit voorkomt verwarring, vooral voor gebruikers van screenreaders die een lijst van links opvragen.</target>
+      </trans-unit>
+      <trans-unit id="s7b8559c05ce7cc01">
+        <source>Open error '<x id="0" equiv-text="${title}"/>'</source>
+        <target>Fout '<x id="0" equiv-text="${title}"/>' openen</target>
+      </trans-unit>
+      <trans-unit id="s4b06e19c555cc977">
+        <source>Open warning '<x id="0" equiv-text="${title}"/>'</source>
+        <target>Waarschuwing '<x id="0" equiv-text="${title}"/>' openen</target>
+      </trans-unit>
+      <trans-unit id="s68e8ffcd9c69ab5e">
+        <source>Open tip '<x id="0" equiv-text="${title}"/>'</source>
+        <target>Tip '<x id="0" equiv-text="${title}"/>' openen</target>
+      </trans-unit>
+      <trans-unit id="sf206719dfc1ae30f">
+        <source>Open <x id="0" equiv-text="${count}"/> validations on this line, the most serious is an error</source>
+        <target><x id="0" equiv-text="${count}"/> validatiemeldingen op deze regel openen, waarvan de ernstigste een fout is</target>
+      </trans-unit>
+      <trans-unit id="sa06736fedeb18d2d">
+        <source>Open <x id="0" equiv-text="${count}"/> validations on this line, the most serious is a warning</source>
+        <target><x id="0" equiv-text="${count}"/> validatiemeldingen op deze regel openen, waarvan de ernstigste een waarschuwing is</target>
+      </trans-unit>
+      <trans-unit id="sc8d4a6e156c36ff4">
+        <source>Open <x id="0" equiv-text="${count}"/> validations on this line, the most serious is a tip</source>
+        <target><x id="0" equiv-text="${count}"/> validatiemeldingen op deze regel openen, waarvan de ernstigste een tip is</target>
+      </trans-unit>
+      <trans-unit id="sb05eac6313ad4f91">
+        <source>Error:</source>
+        <target>Fout:</target>
+      </trans-unit>
+      <trans-unit id="s8a7fa8a052138aef">
+        <source>Warning:</source>
+        <target>Waarschuwing:</target>
+      </trans-unit>
+      <trans-unit id="s48d0cbfb30005670">
+        <source>Tip:</source>
+        <target>Tip:</target>
       </trans-unit>
     </body>
   </file>

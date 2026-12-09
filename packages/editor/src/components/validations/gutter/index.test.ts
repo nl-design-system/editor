@@ -52,7 +52,7 @@ const openedBy = async (name: string | RegExp): Promise<OpenValidationGroupEvent
 
 const BOLD_PARAGRAPH_HEADING = 'De hele alinea is dikgedrukt.';
 const GENERIC_LINK_HEADING = 'De linktekst "lees meer" zegt niet waar de link naartoe gaat.';
-const OPEN_BOLD_PARAGRAPH = "Validatiemelding 'De hele alinea is dikgedrukt' openen";
+const OPEN_BOLD_PARAGRAPH = "Waarschuwing 'De hele alinea is dikgedrukt' openen";
 
 /** An entirely-bold paragraph violation, named after the copy the validator package ships. */
 const boldParagraph = (severity: ValidationSeverity = 'warning') =>
@@ -118,7 +118,9 @@ describe('<clippy-validations-gutter>', () => {
     );
 
     const buttons = page.getByRole('button', { name: /validatiemeldingen op deze regel openen/ });
-    await expect.element(buttons).toHaveAccessibleName('2 validatiemeldingen op deze regel openen');
+    await expect
+      .element(buttons)
+      .toHaveAccessibleName('2 validatiemeldingen op deze regel openen, waarvan de ernstigste een waarschuwing is');
     expect(buttons.elements()).toHaveLength(1);
 
     const detail = await openedBy(/validatiemeldingen op deze regel openen/);
@@ -129,7 +131,9 @@ describe('<clippy-validations-gutter>', () => {
     const { content, gutter } = renderGutter('Deze hele alinea is dikgedrukt.');
     await validate(gutter, new Map([[rangeOver(content), boldParagraph('error')]]));
 
-    await expect.element(page.getByRole('button', { name: OPEN_BOLD_PARAGRAPH })).toBeInTheDocument();
+    await expect
+      .element(page.getByRole('button', { name: "Fout 'De hele alinea is dikgedrukt' openen" }))
+      .toBeInTheDocument();
     expect(page.getByRole('button', { name: /validatiemeldingen op deze regel openen/ }).query()).toBeNull();
   });
 
@@ -265,7 +269,7 @@ describe('<clippy-validations-gutter>', () => {
     );
 
     const toggle = page.getByRole('button', {
-      name: `Validatiemelding 'De linktekst "lees meer" zegt niet waar de link naartoe gaat' openen`,
+      name: `Tip 'De linktekst "lees meer" zegt niet waar de link naartoe gaat' openen`,
     });
     await toggle.hover();
     const hovered = CSS.highlights.get(VALIDATION_HOVER_HIGHLIGHT_NAMES.info);

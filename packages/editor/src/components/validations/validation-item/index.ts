@@ -12,6 +12,7 @@ import {
   type ViolationCorrection,
 } from '@nl-design-system-community/clippy-a11y-validator';
 import { safeCustomElement } from '@nl-design-system-community/clippy-components/lib/decorators';
+import srOnly from '@nl-design-system-community/clippy-components/lib/sr-only';
 import AlertCircleIcon from '@tabler/icons/outline/alert-circle.svg?raw';
 import AlertTriangleIcon from '@tabler/icons/outline/alert-triangle.svg?raw';
 import ChevronDownIcon from '@tabler/icons/outline/chevron-down.svg?raw';
@@ -81,6 +82,7 @@ export class ValidationItem extends LitElement {
     unsafeCSS(linkCss),
     // The explanation and solution are HTML: a code element in them carries `nl-code`.
     unsafeCSS(codeStyle),
+    srOnly,
   ];
 
   /**
@@ -213,6 +215,17 @@ export class ValidationItem extends LitElement {
         return AlertCircleIcon;
       default:
         return InfoCircleIcon;
+    }
+  };
+
+  readonly #getSeverityPrefix = () => {
+    switch (this.severity) {
+      case 'error':
+        return msg('Error:');
+      case 'warning':
+        return msg('Warning:');
+      default:
+        return msg('Tip:');
     }
   };
 
@@ -352,10 +365,15 @@ export class ValidationItem extends LitElement {
         tabindex="-1"
       >
         <div class="clippy-validation-item__title">
-          <span class="clippy-validation-item-severity clippy-validation-item-severity--${this.severity}">
+          <span
+            class="clippy-validation-item-severity clippy-validation-item-severity--${this.severity}"
+            aria-hidden="true"
+          >
             ${unsafeSVG(this.#getAlertIcon())}
           </span>
-          <h4 class="nl-heading nl-heading--level-4" id=${ariaDescribedBy}>${this.heading}</h4>
+          <h4 class="nl-heading nl-heading--level-4" id=${ariaDescribedBy}>
+            <span class="sr-only">${this.#getSeverityPrefix()} </span>${this.heading}
+          </h4>
         </div>
         <div class="clippy-validation-item__message">
           ${this.#renderBody()} ${this.#renderLinks()} ${this.#renderSolution()}
