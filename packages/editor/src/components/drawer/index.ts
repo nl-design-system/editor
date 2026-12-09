@@ -7,14 +7,15 @@ import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import '@nl-design-system-community/clippy-components/clippy-button';
 import '@nl-design-system-community/clippy-components/clippy-icon';
 import { localizeHost } from '@/localization';
-import { DrawerController } from './DrawerController';
+import { COVERING, DrawerController } from './DrawerController';
 import drawerStyles from './styles';
 
 const tag = 'clippy-sidebar';
 
 /**
  * Panel docked at the end side of the screen, with a header, a body and an optional footer.
- * While it is open, the page narrows by its width, and another open drawer on the page closes.
+ * While it is open, the page narrows by its width, unless the screen is too narrow and the drawer covers
+ * the page instead, and another open drawer on the page closes.
  * It knows nothing about what is slotted into it.
  *
  * @tag clippy-sidebar
@@ -53,6 +54,10 @@ export class Drawer extends LitElement {
 
   @state()
   private hasFooter = false;
+
+  get covering(): boolean {
+    return this.hasAttribute(COVERING);
+  }
 
   /** Focus the heading with the `label`, shown while nothing is slotted into the header. */
   override focus() {

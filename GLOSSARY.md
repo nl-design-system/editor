@@ -11,12 +11,16 @@ Accessibility validation of a rendered page, performed in place and shown in a d
 _Avoid_: Preview, voorbeeld, content views (for the whole feature)
 
 **Drawer**:
-The panel that lists the violations and Content views of one Clippy hub. It is always Docked at the end side of the screen, whether it belongs to a rich text editor or to a Page review.
+The panel that lists the violations and Content views of one Clippy hub. It is Docked at the end side of the screen, whether it belongs to a rich text editor or to a Page review, unless the screen is too narrow for that; then it is Covering.
 _Avoid_: Sidebar, menu, hub, dialog
 
 **Docked**:
 How a Drawer is shown: it reserves its own width at the end side of the screen, so the rest of the page becomes narrower and stays fully visible beside it, instead of being covered.
 _Avoid_: Inline (beside the editor only), overlay, fixed
+
+**Covering**:
+How a Drawer is shown on a screen too narrow to keep the page usable beside it, such as at 400% zoom: it takes the full width of the screen and covers the page. Picking a Focus button or Content view entry in a Covering drawer closes it, so the content is not hidden behind it.
+_Avoid_: Overlay, fullscreen, modal
 
 **Content view**:
 One of the overviews in the Drawer that summarises a structural aspect of the content: heading structure, link list or language changes.
