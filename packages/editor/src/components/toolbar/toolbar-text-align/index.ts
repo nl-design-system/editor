@@ -2,7 +2,7 @@ import type { Editor } from '@tiptap/core';
 import { localized, msg } from '@lit/localize';
 import { safeCustomElement } from '@nl-design-system-community/clippy-components/lib/decorators';
 import AlignCenterIcon from '@tabler/icons/outline/align-center.svg?raw';
-import AlignJustifiedIcon from '@tabler/icons/outline/align-justified.svg?raw';
+import AlignLeftJustifiedIcon from '@tabler/icons/outline/align-left-justified.svg?raw';
 import AlignLeftIcon from '@tabler/icons/outline/align-left.svg?raw';
 import AlignRightIcon from '@tabler/icons/outline/align-right.svg?raw';
 import ChevronDownIcon from '@tabler/icons/outline/chevron-down.svg?raw';
@@ -26,7 +26,7 @@ declare global {
 
 const iconMap: Record<Alignment, string> = {
   center: AlignCenterIcon,
-  justify: AlignJustifiedIcon,
+  justify: AlignLeftJustifiedIcon,
   left: AlignLeftIcon,
   right: AlignRightIcon,
 };
