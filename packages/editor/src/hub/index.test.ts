@@ -460,6 +460,34 @@ describe('ClippyHub drawer session', () => {
     expect(validationsView.hidden).toBe(false);
   });
 
+  it('closes a Covering drawer when an item in it is picked, and leaves focus on the content instead of the trigger', async () => {
+    target.innerHTML = '<h1>Titel</h1><h2>Kop</h2>';
+    const trigger = createTrigger();
+    hub = new ClippyHub({ identifier: IDENTIFIER, target });
+    // Too wide to leave 320px of the page beside it, so it covers the page without changing the viewport.
+    hub.drawer!.style.setProperty('--clippy-drawer-inline-size', '800px');
+    const contentViews = hub.drawer!.querySelector('clippy-content-views')!;
+    const headingButtons = () => [
+      ...(contentViews.shadowRoot
+        ?.querySelector('clippy-heading-structure')
+        ?.shadowRoot?.querySelectorAll<HTMLButtonElement>('li > button') ?? []),
+    ];
+    hub.connect({ trigger });
+
+    globalThis.dispatchEvent(
+      new CustomEvent(CustomEvents.OPEN_DOCUMENT_OVERVIEW, {
+        detail: { identifier: IDENTIFIER, mode: 'heading-structure' },
+      }),
+    );
+    await expect.poll(() => hub?.drawer?.covering).toBe(true);
+    await expect.poll(() => headingButtons().length).toBe(2);
+    headingButtons()[1]!.click();
+
+    await expect.poll(() => hub?.drawer?.open).toBe(false);
+    await nextFrame();
+    expect(document.activeElement).toBe(target.querySelector('h2'));
+  });
+
   it('shows only the validation group it is asked to open', async () => {
     target.innerHTML = '<h1>Titel</h1><p></p><p></p>';
     hub = new ClippyHub({ identifier: IDENTIFIER, target });
