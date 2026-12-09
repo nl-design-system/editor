@@ -9,7 +9,7 @@ describe('paragraphShouldNotResembleList', () => {
     const [violation] = validate('<p>- een<br>- twee<br>- drie</p>');
 
     expect(violation?.rule).toBe('PARAGRAPH_SHOULD_NOT_RESEMBLE_LIST');
-    expect(violation?.severity).toBe('info');
+    expect(violation?.severity).toBe('error');
     expect(violation?.scope).toBe('document');
     expect(violation?.messages.title).toBe('Regels zien eruit als een lijst');
     expect(violation?.messages.explanation).toBe(

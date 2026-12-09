@@ -26,5 +26,5 @@ export const paragraphShouldNotResembleList = defineValidation({
   rule: paragraphValidationRules.PARAGRAPH_SHOULD_NOT_RESEMBLE_LIST,
   scope: 'document',
   selector: selectors.PARAGRAPH,
-  severity: validationSeverity.INFO,
+  severity: validationSeverity.ERROR,
 });
