@@ -14,6 +14,7 @@ import radioButtonStyles from '@utrecht/radio-button-css/dist/index.css?inline';
 import unorderedListStyles from '@utrecht/unordered-list-css/dist/index.css?inline';
 import { LitElement, css, html, nothing, unsafeCSS } from 'lit';
 import { state } from 'lit/decorators.js';
+import { keyed } from 'lit/directives/keyed.js';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import '@nl-design-system-community/clippy-components/clippy-button';
 import '@nl-design-system-community/clippy-components/clippy-icon';
@@ -64,6 +65,8 @@ export class ClippyAltTextWizard extends LitElement {
 
   @state() private _pendingSelection: 'yes' | 'no' | null = null;
 
+  readonly #answers = new Map<AltTextWizardState, 'yes' | 'no'>();
+
   override connectedCallback() {
     super.connectedCallback();
     localizeHost(this).then(() => {
@@ -74,6 +77,8 @@ export class ClippyAltTextWizard extends LitElement {
   #handleContinue() {
     if (!this._pendingSelection) return;
 
+    this.#answers.set(this.#currentState(), this._pendingSelection);
+
     if (this._pendingSelection === 'yes') {
       this.wizard.send({ type: 'ANSWER_YES' });
     } else {
@@ -81,6 +86,10 @@ export class ClippyAltTextWizard extends LitElement {
     }
 
     this._pendingSelection = null;
+  }
+
+  #currentState() {
+    return this.wizard.snapshot?.value as AltTextWizardState;
   }
 
   #renderYesNoRadio(groupName: string) {
@@ -130,8 +139,8 @@ export class ClippyAltTextWizard extends LitElement {
         purpose="subtle"
         type="button"
         @click=${() => {
-          this._pendingSelection = null;
           this.wizard.send({ type: 'BACK' });
+          this._pendingSelection = this.#answers.get(this.#currentState()) ?? null;
         }}
       >
         <clippy-icon slot="iconStart">${unsafeSVG(ArrowBackIcon)}</clippy-icon>
@@ -166,7 +175,7 @@ export class ClippyAltTextWizard extends LitElement {
             ${questionText}
           </label>
         </div>
-        ${this.#renderYesNoRadio(questionId)}
+        ${keyed(questionId, this.#renderYesNoRadio(questionId))}
       </div>
       ${this.#renderContinueButton()}
     `;
@@ -179,6 +188,7 @@ export class ClippyAltTextWizard extends LitElement {
         type="button"
         @click=${() => {
           this._pendingSelection = null;
+          this.#answers.clear();
           this.wizard.restart();
         }}
       >
@@ -208,7 +218,7 @@ export class ClippyAltTextWizard extends LitElement {
     const snapshot = this.wizard.snapshot;
     if (!snapshot) return nothing;
 
-    const stateValue = snapshot.value as AltTextWizardState;
+    const stateValue = this.#currentState();
 
     const question = getQuestionContent().get(stateValue);
     if (question) {
