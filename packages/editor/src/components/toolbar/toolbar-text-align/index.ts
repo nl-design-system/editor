@@ -70,8 +70,9 @@ export class ToolbarTextAlign extends LitElement {
   }
 
   #handleKeydown(event: KeyboardEvent): void {
-    if (event.key === 'Escape') {
+    if (event.key === 'Escape' && this.open) {
       this.#closeMenu();
+      this.shadowRoot?.querySelector('clippy-button')?.shadowRoot?.querySelector('button')?.focus();
     }
   }
 
@@ -89,7 +90,7 @@ export class ToolbarTextAlign extends LitElement {
     const activeAlignment = this.#getActiveAlignment();
 
     return html`
-      <clippy-button @click=${this.#toggleBubbleMenu} size="small" purpose="subtle" icon-only>
+      <clippy-button @click=${this.#toggleBubbleMenu} .expanded=${this.open} size="small" purpose="subtle" icon-only>
         <clippy-icon slot="iconStart">${unsafeSVG(iconMap[activeAlignment])}</clippy-icon>
         ${this.#getAlignmentLabel(activeAlignment)}
         <clippy-icon slot="iconEnd" class="clippy-icon__dropdown">${unsafeSVG(ChevronDownIcon)}</clippy-icon>
@@ -98,7 +99,7 @@ export class ToolbarTextAlign extends LitElement {
       ${
         this.open
           ? html`
-              <div role="menu" aria-label=${msg('Text alignment')} class="clippy-toolbar-text-align__menu">
+              <div role="group" aria-label=${msg('Text alignment')} class="clippy-toolbar-text-align__menu">
                 ${alignments.map(
                   (alignment) => html`
                     <clippy-button
