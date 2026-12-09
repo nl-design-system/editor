@@ -60,15 +60,27 @@ describe('<validation-item>', () => {
     const slotContent = await page.getByText('This is a great tip!');
     await expect.element(slotContent).toBeInTheDocument();
 
-    const heading = await page.getByRole('heading', { name: 'Beware of the great error!' });
+    const heading = await page.getByRole('heading', { name: 'Error: Beware of the great error!' });
     await expect.element(heading).toBeInTheDocument();
+  });
+
+  it.each([
+    ['error', 'Error: Fout'],
+    ['warning', 'Warning: Fout'],
+    ['info', 'Tip: Fout'],
+  ])('names the %s severity in its heading', async (severity, name) => {
+    const item = await renderItem();
+    item.severity = severity as ValidationItem['severity'];
+    await item.updateComplete;
+
+    await expect.element(page.getByRole('heading', { name })).toBeInTheDocument();
   });
 
   it('shows an element name the heading mentions instead of opening a tag', async () => {
     const item = await renderItem({ heading: 'Het <em>-element is leeg.' });
 
     const heading = item.shadowRoot?.querySelector('h4');
-    expect(heading?.textContent).toBe('Het <em>-element is leeg.');
+    expect(heading?.textContent?.trim()).toBe('Error: Het <em>-element is leeg.');
     expect(heading?.querySelector('em')).toBeNull();
   });
 });

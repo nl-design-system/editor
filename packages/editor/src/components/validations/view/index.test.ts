@@ -76,7 +76,7 @@ describe('<clippy-validations-view>', () => {
     // Verify the h4 in the shadow DOM renders the heading text
     const heading = firstItem?.shadowRoot?.querySelector('h4');
     expect(heading).not.toBeNull();
-    expect(heading?.textContent?.trim()).toBe(firstItem?.heading);
+    expect(heading?.textContent?.trim()).toContain(firstItem?.heading);
   });
 
   it('shows only the focused group and hides the filters', async () => {

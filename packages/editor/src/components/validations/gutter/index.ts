@@ -38,6 +38,28 @@ const SEVERITY_RANK: Record<ValidationSeverity, number> = {
   [validationSeverity.WARNING]: 1,
 };
 
+const openValidationLabel = (severity: ValidationSeverity, title: string): string => {
+  switch (severity) {
+    case validationSeverity.ERROR:
+      return msg(str`Open error '${title}'`);
+    case validationSeverity.WARNING:
+      return msg(str`Open warning '${title}'`);
+    default:
+      return msg(str`Open tip '${title}'`);
+  }
+};
+
+const openValidationsLabel = (severity: ValidationSeverity, count: number): string => {
+  switch (severity) {
+    case validationSeverity.ERROR:
+      return msg(str`Open ${count} validations on this line, the most serious is an error`);
+    case validationSeverity.WARNING:
+      return msg(str`Open ${count} validations on this line, the most serious is a warning`);
+    default:
+      return msg(str`Open ${count} validations on this line, the most serious is a tip`);
+  }
+};
+
 type PositionedIndicator = {
   position: { top: number; height: number };
   range: Range;
@@ -311,7 +333,7 @@ export class Gutter extends LitElement {
         }
         <span class="clippy-validations-gutter__icon" aria-hidden="true">${unsafeSVG(severityIcon(severity))}</span>
         <span class="sr-only"
-          >${count > 1 ? msg(str`Open ${count} validations on this line`) : msg(str`Open validation '${title}'`)}</span
+          >${count > 1 ? openValidationsLabel(severity, count) : openValidationLabel(severity, title)}</span
         >
       </button>
     </div>`;

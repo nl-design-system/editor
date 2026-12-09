@@ -33,7 +33,7 @@ describe('<clippy-validation-button>', () => {
     validationButton.violations = [violationWith('warning'), violationWith('info')];
     await validationButton.updateComplete;
 
-    expect(button()).toHaveAccessibleName("Validatiemelding 'Deze alinea is leeg' openen");
+    expect(button()).toHaveAccessibleName("Waarschuwing 'Deze alinea is leeg' openen");
     expect(button()!.querySelector('svg')).not.toBeNull();
     expect(button()).toHaveClass('clippy-validation-button--warning');
   });

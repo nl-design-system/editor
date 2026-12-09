@@ -1,4 +1,5 @@
 import { localized, msg, str } from '@lit/localize';
+import { validationSeverity, type ValidationSeverity } from '@nl-design-system-community/clippy-a11y-validator';
 import { safeCustomElement } from '@nl-design-system-community/clippy-components/lib/decorators';
 import srOnly from '@nl-design-system-community/clippy-components/lib/sr-only';
 import { html, LitElement, nothing } from 'lit';
@@ -12,6 +13,17 @@ import { severityIcon } from '@/utils/validations';
 import validationButtonStyles from './styles';
 
 const tag = 'clippy-validation-button';
+
+const openValidationLabel = (severity: ValidationSeverity, title: string): string => {
+  switch (severity) {
+    case validationSeverity.ERROR:
+      return msg(str`Open error '${title}'`);
+    case validationSeverity.WARNING:
+      return msg(str`Open warning '${title}'`);
+    default:
+      return msg(str`Open tip '${title}'`);
+  }
+};
 
 /**
  * Icon-only button, in the color of the highest severity, that opens validations in the
@@ -78,7 +90,7 @@ export class ValidationButton extends LitElement {
       @blur=${clearHoverHighlight}
     >
       <span class="clippy-validation-button__icon" aria-hidden="true">${unsafeSVG(severityIcon(severity))}</span>
-      <span class="sr-only">${msg(str`Open validation '${title}'`)}</span>
+      <span class="sr-only">${openValidationLabel(severity, title)}</span>
     </button>`;
   }
 }
