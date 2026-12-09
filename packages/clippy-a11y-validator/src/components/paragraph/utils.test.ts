@@ -10,6 +10,7 @@ import {
   isOrderedPrefix,
   isUnorderedPrefix,
   listPrefix,
+  replaceWithHeading,
   resemblesListItem,
   stripListPrefix,
   textBlocks,
@@ -274,5 +275,28 @@ describe('textBlocks', () => {
 
   it('returns no blocks for an empty paragraph', () => {
     expect(textBlocks(render('<p></p>'))).toEqual([]);
+  });
+});
+
+describe('replaceWithHeading', () => {
+  const headingFor = (html: string): string => {
+    const container = render(`<div>${html}</div>`);
+    const paragraph = container.querySelector('p')!;
+    replaceWithHeading(paragraph, 1);
+    return container.innerHTML;
+  };
+
+  it('removes the bold that covers the whole paragraph', () => {
+    expect(headingFor('<p><strong>Wat neemt u mee?</strong></p>')).toBe('<h1>Wat neemt u mee?</h1>');
+    expect(headingFor('<p><em><strong>Wat neemt u mee?</strong></em></p>')).toBe('<h1><em>Wat neemt u mee?</em></h1>');
+    expect(headingFor('<p><strong>Let op:</strong> <b>paspoort</b></p>')).toBe('<h1>Let op: paspoort</h1>');
+  });
+
+  it('keeps bold nested inside the outer bold', () => {
+    expect(headingFor('<p><strong>Wat <b>neemt</b> u mee?</strong></p>')).toBe('<h1>Wat <b>neemt</b> u mee?</h1>');
+  });
+
+  it('keeps bold that only highlights part of the text', () => {
+    expect(headingFor('<p>Dit is een <strong>zin</strong></p>')).toBe('<h1>Dit is een <strong>zin</strong></h1>');
   });
 });

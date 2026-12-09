@@ -5,7 +5,7 @@ import type {
   ValidationContext,
 } from '../../types/validation.ts';
 import { selectors } from '../../consts/selectors.ts';
-import { textLines, trimmedText, visibleTextNodes } from '../../utils/dom.ts';
+import { changeTagName, textLines, unwrapElement, visibleTextNodes } from '../../utils/dom.ts';
 import { isEmptyOrWhitespace } from '../../utils/text.ts';
 import { headingLevelOptions } from '../heading/utils.ts';
 import { orderedListRegex } from '../ordered-list/index.ts';
@@ -131,10 +131,21 @@ export const textBlocks = (paragraph: Element): Node[][] => {
   return blocks.filter((nodes) => nodes.some((node) => !isEmptyOrWhitespace(node.textContent ?? '')));
 };
 
-const replaceWithHeading = (paragraph: HTMLElement, level: number): void => {
-  const heading = paragraph.ownerDocument.createElement(`h${level}`);
-  heading.textContent = trimmedText(paragraph);
-  paragraph.replaceWith(heading);
+const isNestedInBold = (bold: Element, container: Element): boolean => {
+  const ancestor = bold.parentElement?.closest(selectors.BOLD);
+  return ancestor !== null && ancestor !== undefined && container.contains(ancestor);
+};
+
+const outermostBoldElements = (container: Element): Element[] =>
+  [...container.querySelectorAll(selectors.BOLD)].filter((bold) => !isNestedInBold(bold, container));
+
+/**
+ * Replaces the paragraph with a heading. When the whole paragraph is bold, that bold is removed; bold nested
+ * inside it, or bold that only highlights part of the text, is kept.
+ */
+export const replaceWithHeading = (paragraph: HTMLElement, level: number): void => {
+  if (isEntirelyBold(paragraph)) outermostBoldElements(paragraph).forEach(unwrapElement);
+  changeTagName(paragraph, `h${level}`);
 };
 
 export const convertToHeadingCorrections = (context: ValidationContext): ElementValidationCorrectionList =>
