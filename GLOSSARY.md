@@ -33,7 +33,7 @@ _Avoid_: Scope, container
 ### Implementation
 
 **Clippy hub**:
-Produces the violations of one element's live DOM and keeps the trigger, drawer and optional gutter that share its identifier up to date. It also runs the drawer session: it re-validates when the drawer opens, moves focus into the drawer and back to the trigger, and moves focus to the content of a Focus button or Content view entry the editor picks. Page review is a Clippy hub on the Review root; the CKEditor plugin and the Tiptap integration each run one on their editable.
+Produces the violations of one element's live DOM and keeps the trigger, drawer and optional gutter that share its identifier up to date. It also runs the drawer session: it re-validates when the drawer opens, moves focus into the drawer and back to the trigger, and moves focus to the content of a Focus button or Content view entry the editor picks, closing a Covering drawer first. Page review is a Clippy hub on the Review root; the CKEditor plugin and the Tiptap integration each run one on their editable.
 _Avoid_: Validate-in-place core, element validation (an element-scoped validation rule in the validator package)
 
 **Tiptap integration**:

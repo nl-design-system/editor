@@ -1,5 +1,6 @@
 import { coreValidationRules, coreValidations } from '@nl-design-system-community/clippy-a11y-validator';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { page } from 'vitest/browser';
 import type { ViolationsMap } from '@/types/validation';
 import '@/components/toolbar/toolbar-accessibility-notifications';
 import '@/components/validations/gutter';
@@ -443,6 +444,37 @@ describe('ClippyHub drawer session', () => {
     expect(globalThis.getSelection()?.rangeCount).toBe(0);
     expect(hub.drawer!.open).toBe(true);
     expect(validationsView.hidden).toBe(false);
+  });
+
+  it('closes a Covering drawer when an item in it is picked, and leaves focus on the content instead of the trigger', async () => {
+    await page.viewport(600, 800);
+    try {
+      target.innerHTML = '<h1>Titel</h1><h2>Kop</h2>';
+      const trigger = createTrigger();
+      hub = new ClippyHub({ identifier: IDENTIFIER, target });
+      const contentViews = hub.drawer!.querySelector('clippy-content-views')!;
+      const headingButtons = () => [
+        ...(contentViews.shadowRoot
+          ?.querySelector('clippy-heading-structure')
+          ?.shadowRoot?.querySelectorAll<HTMLButtonElement>('li > button') ?? []),
+      ];
+      hub.connect({ trigger });
+
+      globalThis.dispatchEvent(
+        new CustomEvent(CustomEvents.OPEN_DOCUMENT_OVERVIEW, {
+          detail: { identifier: IDENTIFIER, mode: 'heading-structure' },
+        }),
+      );
+      await expect.poll(() => hub?.drawer?.covering).toBe(true);
+      await expect.poll(() => headingButtons().length).toBe(2);
+      headingButtons()[1]!.click();
+
+      await expect.poll(() => hub?.drawer?.open).toBe(false);
+      await nextFrame();
+      expect(document.activeElement).toBe(target.querySelector('h2'));
+    } finally {
+      await page.viewport(1024, 1280);
+    }
   });
 
   it('shows only the validation group it is asked to open', async () => {

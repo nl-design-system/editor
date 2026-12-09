@@ -258,8 +258,17 @@ export class ClippyHub {
     const node = this.#violationsMap?.get(range)?.element ?? range.commonAncestorContainer;
     const element = node instanceof HTMLElement ? node : node.parentElement;
     if (!element) return;
+    this.#leaveCoveringDrawer(event);
     this.#focusContent(element);
   };
+
+  /** Closes a Covering drawer that `event` comes from, so the content it points at is not hidden behind it. */
+  #leaveCoveringDrawer(event: Event): void {
+    const { drawer } = this;
+    if (drawer?.covering && event.composedPath().includes(drawer)) {
+      drawer.open = false;
+    }
+  }
 
   /** The correction runs right after this event, so validation is scheduled rather than run now. */
   readonly #handleCorrection = (event: Event): void => {
