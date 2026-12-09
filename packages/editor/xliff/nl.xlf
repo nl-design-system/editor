@@ -510,6 +510,10 @@
         <source>Tip:</source>
         <target>Tip:</target>
       </trans-unit>
+      <trans-unit id="s81fa26ccde47d6b4">
+        <source>(opens in a new tab)</source>
+        <target>(opent in een nieuw tabblad)</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

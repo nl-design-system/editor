@@ -77,6 +77,7 @@ export class ValidationItem extends LitElement {
   static override readonly styles = [
     unsafeCSS(buttonStyle),
     validationListItemStyles,
+    srOnly,
     unsafeCSS(paragraphStyle),
     unsafeCSS(headingStyle),
     unsafeCSS(linkCss),
@@ -256,6 +257,7 @@ export class ValidationItem extends LitElement {
           aria-describedby=${ariaDescribedBy}
         >
           ${msg('Extensive explanation')}
+          <span class="sr-only">${msg('(opens in a new tab)')}</span>
           <clippy-icon>${unsafeSVG(ExternalLinkIcon)}</clippy-icon>
         </a>
       </div>

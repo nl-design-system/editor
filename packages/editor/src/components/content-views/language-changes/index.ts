@@ -158,7 +158,10 @@ export class LanguageChanges extends LitElement {
         target="_blank"
         rel="noreferrer"
       >
-        <span class="nl-button__label">${msg('Guidelines for setting the right language')}</span>
+        <span class="nl-button__label"
+          >${msg('Guidelines for setting the right language')}
+          <span class="sr-only">${msg('(opens in a new tab)')}</span></span
+        >
         <clippy-icon class="nl-button__icon-end">${unsafeSVG(ExternalLinkIcon)}</clippy-icon>
       </a>
       <hr class="utrecht-separator clippy-language-changes__separator" />

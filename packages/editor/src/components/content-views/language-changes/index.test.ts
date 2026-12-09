@@ -237,7 +237,10 @@ describe('<clippy-language-changes>', () => {
 
       await expect.element(page.getByRole('heading', { name: 'Taalwisselingen', level: 3 })).toBeVisible();
       await expect.element(page.getByText(/Dit overzicht toont de taal van het document/)).toBeVisible();
-      const link = page.getByRole('link', { name: 'Richtlijnen voor het instellen van de juiste taal' });
+      const link = page.getByRole('link', {
+        name: 'Richtlijnen voor het instellen van de juiste taal (opent in een nieuw tabblad)',
+        exact: true,
+      });
       await expect
         .element(link)
         .toHaveAttribute('href', 'https://nldesignsystem.nl/richtlijnen/content/tekstopmaak/taal/');
