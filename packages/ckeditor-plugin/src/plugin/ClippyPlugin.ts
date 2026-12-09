@@ -10,7 +10,7 @@ import {
 import { EditorContentWrapper } from '@nl-design-system-community/editor/editor-wrapper';
 import { CustomEvents, type Gutter, validationInteractionMode } from '@nl-design-system-community/editor/gutter';
 import { ClippyHub } from '@nl-design-system-community/editor/hub';
-import { type Validation, type Violation, type ViolationsMap } from '@nl-design-system-community/editor/validators';
+import { type Validation, type ViolationsMap } from '@nl-design-system-community/editor/validators';
 import { Plugin, View, type Locale, type ObservableChangeEvent, type ToolbarView } from 'ckeditor5';
 import { adoptClippyStyles } from '../styles/';
 import { findMatchingCorrection, findOccurrenceIndex, runValidations } from '../utils/correction.ts';
@@ -82,7 +82,7 @@ export class ClippyPlugin extends Plugin {
         return this._patchCorrectionsForCKEditor(violationsMap);
       },
       colorSchemeElement: editorEl,
-      focusViolation: this._focusViolation,
+      focusContent: this._focusContent,
       identifier: this._identifier,
       target: this._editableEl,
       validations: this._validations,
@@ -197,7 +197,7 @@ export class ClippyPlugin extends Plugin {
     };
   }
 
-  private readonly _focusViolation = ({ element }: Violation) => {
+  private readonly _focusContent = (element: HTMLElement) => {
     const { editing, model } = this.editor;
     const viewElement = editing.view.domConverter.mapDomToView(element);
     if (!viewElement?.is('element')) {

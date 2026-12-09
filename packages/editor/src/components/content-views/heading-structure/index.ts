@@ -81,8 +81,7 @@ export class HeadingStructure extends LitElement {
       }));
   }
 
-  #scrollToHeading(element: HTMLElement) {
-    element.scrollIntoView({ block: 'start' });
+  #focusHeading(element: HTMLElement) {
     const range = document.createRange();
     range.selectNodeContents(element);
     this.dispatchEvent(
@@ -134,7 +133,7 @@ export class HeadingStructure extends LitElement {
                           class=${classMap(buttonClasses)}
                           @click=${(e: Event) => {
                             e.preventDefault();
-                            this.#scrollToHeading(element);
+                            this.#focusHeading(element);
                           }}
                         >
                           <span class="nl-data-badge" aria-label=${msg(str`Heading level ${level}`)}>H${level}</span>

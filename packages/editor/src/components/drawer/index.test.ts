@@ -103,6 +103,54 @@ describe('<clippy-sidebar>', () => {
     expect(document.documentElement.style.marginInlineEnd).toBe('');
   });
 
+  it('is Docked while the page keeps room beside it', async () => {
+    const drawer = await openDrawer();
+
+    expect(drawer.covering).toBe(false);
+    expect(drawer).not.toHaveAttribute('covering');
+  });
+
+  it('covers the full width of the page instead of narrowing it while the page would get too narrow, as at 400% zoom', async () => {
+    await page.viewport(600, 800);
+    try {
+      const drawer = await openDrawer();
+
+      await expect.poll(() => drawer.covering).toBe(true);
+      expect(drawer).toHaveAttribute('covering');
+      expect(drawer.getBoundingClientRect().width).toBeGreaterThanOrEqual(document.documentElement.clientWidth);
+      expect(document.documentElement.style.marginInlineEnd).toBe('');
+    } finally {
+      await page.viewport(1024, 1280);
+    }
+  });
+
+  it('is Docked again once the screen gets wide enough, as when zooming out', async () => {
+    await page.viewport(600, 800);
+    const drawer = await openDrawer();
+    await expect.poll(() => drawer.covering).toBe(true);
+
+    await page.viewport(1024, 1280);
+
+    await expect.poll(() => drawer.covering).toBe(false);
+    const { width } = drawer.getBoundingClientRect();
+    expect(document.documentElement.style.marginInlineEnd).toBe(`${width}px`);
+  });
+
+  it('stops covering once it closes', async () => {
+    await page.viewport(600, 800);
+    try {
+      const drawer = await openDrawer();
+      await expect.poll(() => drawer.covering).toBe(true);
+
+      drawer.open = false;
+      await drawer.updateComplete;
+
+      expect(drawer).not.toHaveAttribute('covering');
+    } finally {
+      await page.viewport(1024, 1280);
+    }
+  });
+
   it('shows a thin scrollbar in the brand colours of the drawer', async () => {
     const drawer = createDrawer();
     drawer.style.setProperty('--basis-color-action-1-border-default', 'rgb(128, 61, 149)');

@@ -103,8 +103,7 @@ export class LanguageChanges extends LitElement {
     return entries;
   }
 
-  #scrollToNode(element: Element) {
-    element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  #focusNode(element: Element) {
     const range = document.createRange();
     range.selectNodeContents(element);
     this.dispatchEvent(
@@ -194,7 +193,7 @@ export class LanguageChanges extends LitElement {
                           lang=${labelLang}
                           @click=${(e: Event) => {
                             e.preventDefault();
-                            this.#scrollToNode(element);
+                            this.#focusNode(element);
                           }}
                           >${label}</a
                         >

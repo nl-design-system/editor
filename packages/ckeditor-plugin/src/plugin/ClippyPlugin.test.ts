@@ -160,14 +160,11 @@ describe('ClippyPlugin', () => {
   it('puts the caret in an empty paragraph it focuses, not at the end of the one before', async () => {
     const instance = await createEditor('<p>Eerste</p><p></p><p>Derde</p>');
     const plugin = instance.plugins.get(ClippyPlugin) as unknown as {
-      _focusViolation: (violation: Violation) => void;
+      _focusContent: (element: HTMLElement) => void;
     };
-    const emptyParagraph = instance.ui.getEditableElement()!.children[1]!;
-    const range = document.createRange();
-    range.selectNode(emptyParagraph);
-    range.collapse(true);
+    const emptyParagraph = instance.ui.getEditableElement()!.children[1] as HTMLElement;
 
-    plugin._focusViolation({ element: emptyParagraph, range } as Violation);
+    plugin._focusContent(emptyParagraph);
 
     const position = instance.model.document.selection.getFirstPosition();
     expect(position?.parent).toBe(instance.model.document.getRoot()!.getChild(1));

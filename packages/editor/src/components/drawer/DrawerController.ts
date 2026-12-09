@@ -5,6 +5,10 @@ type DrawerHost = ReactiveControllerHost & HTMLElement & { open: boolean; update
 
 const openHosts = new Set<DrawerHost>();
 
+export const COVERING = 'covering';
+
+const MIN_PAGE_INLINE_SIZE = 320;
+
 const canScroll = (element: Element, deltaY: number): boolean => {
   const { overflowY } = getComputedStyle(element);
   if (overflowY !== 'auto' && overflowY !== 'scroll') return false;
@@ -32,8 +36,11 @@ const updatePageWidth = () => {
   const [openHost] = openHosts;
   const root = document.documentElement;
   const { style } = root;
+  openHost?.removeAttribute(COVERING);
   const width = openHost?.getBoundingClientRect().width ?? 0;
-  const margin = !width || width >= root.clientWidth ? '' : `${width}px`;
+  const covering = Boolean(openHost) && width > root.clientWidth - MIN_PAGE_INLINE_SIZE;
+  openHost?.toggleAttribute(COVERING, covering);
+  const margin = !width || covering ? '' : `${width}px`;
   if (style.marginInlineEnd === margin) return;
   const anchor = elementAtCentre();
   const before = anchor?.getBoundingClientRect().top ?? 0;
@@ -55,7 +62,8 @@ const updatePageWidth = () => {
 
 /**
  * Docking of a `clippy-sidebar`: narrows the page by the width of the open drawer and scrolls it in
- * `<body>` while keeping the text at the centre of the viewport in place, keeps scrolling over it
+ * `<body>` while keeping the text at the centre of the viewport in place, or marks the drawer `covering`
+ * when the page would get narrower than 320px beside it, keeps scrolling over it
  * away from the page, and keeps one drawer open per page. Fires a `toggle` event (a `ToggleEvent`)
  * on the host once it shows a change of its open state.
  */
@@ -70,6 +78,7 @@ export class DrawerController implements ReactiveController {
 
   hostConnected(): void {
     this.#resizeObserver.observe(this.#host);
+    this.#resizeObserver.observe(document.documentElement);
     this.#host.addEventListener('wheel', this.#keepWheelInDrawer, { passive: false });
     if (this.#host.open) {
       openHosts.add(this.#host);
@@ -81,6 +90,7 @@ export class DrawerController implements ReactiveController {
     this.#resizeObserver.disconnect();
     this.#host.removeEventListener('wheel', this.#keepWheelInDrawer);
     openHosts.delete(this.#host);
+    this.#host.removeAttribute(COVERING);
     updatePageWidth();
   }
 
@@ -95,6 +105,7 @@ export class DrawerController implements ReactiveController {
       openHosts.add(this.#host);
     } else {
       openHosts.delete(this.#host);
+      this.#host.removeAttribute(COVERING);
     }
     updatePageWidth();
     this.#host.dispatchEvent(

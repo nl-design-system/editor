@@ -1,7 +1,7 @@
 import type { Validation } from '@nl-design-system-community/clippy-a11y-validator';
 import type { Drawer } from '@/components/drawer';
 import type { ValidationsView } from '@/components/validations/view';
-import type { Violation, ViolationsMap } from '@/types/validation';
+import type { ViolationsMap } from '@/types/validation';
 import { isContentView, type ContentViews } from '@/components/content-views';
 import '@/components/content-views';
 import '@/components/drawer';
@@ -18,6 +18,7 @@ import {
 } from '@/events';
 import { setDarkColorScheme, THEME_CLASSES, watchHostColorScheme } from '@/utils/colorScheme';
 import { debounce } from '@/utils/debounce';
+import { focusAndScrollIntoView } from '@/utils/focusAndScrollIntoView';
 import { ignores } from '@/utils/ignores';
 import { waitForMedia } from '@/utils/waitForMedia';
 import { runValidation, VALIDATION_TIMEOUT } from '@/validations';
@@ -48,19 +49,17 @@ export interface ClippyHubOptions {
    */
   ignores?: string;
   adaptViolations?: (violationsMap: ViolationsMap) => ViolationsMap;
-  /** Shows the violation of a focused drawer item. Defaults to putting the caret in it and scrolling it into view. */
-  focusViolation?: (violation: Violation) => void;
+  /**
+   * Moves focus to the content a Focus button or Content view entry points at.
+   * Defaults to focusing it, or putting the caret in it, and scrolling it into view.
+   */
+  focusContent?: (element: HTMLElement) => void;
   validations?: readonly Validation[];
 }
 
 const DEFAULT_IGNORES = '[data-clippy-ignore]';
 
 const identifiers = new Set<string>();
-
-const showViolation = ({ element }: Violation): void => {
-  element.ownerDocument.defaultView?.getSelection()?.collapse(element, 0);
-  element.scrollIntoView({ behavior: 'smooth', block: 'center' });
-};
 
 const settleMedia = async (target: HTMLElement): Promise<void> => {
   let timeout: ReturnType<typeof setTimeout> | undefined;
@@ -82,7 +81,7 @@ export class ClippyHub {
   readonly #contentViews: ContentViews | null = null;
   #unwatchColorScheme?: () => void;
   readonly #adaptViolations: (violationsMap: ViolationsMap) => ViolationsMap;
-  readonly #focusViolation: (violation: Violation) => void;
+  readonly #focusContent: (element: HTMLElement) => void;
   readonly #identifier: string;
   readonly #ignores: string;
   readonly #target: HTMLElement;
@@ -96,7 +95,7 @@ export class ClippyHub {
     adaptViolations = (violationsMap) => violationsMap,
     colorSchemeElement,
     createDrawer = true,
-    focusViolation = showViolation,
+    focusContent = focusAndScrollIntoView,
     identifier,
     ignores,
     target,
@@ -109,7 +108,7 @@ export class ClippyHub {
     }
     identifiers.add(identifier);
     this.#adaptViolations = adaptViolations;
-    this.#focusViolation = focusViolation;
+    this.#focusContent = focusContent;
     this.#identifier = identifier;
     this.#ignores = ignores ? `${DEFAULT_IGNORES}, ${ignores}` : DEFAULT_IGNORES;
     this.#target = target;
@@ -256,11 +255,20 @@ export class ClippyHub {
     const { identifier, range } = (event as FocusNodeEvent).detail;
     if (identifier !== this.#identifier) return;
 
-    const violation = this.#violationsMap?.get(range);
-    if (violation) {
-      this.#focusViolation(violation);
-    }
+    const node = this.#violationsMap?.get(range)?.element ?? range.commonAncestorContainer;
+    const element = node instanceof HTMLElement ? node : node.parentElement;
+    if (!element) return;
+    this.#leaveCoveringDrawer(event);
+    this.#focusContent(element);
   };
+
+  /** Closes a Covering drawer that `event` comes from, so the content it points at is not hidden behind it. */
+  #leaveCoveringDrawer(event: Event): void {
+    const { drawer } = this;
+    if (drawer?.covering && event.composedPath().includes(drawer)) {
+      drawer.open = false;
+    }
+  }
 
   /** The correction runs right after this event, so validation is scheduled rather than run now. */
   readonly #handleCorrection = (event: Event): void => {
