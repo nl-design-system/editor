@@ -1,6 +1,6 @@
 import { coreValidationRules, coreValidations } from '@nl-design-system-community/clippy-a11y-validator';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Violation, ViolationsMap } from '@/types/validation';
+import type { ViolationsMap } from '@/types/validation';
 import '@/components/toolbar/toolbar-accessibility-notifications';
 import '@/components/validations/gutter';
 import '@/components/validations/list';
@@ -426,10 +426,10 @@ describe('ClippyHub drawer session', () => {
     await expect.poll(() => document.activeElement).toBe(trigger);
   });
 
-  it('keeps the validations view open and leaves a picked item, selection included, to focusViolation', async () => {
+  it('keeps the validations view open and leaves the element of a picked item, selection included, to focusContent', async () => {
     target.innerHTML = '<h1>Titel</h1><p></p>';
-    const focused: Violation[] = [];
-    hub = new ClippyHub({ focusViolation: (violation) => focused.push(violation), identifier: IDENTIFIER, target });
+    const focused: HTMLElement[] = [];
+    hub = new ClippyHub({ focusContent: (element) => focused.push(element), identifier: IDENTIFIER, target });
     const validationsView = hub.drawer!.querySelector('clippy-validations-view')!;
     await hub.validate();
     globalThis.getSelection()?.removeAllRanges();
@@ -439,7 +439,7 @@ describe('ClippyHub drawer session', () => {
     focusButtons(validationsView)[0]?.click();
     await validationsView.updateComplete;
 
-    expect(focused.map(({ element }) => element)).toEqual([target.querySelector('p')]);
+    expect(focused).toEqual([target.querySelector('p')]);
     expect(globalThis.getSelection()?.rangeCount).toBe(0);
     expect(hub.drawer!.open).toBe(true);
     expect(validationsView.hidden).toBe(false);
@@ -507,7 +507,8 @@ describe('ClippyHub drawer session', () => {
     expect(highlightedText()).toEqual([]);
   });
 
-  it('puts the caret inside a focused violation by default, not before it', async () => {
+  it('puts the caret inside a focused violation in editable content by default, not before it', async () => {
+    target.contentEditable = 'true';
     target.innerHTML = '<h1>Titel</h1><p>Tekst</p><p></p>';
     const empty = target.querySelectorAll('p')[1]!;
     hub = new ClippyHub({ identifier: IDENTIFIER, target });
@@ -519,6 +520,7 @@ describe('ClippyHub drawer session', () => {
     focusButtons(validationsView)[0]?.click();
 
     const selection = globalThis.getSelection();
+    expect(document.activeElement).toBe(target);
     expect(selection?.anchorNode).toBe(empty);
     expect(selection?.anchorOffset).toBe(0);
   });

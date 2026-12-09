@@ -1,6 +1,6 @@
 import type { Gutter, ValidationsList } from '@nl-design-system-community/editor';
 import type { AccessibilityNotifications } from '@nl-design-system-community/editor/accessibility-notifications';
-import { ClippyHub, type ClippyHubOptions } from '@nl-design-system-community/editor/hub';
+import { ClippyHub, focusAndScrollIntoView, type ClippyHubOptions } from '@nl-design-system-community/editor/hub';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 export type UseClippyHubOptions = Omit<ClippyHubOptions, 'target'>;
@@ -31,14 +31,7 @@ export function useClippyHub<T extends HTMLElement = HTMLDivElement>(options: Us
 
     const created = new ClippyHub({
       adaptViolations: (violationsMap) => optionsRef.current.adaptViolations?.(violationsMap) ?? violationsMap,
-      focusViolation: (violation) => {
-        const { focusViolation } = optionsRef.current;
-        if (focusViolation) {
-          focusViolation(violation);
-        } else {
-          violation.element.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      },
+      focusContent: (element) => (optionsRef.current.focusContent ?? focusAndScrollIntoView)(element),
       identifier,
       target,
       validations: optionsRef.current.validations,

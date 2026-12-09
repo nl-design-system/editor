@@ -81,8 +81,7 @@ export class LinkList extends LitElement {
       }));
   }
 
-  #scrollToLink(element: HTMLAnchorElement) {
-    element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  #focusLink(element: HTMLAnchorElement) {
     const range = document.createRange();
     range.selectNodeContents(element);
     this.dispatchEvent(
@@ -134,7 +133,7 @@ export class LinkList extends LitElement {
                           aria-describedby="clippy-link-list-hint"
                           @click=${(e: Event) => {
                             e.preventDefault();
-                            this.#scrollToLink(element);
+                            this.#focusLink(element);
                           }}
                           >${text.trim() || msg('(empty)')}</a
                         >
