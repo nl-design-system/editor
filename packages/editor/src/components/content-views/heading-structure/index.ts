@@ -5,6 +5,7 @@ import headingStyle from '@nl-design-system-candidate/heading-css/heading.css?in
 import linkStyle from '@nl-design-system-candidate/link-css/link.css?inline';
 import paragraphStyle from '@nl-design-system-candidate/paragraph-css/paragraph.css?inline';
 import { safeCustomElement } from '@nl-design-system-community/clippy-components/lib/decorators';
+import srOnly from '@nl-design-system-community/clippy-components/lib/sr-only';
 import ExternalLinkIcon from '@tabler/icons/outline/external-link.svg?raw';
 import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import { property } from 'lit/decorators.js';
@@ -41,6 +42,7 @@ declare global {
 export class HeadingStructure extends LitElement {
   static override readonly styles = [
     unsafeCSS(dataBadgeStyle),
+    srOnly,
     unsafeCSS(linkStyle),
     unsafeCSS(paragraphStyle),
     unsafeCSS(buttonCss),
@@ -111,7 +113,9 @@ export class HeadingStructure extends LitElement {
           target="_blank"
           rel="noreferrer"
         >
-          <span class="nl-button__label">${msg('Guidelines for headings')}</span>
+          <span class="nl-button__label"
+            >${msg('Guidelines for headings')} <span class="sr-only">${msg('(opens in a new tab)')}</span></span
+          >
           <clippy-icon class="nl-button__icon-end">${unsafeSVG(ExternalLinkIcon)}</clippy-icon>
         </a>
       </div>

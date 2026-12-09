@@ -108,7 +108,10 @@ export class LinkList extends LitElement {
         target="_blank"
         rel="noreferrer"
       >
-        <span class="nl-button__label">${msg('Guidelines for accessible link texts')}</span>
+        <span class="nl-button__label"
+          >${msg('Guidelines for accessible link texts')}
+          <span class="sr-only">${msg('(opens in a new tab)')}</span></span
+        >
         <clippy-icon class="nl-button__icon-end">${unsafeSVG(ExternalLinkIcon)}</clippy-icon>
       </a>
       <hr class="utrecht-separator clippy-link-list__separator" />

@@ -73,6 +73,7 @@
 's7859e0b546108aae': `Links`,
 's7b8559c05ce7cc01': str`Fout '${0}' openen`,
 's81ee2fcab3f1742b': `Start typing...`,
+'s81fa26ccde47d6b4': `(opent in een nieuw tabblad)`,
 's829bffa629c673ab': `Lijst van links`,
 's892c096ef981b1a3': `Ga naar taalwisseling in de tekstbewerker`,
 's8a7f6fa052132a14': `Waarschuwingen`,

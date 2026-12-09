@@ -147,7 +147,10 @@ describe('<clippy-link-list>', () => {
 
       await expect.element(page.getByRole('heading', { name: 'Links', level: 3 })).toBeVisible();
       await expect.element(page.getByText(/Dit overzicht toont alle links in het document/)).toBeVisible();
-      const link = page.getByRole('link', { name: 'Richtlijnen voor toegankelijke linkteksten' });
+      const link = page.getByRole('link', {
+        name: 'Richtlijnen voor toegankelijke linkteksten (opent in een nieuw tabblad)',
+        exact: true,
+      });
       await expect
         .element(link)
         .toHaveAttribute('href', 'https://nldesignsystem.nl/richtlijnen/content/tekstopmaak/linkteksten/');

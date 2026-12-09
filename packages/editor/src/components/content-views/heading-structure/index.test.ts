@@ -131,7 +131,10 @@ describe('<clippy-heading-structure>', () => {
 
       await expect.element(page.getByRole('heading', { name: 'Kopstructuur', level: 3 })).toBeVisible();
       await expect.element(page.getByText(/Dit overzicht toont alle koppen in de tekst/)).toBeVisible();
-      const link = page.getByRole('link', { name: 'Richtlijnen voor koppen' });
+      const link = page.getByRole('link', {
+        name: 'Richtlijnen voor koppen (opent in een nieuw tabblad)',
+        exact: true,
+      });
       await expect
         .element(link)
         .toHaveAttribute('href', 'https://nldesignsystem.nl/richtlijnen/content/tekstopmaak/koppen/');
