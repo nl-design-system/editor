@@ -41,6 +41,17 @@ describe('<clippy-toolbar>', () => {
     expect(btn).toHaveAttribute('aria-pressed', 'false');
   });
 
+  it.each(['Markeren', 'Genummerde lijst'])('exposes the pressed state of the %s button', async (name) => {
+    const btn = page.getByRole('button', { name });
+    expect(btn).toHaveAttribute('aria-pressed', 'false');
+
+    await user.click(btn);
+    await vi.waitFor(() => expect(btn).toHaveAttribute('aria-pressed', 'true'));
+
+    await user.click(btn);
+    await vi.waitFor(() => expect(btn).toHaveAttribute('aria-pressed', 'false'));
+  });
+
   it('opens shortcuts dialog when keyboard shortcuts button is clicked', async () => {
     expect(page.getByTestId('clippy-shortcuts-dialog')).not.toHaveAttribute('open');
 

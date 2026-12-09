@@ -242,6 +242,7 @@ export class Toolbar extends LitElement {
         () => html`
           <clippy-button
             data-toolbar-item="highlight"
+            toggle
             .pressed=${this.editor?.isActive('highlight') ?? false}
             @click=${() => this.editor?.chain().focus().toggleHighlight().run()}
             icon-only
@@ -324,6 +325,7 @@ export class Toolbar extends LitElement {
         () => html`
           <clippy-button
             data-toolbar-item="ordered-list"
+            toggle
             .pressed=${this.editor?.isActive('orderedList') ?? false}
             @click=${() => {
               this.editor?.chain().focus().toggleOrderedList().run();
