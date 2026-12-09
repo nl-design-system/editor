@@ -13,7 +13,6 @@ import { ClippyHub } from '@nl-design-system-community/editor/hub';
 import {
   coreValidationRules,
   type Validation,
-  type Violation,
   type ViolationsMap,
 } from '@nl-design-system-community/editor/validators';
 import {
@@ -96,7 +95,7 @@ export class ClippyPlugin extends Plugin {
         return this._patchCorrectionsForCKEditor(violationsMap);
       },
       colorSchemeElement: editorEl,
-      focusViolation: this._focusViolation,
+      focusContent: this._focusContent,
       identifier: this._identifier,
       target: this._editableEl,
       validations: this._validations,
@@ -252,7 +251,7 @@ export class ClippyPlugin extends Plugin {
     return null;
   }
 
-  private readonly _focusViolation = ({ element }: Violation) => {
+  private readonly _focusContent = (element: HTMLElement) => {
     const { editing, model } = this.editor;
     const viewElement = editing.view.domConverter.mapDomToView(element);
     if (!viewElement?.is('element')) {
