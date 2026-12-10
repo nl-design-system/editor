@@ -16,6 +16,7 @@ import {
   type OpenValidationGroupEvent,
   type ValidationsDrawerToggleDetail,
 } from '@/events';
+import { initializeLocale } from '@/localization';
 import { setDarkColorScheme, THEME_CLASSES, watchHostColorScheme } from '@/utils/colorScheme';
 import { debounce } from '@/utils/debounce';
 import { ignores } from '@/utils/ignores';
@@ -91,6 +92,7 @@ export class ClippyHub {
   #violationsMap: ViolationsMap | undefined;
   #latestRun = 0;
   #destroyed = false;
+  readonly #localeReady: Promise<void>;
 
   constructor({
     adaptViolations = (violationsMap) => violationsMap,
@@ -114,6 +116,7 @@ export class ClippyHub {
     this.#ignores = ignores ? `${DEFAULT_IGNORES}, ${ignores}` : DEFAULT_IGNORES;
     this.#target = target;
     this.#validations = validations;
+    this.#localeReady = initializeLocale().catch(console.error);
 
     globalThis.addEventListener(CustomEvents.FOCUS_NODE, this.#handleFocusNode);
     globalThis.addEventListener(CustomEvents.CORRECT_VALIDATION_ISSUE, this.#handleCorrection);
@@ -173,7 +176,7 @@ export class ClippyHub {
 
   async validate(): Promise<void> {
     const run = ++this.#latestRun;
-    await settleMedia(this.#target);
+    await Promise.all([settleMedia(this.#target), this.#localeReady]);
     if (this.#destroyed || run !== this.#latestRun) {
       return;
     }
