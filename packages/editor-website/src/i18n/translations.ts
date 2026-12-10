@@ -81,6 +81,7 @@ const translations = {
 
     'site.title': 'Clippy Editor - NL Design System',
     'theme.toggle': 'Dark mode',
+    'toc.label': 'Table of contents',
     'validations.card.guideline': 'Read the guideline on NL Design System',
   },
   nl: {
@@ -165,6 +166,7 @@ const translations = {
     'site.logo.label': 'Clippy Editor – startpagina',
     'site.title': 'Clippy Editor - NL Design System',
     'theme.toggle': 'Donkere modus',
+    'toc.label': 'Inhoudsopgave',
     'validations.card.guideline': 'Lees de richtlijn op NL Design System',
   },
 } as const;

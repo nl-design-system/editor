@@ -1,5 +1,6 @@
 ---
 import Document from '../../../layouts/document.astro';
+import RuleTableOfContents from '../../../components/RuleTableOfContents.astro';
 import SectionNavigation from '../../../components/SectionNavigation.astro';
 import ValidationCard from '../../../components/ValidationCard.astro';
 import { useTranslations } from '../../../i18n/translations.ts';
@@ -16,14 +17,17 @@ const { label, rules } = Astro.props.group;
 const t = useTranslations('en');
 ---
 
-<Document title={`${label.en} - ${t('guidelines.title')}`}>
+<Document title={`${label.en} - ${t('guidelines.title')}`} purpose="detail">
   <SectionNavigation href={t('nav.href.guidelines')} />
-  <main>
-    <h1 class="nl-heading nl-heading--level-1">{label.en}</h1>
+  <clippy-main purpose="detail">
+    <h1 slot="header" class="nl-heading nl-heading--level-1">
+      {label.en}
+    </h1>
+    <RuleTableOfContents rules={rules.map(({ rule }) => rule)} />
     {rules.map(({ rule }) => (
       <ValidationCard rule={rule} />
     ))}
-  </main>
+  </clippy-main>
 </Document>
 
 <script>
