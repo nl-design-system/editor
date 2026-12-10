@@ -11,7 +11,9 @@ const t = useTranslations('nl');
 <Document title={t('index.title')}>
   <main>
     <h1 class="nl-heading nl-heading--level-1">{indexFrontmatter['title']}</h1>
-    <p class="nl-paragraph">{indexFrontmatter['intro']}</p>
+    <p class="nl-paragraph nl-paragraph--lead">
+      <b class="nl-paragraph__lead">{indexFrontmatter['intro']}</b>
+    </p>
     <div class="utrecht-action-group">
       <a
         class="nl-button nl-button--primary"

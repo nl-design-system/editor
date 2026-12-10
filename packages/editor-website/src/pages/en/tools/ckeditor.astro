@@ -26,18 +26,20 @@ await ClassicEditor.create(document.querySelector('#editor'), {
   <SectionNavigation href={t('nav.href.libraries')} />
   <main>
     <h1 class="nl-heading nl-heading--level-1">CKEditor plugin</h1>
-    <p class="nl-paragraph">
-      The CKEditor plugin adds Clippy Editor to any CKEditor 5 editor, also outside Drupal and TYPO3. Editors then get
-      notifications while they write, explaining how to fix each problem. Using Drupal or TYPO3? Then the plugin is
-      already part of{' '}
-      <a class="nl-link" href={t('nav.href.library.drupal')}>
-        Clippy Editor for Drupal
-      </a>{' '}
-      and{' '}
-      <a class="nl-link" href={t('nav.href.library.typo3')}>
-        Clippy Editor for TYPO3
-      </a>
-      .
+    <p class="nl-paragraph nl-paragraph--lead">
+      <b class="nl-paragraph__lead">
+        The CKEditor plugin adds Clippy Editor to any CKEditor 5 editor, also outside Drupal and TYPO3. Editors then get
+        notifications while they write, explaining how to fix each problem. Using Drupal or TYPO3? Then the plugin is
+        already part of{' '}
+        <a class="nl-link" href={t('nav.href.library.drupal')}>
+          Clippy Editor for Drupal
+        </a>{' '}
+        and{' '}
+        <a class="nl-link" href={t('nav.href.library.typo3')}>
+          Clippy Editor for TYPO3
+        </a>
+        .
+      </b>
     </p>
     <PackageLinks pkg={ckeditorPackage} />
 

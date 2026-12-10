@@ -13,13 +13,15 @@ const t = useTranslations('nl');
   <SectionNavigation href={t('nav.href.libraries')} />
   <main>
     <h1 class="nl-heading nl-heading--level-1">Clippy Editor voor TYPO3</h1>
-    <p class="nl-paragraph">
-      Clippy Editor voor TYPO3 is een extensie die redacteuren helpt om toegankelijke content te maken: tijdens het
-      schrijven in de rich-text editor, en op de pagina zelf met Paginacontrole. Lees bij de{' '}
-      <a class="nl-link" href={t('nav.href.integrations')}>
-        integraties
-      </a>{' '}
-      hoe die twee samenwerken.
+    <p class="nl-paragraph nl-paragraph--lead">
+      <b class="nl-paragraph__lead">
+        Clippy Editor voor TYPO3 is een extensie die redacteuren helpt om toegankelijke content te maken: tijdens het
+        schrijven in de rich-text editor, en op de pagina zelf met Paginacontrole. Lees bij de{' '}
+        <a class="nl-link" href={t('nav.href.integrations')}>
+          integraties
+        </a>{' '}
+        hoe die twee samenwerken.
+      </b>
     </p>
     <PackageLinks pkg={typo3Package} />
 

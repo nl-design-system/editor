@@ -17,7 +17,9 @@ const t = useTranslations('en');
   <SectionNavigation href={t('nav.href.libraries')} />
   <main>
     <h1 class="nl-heading nl-heading--level-1">{configurationFrontmatter['title']}</h1>
-    <p class="nl-paragraph">{configurationFrontmatter['intro']}</p>
+    <p class="nl-paragraph nl-paragraph--lead">
+      <b class="nl-paragraph__lead">{configurationFrontmatter['intro']}</b>
+    </p>
 
     <Section content={ConfigurationContent}>
       <clippy-editor
