@@ -28,7 +28,9 @@ const { locale } = Astro.props;
       advantage of this favourable position to <a href="https://example.com">conduct a trade</a>.
     </p>
 
-    <h3>Merchant shipping</h3>
+    <h3>
+      <strong>Merchant shipping</strong>
+    </h3>
     <p>
       Merchant shipping flourished and many ships sailed out to <a href="https://example.com">distant shores</a>. The
       city grew and its inhabitants became prosperous.
@@ -61,7 +63,9 @@ const { locale } = Astro.props;
 
     <h2></h2>
 
-    <h2>Table</h2>
+    <h2>Tables</h2>
+
+    <h3>Correct table</h3>
     <table>
       <tbody>
         <tr>
@@ -77,6 +81,30 @@ const { locale } = Astro.props;
       </tbody>
     </table>
 
+    <h3>Table without headings</h3>
+    <table>
+      <tbody>
+        <tr>
+          <td>Haarlem</td>
+          <td>Spaarne</td>
+        </tr>
+        <tr>
+          <td>Amsterdam</td>
+          <td>Amstel</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Table with only one row</h3>
+    <table>
+      <tbody>
+        <tr>
+          <th>City</th>
+          <th>River</th>
+        </tr>
+      </tbody>
+    </table>
+
     <h2>Description list</h2>
     <dl>
       <dt>Accessibility</dt>
@@ -85,7 +113,7 @@ const { locale } = Astro.props;
       <dd>Web Content Accessibility Guidelines — international guidelines for accessible web content.</dd>
     </dl>
     <p>
-      <a href="https://example.com">A link</a> at the very bottom
+      <a href="https://example.com">Read more</a> at the very bottom
     </p>
 
     <h2>Language choices</h2>
@@ -126,7 +154,9 @@ const { locale } = Astro.props;
       <a href="https://example.com">handel te drijven</a>.
     </p>
 
-    <h3>Koopvaardij</h3>
+    <h3>
+      <strong>Koopvaardij</strong>
+    </h3>
     <p>
       De koopvaardij bloeide en vele schepen voeren uit naar <a href="https://example.com">verre kusten</a>. De stad
       groeide en haar inwoners werden welvarend.
@@ -159,7 +189,9 @@ const { locale } = Astro.props;
 
     <h2></h2>
 
-    <h2>Tabel</h2>
+    <h2>Tabellen</h2>
+
+    <h3>Correcte tabel</h3>
     <table>
       <tbody>
         <tr>
@@ -175,6 +207,30 @@ const { locale } = Astro.props;
       </tbody>
     </table>
 
+    <h3>Tabel zonder koppen</h3>
+    <table>
+      <tbody>
+        <tr>
+          <td>Haarlem</td>
+          <td>Spaarne</td>
+        </tr>
+        <tr>
+          <td>Amsterdam</td>
+          <td>Amstel</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Tabel met maar één rij</h3>
+    <table>
+      <tbody>
+        <tr>
+          <th>Stad</th>
+          <th>Rivier</th>
+        </tr>
+      </tbody>
+    </table>
+
     <h2>Definitielijst</h2>
     <dl>
       <dt>Toegankelijkheid</dt>
@@ -183,7 +239,7 @@ const { locale } = Astro.props;
       <dd>Web Content Accessibility Guidelines — internationale richtlijnen voor toegankelijke webcontent.</dd>
     </dl>
     <p>
-      <a href="https://example.com">Linkje</a> helemaal onderaan
+      <a href="https://example.com">Lees meer</a> helemaal onderaan
     </p>
 
     <h2>Taalkeuzes</h2>
