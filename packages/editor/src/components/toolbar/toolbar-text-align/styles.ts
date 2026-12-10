@@ -1,8 +1,8 @@
 import { css } from 'lit';
 
 export default css`
-  :host {
-    position: relative;
+  .clippy-toolbar-text-align__trigger {
+    anchor-name: --clippy-text-align-trigger;
   }
 
   .clippy-icon__dropdown {
@@ -10,8 +10,14 @@ export default css`
   }
 
   .clippy-toolbar-text-align__menu {
-    position: absolute;
+    position: fixed;
+    position-anchor: --clippy-text-align-trigger;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block;
+    box-sizing: border-box;
+    max-inline-size: 100vw;
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
     padding-block: 0.5rem;
     padding-inline: 0.5rem;
