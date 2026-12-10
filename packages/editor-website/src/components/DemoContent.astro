@@ -1,0 +1,206 @@
+---
+import type { Locale } from '../i18n/translations.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+{locale === 'en' ? (
+  <>
+    <h1>Example page</h1>
+    <p>
+      Among the cities that <strong>have</strong>
+      <em>long</em> adorned the
+      <strong>
+        <em>comital</em>
+      </strong>{' '}
+      crown of Holland like so many precious gems, and whose power and wealth provided a firm support for the authority
+      of the Count, Haarlem, as is well known, was one of the most important.
+    </p>
+
+    <h3>Location and trade</h3>
+    <p>
+      Built on the banks of a river of which it made use as two arms to reach, on the one side, the Haarlemmermeer and
+      the surrounding lands, and on the other the IJ, and through the IJ, the Zuiderzee, it had already early taken
+      advantage of this favourable position to <a href="https://example.com">conduct a trade</a>.
+    </p>
+
+    <h3>Merchant shipping</h3>
+    <p>
+      Merchant shipping flourished and many ships sailed out to <a href="https://example.com">distant shores</a>. The
+      city grew and its inhabitants became prosperous.
+    </p>
+
+    <h4>That is not allowed</h4>
+    <p>
+      This is an example of an incorrect heading structure: heading 3 is followed here by a heading 4, while heading 3
+      has not yet been closed. This gives a validation error in the margin.
+    </p>
+
+    <h2>Images</h2>
+    <img alt="Example image 800×400 pixels" src="https://placehold.co/800x400" />
+
+    <h2>Lists</h2>
+
+    <h3>Correct list</h3>
+    <ul>
+      <li>First item</li>
+      <li>Second item</li>
+      <li>Third item</li>
+    </ul>
+
+    <h3>Incorrect numbered list</h3>
+    <p>
+      1 - First item
+      <br />2 - Second item
+      <br />3 - Third item
+    </p>
+
+    <h2></h2>
+
+    <h2>Table</h2>
+    <table>
+      <tbody>
+        <tr>
+          <th>Name</th>
+          <th colspan="3">Description</th>
+        </tr>
+        <tr>
+          <td>Row 1, cell 1</td>
+          <td>Row 1, cell 2</td>
+          <td>Row 1, cell 3</td>
+          <td>Row 1, cell 4</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Description list</h2>
+    <dl>
+      <dt>Accessibility</dt>
+      <dd>Designing and developing products so that people with disabilities can use them.</dd>
+      <dt>WCAG</dt>
+      <dd>Web Content Accessibility Guidelines — international guidelines for accessible web content.</dd>
+    </dl>
+    <p>
+      <a href="https://example.com">A link</a> at the very bottom
+    </p>
+
+    <h2>Language choices</h2>
+    <p>
+      This document also contains fragments in other languages. Use the "Language choices" overview to quickly navigate
+      to a specific language fragment.
+    </p>
+    <p lang="de">
+      Dieser Absatz ist auf Deutsch geschrieben und zeigt, wie ein Sprachwechsel im Dokument dargestellt wird.
+    </p>
+    <p>Back to the document language, English.</p>
+    <p lang="fr">
+      Ce paragraphe est rédigé en français et illustre comment un changement de langue apparaît dans le document.
+    </p>
+    <p>This paragraph has no language attribute and therefore falls back to the document language (English).</p>
+    <p lang="ar" dir="rtl">
+      هذه الفقرة باللغة العربية وتتدفق من اليمين إلى اليسار.
+    </p>
+  </>
+) : (
+  <>
+    <h1>Voorbeeldpagina</h1>
+    <p>
+      Onder die steden, <strong>welke</strong>
+      <em>vanouds</em> aan de
+      <strong>
+        <em>grafelijke</em>
+      </strong>{' '}
+      kroon van Holland gelijk zoovele edelgesteenten flonkerden, en wier macht en rijkdom tot een hechten steun
+      verstrekten aan des Landsheer gezag, was Haarlem, gelijk genoeg bekend is, een der voornaamste.
+    </p>
+
+    <h3>Ligging en handel</h3>
+    <p>
+      Aan den over eener rivier gebouwd, waarvan zij zich als van twee armen bedienen kon, om, aan de eene zijde, het
+      Haarlemmermeer en de daarom gelegen landen, aan de andere zij IJ, en door het IJ, de Zuiderzee te bereiken, had
+      zij van deze gunstige ligging reeds vroeg partij getrokken, om een{' '}
+      <a href="https://example.com">handel te drijven</a>.
+    </p>
+
+    <h3>Koopvaardij</h3>
+    <p>
+      De koopvaardij bloeide en vele schepen voeren uit naar <a href="https://example.com">verre kusten</a>. De stad
+      groeide en haar inwoners werden welvarend.
+    </p>
+
+    <h4>Dat mag niet, hè</h4>
+    <p>
+      Dit is een voorbeeld van een onjuiste koppenstructuur: na kop 3 volgt hier een kop 4, terwijl kop 3 nog niet is
+      afgesloten. Dit geeft een validatiefout in de kantlijn.
+    </p>
+
+    <h2>Afbeeldingen</h2>
+    <img alt="Voorbeeldafbeelding 800×400 pixels" src="https://placehold.co/800x400" />
+
+    <h2>Lijsten</h2>
+
+    <h3>Correcte lijst</h3>
+    <ul>
+      <li>Eerste item</li>
+      <li>Tweede item</li>
+      <li>Derde item</li>
+    </ul>
+
+    <h3>Incorrecte genummerde lijst</h3>
+    <p>
+      1 - Eerste item
+      <br />2 - Tweede item
+      <br />3 - Derde item
+    </p>
+
+    <h2></h2>
+
+    <h2>Tabel</h2>
+    <table>
+      <tbody>
+        <tr>
+          <th>Naam</th>
+          <th colspan="3">Beschrijving</th>
+        </tr>
+        <tr>
+          <td>Rij 1, cel 1</td>
+          <td>Rij 1, cel 2</td>
+          <td>Rij 1, cel 3</td>
+          <td>Rij 1, cel 4</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Definitielijst</h2>
+    <dl>
+      <dt>Toegankelijkheid</dt>
+      <dd>Het ontwerpen en ontwikkelen van producten zodat mensen met een beperking ze kunnen gebruiken.</dd>
+      <dt>WCAG</dt>
+      <dd>Web Content Accessibility Guidelines — internationale richtlijnen voor toegankelijke webcontent.</dd>
+    </dl>
+    <p>
+      <a href="https://example.com">Linkje</a> helemaal onderaan
+    </p>
+
+    <h2>Taalkeuzes</h2>
+    <p>
+      Dit document bevat ook fragmenten in andere talen. Gebruik het overzicht "Taalkeuzes" om snel naar een specifiek
+      taalgefragment te navigeren.
+    </p>
+    <p lang="de">
+      Dieser Absatz ist auf Deutsch geschrieben und zeigt, wie ein Sprachwechsel im Dokument dargestellt wird.
+    </p>
+    <p>Weer terug naar document taal Nederlands.</p>
+    <p lang="fr">
+      Ce paragraphe est rédigé en français et illustre comment un changement de langue apparaît dans le document.
+    </p>
+    <p>Dit alinea heeft geen taalkenmerk en valt daardoor terug op de documenttaal (Nederlands).</p>
+    <p lang="ar" dir="rtl">
+      هذه الفقرة باللغة العربية وتتدفق من اليمين إلى اليسار.
+    </p>
+  </>
+)}
