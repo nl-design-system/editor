@@ -2,13 +2,22 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './fixtures/axe.ts';
 
 const typeInNewParagraph = async (page: Page, editor: Locator, text: string) => {
+  // A click lands on a coordinate, which wrapping and layout shifts move, so the caret is put at the end directly.
   await editor
     .getByRole('paragraph')
     .filter({ hasText: /^Weer terug naar document taal/ })
-    .click();
-  await page.keyboard.press('End');
+    .evaluate((paragraph) => {
+      paragraph.closest<HTMLElement>('[contenteditable="true"]')?.focus();
+      const range = document.createRange();
+      range.selectNodeContents(paragraph);
+      range.collapse(false);
+      const selection = getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+    });
   await page.keyboard.press('Enter');
   await page.keyboard.type(text);
+  await expect(editor.getByRole('paragraph').filter({ hasText: new RegExp(`^${text}$`) })).toBeVisible();
 };
 
 test.beforeEach(async ({ page }) => {
