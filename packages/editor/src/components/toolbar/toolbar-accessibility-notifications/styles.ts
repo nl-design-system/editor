@@ -16,14 +16,18 @@ export default css`
 
   .clippy-accessibility-notifications {
     anchor-name: --clippy-notifications-trigger;
+    display: inline-flex;
     position: relative;
   }
 
   .clippy-accessibility-notifications__panel {
     position: fixed;
-    inset-block-start: anchor(--clippy-notifications-trigger bottom);
-    inset-inline-end: anchor(--clippy-notifications-trigger right);
-    position-try-fallbacks: flip-block;
+    position-anchor: --clippy-notifications-trigger;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
     display: flex;
     flex-direction: column;
     min-inline-size: max-content;
