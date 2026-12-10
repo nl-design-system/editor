@@ -5,6 +5,14 @@
   --clippy-button-small-min-block-size: 32px;
   --clippy-button-small-icon: 20px;
   --utrecht-space-around: 1;
+  --utrecht-unordered-list-level-1-list-style-type: "●";
+  --utrecht-unordered-list-level-2-list-style-type: "○";
+  --utrecht-unordered-list-level-3-list-style-type: "◆";
+  --utrecht-unordered-list-level-4-list-style-type: "◇";
+  --utrecht-unordered-list-level-5-list-style-type: "■";
+  --utrecht-unordered-list-level-6-list-style-type: "□";
+  --utrecht-unordered-list-level-7-list-style-type: "▲";
+  --utrecht-unordered-list-level-8-list-style-type: "△";
   --utrecht-form-field-margin-block-end: 10px;
   --utrecht-form-field-label-margin-block-end: 18px;
 
