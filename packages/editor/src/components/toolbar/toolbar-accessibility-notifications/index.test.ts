@@ -1,0 +1,61 @@
+import './index';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+
+const tag = 'clippy-accessibility-notifications';
+
+const trigger = () => page.getByRole('button', { name: 'Toon toegankelijkheidsmeldingen' });
+
+const panel = () =>
+  document.querySelector(tag)!.shadowRoot!.querySelector<HTMLElement>('.clippy-accessibility-notifications__panel');
+
+describe('<clippy-accessibility-notifications>', () => {
+  beforeEach(() => {
+    document.documentElement.lang = 'nl';
+    document.body.innerHTML = `<${tag}></${tag}>`;
+  });
+
+  afterEach(() => {
+    document.body.innerHTML = '';
+  });
+
+  it('groups the validations under "Validaties"', async () => {
+    await userEvent.click(trigger());
+
+    const group = page.getByRole('group', { name: 'Validaties' });
+    await expect.element(group.getByRole('button', { name: /Fouten, waarschuwingen/ })).toBeVisible();
+    await expect.element(group.getByRole('button', { name: 'Kopstructuur' })).not.toBeInTheDocument();
+  });
+
+  it('groups the content views under "Documentoverzichten"', async () => {
+    await userEvent.click(trigger());
+
+    const group = page.getByRole('group', { name: 'Documentoverzichten' });
+    await expect.element(group.getByRole('button', { name: 'Kopstructuur' })).toBeVisible();
+    await expect.element(group.getByRole('button', { name: 'Links' })).toBeVisible();
+    await expect.element(group.getByRole('button', { name: 'Taalwisselingen' })).toBeVisible();
+    await expect.element(group.getByRole('button', { name: /Fouten, waarschuwingen/ })).not.toBeInTheDocument();
+  });
+
+  it('closes the menu when an item is chosen', async () => {
+    await userEvent.click(trigger());
+    await userEvent.click(page.getByRole('button', { name: 'Kopstructuur' }));
+
+    await vi.waitFor(() => expect(panel()).toBeNull());
+  });
+
+  it('tells assistive technology whether the menu is open', async () => {
+    await userEvent.click(trigger());
+    await expect.element(trigger()).toHaveAttribute('aria-expanded', 'true');
+
+    await userEvent.keyboard('{Escape}');
+    await expect.element(trigger()).not.toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('closes the menu with Escape', async () => {
+    await userEvent.click(trigger());
+    await userEvent.keyboard('{Escape}');
+
+    await vi.waitFor(() => expect(panel()).toBeNull());
+  });
+});

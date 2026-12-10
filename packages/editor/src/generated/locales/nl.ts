@@ -9,7 +9,8 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
-      'he9565724b9ea9796': html`Taal: ${0}, richting: ${1}`,
+      'accessibility-notifications-validations': `Validaties`,
+'he9565724b9ea9796': html`Taal: ${0}, richting: ${1}`,
 's05e9759cfd99c48f': `Uitvullen`,
 's0628c840adfd38af': `Links naar rechts`,
 's086f8585af43643f': `Beschrijf de afbeelding voor schermlezers`,
@@ -106,6 +107,7 @@
 'sb4c530df28af9c49': `Beeldverhouding vergrendelen`,
 'sb64768e6451e3ffe': `Dit overzicht toont de taal van het document en elk deel van de tekst in een andere taal. Geef tekst in een andere taal dan het document die taal mee, zodat screenreaders de tekst goed uitspreken en vertaaltools de taal herkennen.`,
 'sb9ebdd08bb1dbe7c': `Afbeelding verwijderen`,
+'sbc33c9954126cdc4': `Documentoverzichten`,
 'sbd432fec05ae41a3': `Alt-tekst keuzehulp`,
 'sbe4967a005d09e76': `Kantlijn met validatiemeldingen`,
 'sc8d4a6e156c36ff4': str`${0} validatiemeldingen op deze regel openen, waarvan de ernstigste een tip is`,
@@ -119,7 +121,6 @@
 'sd830252189685028': `Fouten, waarschuwingen en tips`,
 'sd866c761109e386d': `Inhoud van de tekstbewerker`,
 'sd8f1677c72280555': str`Taal: ${0}`,
-'sdb81093099bff15f': `Documentoverzicht`,
 'sdf946172dfa0328f': `Superscript`,
 'se3b4c857f91f80d7': `Sneltoetsen`,
 'se44dd3f2702d6bdb': `Link verwijderen`,

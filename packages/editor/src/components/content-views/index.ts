@@ -61,7 +61,7 @@ export class ContentViews extends LitElement {
 
   /** The name of the Content views. */
   get label(): string {
-    return msg('Document overview');
+    return msg('Document overviews');
   }
 
   override connectedCallback() {

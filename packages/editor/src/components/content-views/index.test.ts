@@ -22,8 +22,8 @@ describe('<clippy-content-views>', () => {
     document.body.replaceChildren();
   });
 
-  it('is named "Documentoverzicht"', () => {
-    expect(contentViews.label).toBe('Documentoverzicht');
+  it('is named "Documentoverzichten"', () => {
+    expect(contentViews.label).toBe('Documentoverzichten');
   });
 
   it('shows a tab per Content view with the one it is set to selected', async () => {
