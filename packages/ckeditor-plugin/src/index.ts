@@ -1,5 +1,6 @@
 export { ClippyPlugin } from './plugin/ClippyPlugin.ts';
 export { ClippyAltTextWizard } from './plugin/ClippyAltTextWizard.ts';
+export { setAltTextButton } from './plugin/altTextButton.ts';
 export type { Violation, ValidationSeverity } from '@nl-design-system-community/editor/validators';
 // Re-exported so integration packages register into the same module instance this bundle inlines.
 export {
