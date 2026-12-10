@@ -19,7 +19,16 @@ export const getNavigationItems = (locale: Locale, pathname: string): Navigation
   const t = useTranslations(locale);
 
   const navItems: NavigationLink[] = [
-    { href: t('nav.href.editor'), label: t('nav.editor') },
+    {
+      href: t('nav.href.editor'),
+      items: [
+        { href: t('nav.href.intro.what'), label: t('nav.intro.what') },
+        { href: t('nav.href.intro.problem'), label: t('nav.intro.problem') },
+        { href: t('nav.href.intro.how'), label: t('nav.intro.how') },
+        { href: t('nav.href.intro.use'), label: t('nav.intro.use') },
+      ],
+      label: t('nav.editor'),
+    },
     {
       href: t('nav.href.libraries'),
       items: [

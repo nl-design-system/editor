@@ -2,6 +2,7 @@
 import Document from '../layouts/document.astro';
 import ValidationCard from '../components/ValidationCard.astro';
 import Section from '../components/Section.astro';
+import SectionNavigation from '../components/SectionNavigation.astro';
 import { frontmatter as indexFrontmatter } from '../../../../docs/index.md';
 import { useTranslations } from '../i18n/translations.ts';
 
@@ -9,6 +10,7 @@ const t = useTranslations('nl');
 ---
 
 <Document title={t('index.title')}>
+  <SectionNavigation href={t('nav.href.editor')} />
   <main>
     <h1 class="nl-heading nl-heading--level-1">{indexFrontmatter['title']}</h1>
     <p class="nl-paragraph nl-paragraph--lead">
@@ -34,7 +36,9 @@ const t = useTranslations('nl');
     </div>
 
     <Section>
-      <h2 class="nl-heading nl-heading--level-2">Wat is Clippy Editor?</h2>
+      <h2 class="nl-heading nl-heading--level-2" id="wat-is-clippy-editor">
+        Wat is Clippy Editor?
+      </h2>
       <p class="nl-paragraph">
         Clippy Editor helpt redacteuren van websites van de Nederlandse overheid om toegankelijke content te maken. Dat
         gebeurt op twee plekken: tijdens het schrijven in de rich-text editor, en op de gepubliceerde pagina met
@@ -51,7 +55,9 @@ const t = useTranslations('nl');
     </Section>
 
     <Section>
-      <h2 class="nl-heading nl-heading--level-2">Welk probleem lost Clippy Editor op?</h2>
+      <h2 class="nl-heading nl-heading--level-2" id="welk-probleem-lost-clippy-editor-op">
+        Welk probleem lost Clippy Editor op?
+      </h2>
       <p class="nl-paragraph">
         Veel toegankelijkheidsproblemen ontstaan tijdens het schrijven: een kopniveau dat wordt overgeslagen, een
         afbeelding zonder alt-tekst, een link met de tekst "klik hier" of lege alinea's om ruimte te maken. Een
@@ -64,7 +70,9 @@ const t = useTranslations('nl');
     </Section>
 
     <Section>
-      <h2 class="nl-heading nl-heading--level-2">Zo werkt het</h2>
+      <h2 class="nl-heading nl-heading--level-2" id="zo-werkt-het">
+        Zo werkt het
+      </h2>
       <p class="nl-paragraph">
         In dit voorbeeld volgt kop 3 direct op kop 1. Clippy Editor markeert de kop in de kantlijn en toont onder de
         tekst wat er aan de hand is.
@@ -80,7 +88,9 @@ const t = useTranslations('nl');
     </Section>
 
     <Section>
-      <h2 class="nl-heading nl-heading--level-2">Clippy Editor gebruiken</h2>
+      <h2 class="nl-heading nl-heading--level-2" id="clippy-editor-gebruiken">
+        Clippy Editor gebruiken
+      </h2>
       <ul>
         <li>
           Probeer de volledige editor uit in de{' '}
