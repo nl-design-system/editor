@@ -21,9 +21,12 @@ export default css`
 
   .clippy-accessibility-notifications__panel {
     position: fixed;
-    inset-block-start: anchor(--clippy-notifications-trigger bottom);
-    inset-inline-end: anchor(--clippy-notifications-trigger right);
+    position-anchor: --clippy-notifications-trigger;
+    position-area: block-end span-inline-start;
     position-try-fallbacks: flip-block;
+    position-try-order: most-block-size;
+    max-block-size: 100%;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     min-inline-size: max-content;

@@ -90,7 +90,14 @@ export class ToolbarTextAlign extends LitElement {
     const activeAlignment = this.#getActiveAlignment();
 
     return html`
-      <clippy-button @click=${this.#toggleBubbleMenu} .expanded=${this.open} size="small" purpose="subtle" icon-only>
+      <clippy-button
+        class="clippy-toolbar-text-align__trigger"
+        @click=${this.#toggleBubbleMenu}
+        .expanded=${this.open}
+        size="small"
+        purpose="subtle"
+        icon-only
+      >
         <clippy-icon slot="iconStart">${unsafeSVG(iconMap[activeAlignment])}</clippy-icon>
         ${this.#getAlignmentLabel(activeAlignment)}
         <clippy-icon slot="iconEnd" class="clippy-icon__dropdown">${unsafeSVG(ChevronDownIcon)}</clippy-icon>
@@ -109,7 +116,7 @@ export class ToolbarTextAlign extends LitElement {
                       purpose="secondary"
                       toggle
                       icon-only
-                      style="display: block; width: 100%;"
+                      style="display: block;"
                     >
                       <clippy-icon slot="iconStart">${unsafeSVG(iconMap[alignment])}</clippy-icon>
                       ${this.#getAlignmentLabel(alignment)}
