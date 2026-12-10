@@ -27,6 +27,23 @@ describe('<clippy-toolbar-image>', () => {
     document.body.innerHTML = '';
   });
 
+  it('removes the alt text of an existing image when the field is cleared', async () => {
+    const toolbar = document.querySelector<ToolbarImageUpload>('clippy-toolbar-image')!;
+    toolbar.editor!.commands.setContent('<img src="https://example.com/a.png" alt="Een kat">');
+    toolbar.editor!.commands.setNodeSelection(0);
+    await user.keyboard('{Escape}');
+    await user.click(page.getByRole('button', { name: 'Afbeelding', exact: true }));
+
+    const altInput = page.getByLabelText('Alt-tekst:');
+    await vi.waitFor(() => {
+      expect(altInput).toHaveValue('Een kat');
+    });
+    await user.clear(altInput);
+    await user.click(page.getByRole('button', { name: 'Bijwerken' }));
+
+    expect(toolbar.editor!.getHTML()).not.toContain('alt=');
+  });
+
   it('keeps the aspect ratio lock button name fixed and toggles its pressed state', async () => {
     const lockButton = page.getByRole('button', { name: 'Beeldverhouding vergrendelen' });
     expect(lockButton).toHaveAttribute('aria-pressed', 'true');
