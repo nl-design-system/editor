@@ -119,7 +119,7 @@ export class AccessibilityNotifications extends LitElement {
       <span data-toolbar-item="accessibility-notifications" class="clippy-accessibility-notifications">
         <clippy-button
           @click=${this.#togglePanel}
-          aria-expanded=${this._expanded}
+          .expanded=${this._expanded}
           .pressed=${this._expanded}
           .disabled=${this.disabled}
           icon-only
