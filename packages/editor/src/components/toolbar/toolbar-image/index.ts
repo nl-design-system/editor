@@ -181,10 +181,12 @@ export class ToolbarImageUpload extends LitElement {
       return;
     }
 
-    const attrs: Record<string, string> = { src };
-    if (this.alt) attrs['alt'] = this.alt;
-    if (this.width) attrs['width'] = this.width;
-    if (this.height) attrs['height'] = this.height;
+    const attrs: Record<string, string | null> = {
+      alt: this.alt || null,
+      height: this.height || null,
+      src,
+      width: this.width || null,
+    };
 
     try {
       if (this.editor?.isActive('image')) {
