@@ -5,18 +5,27 @@ import { paragraphShouldNotResembleHeading } from '../should-not-resemble-headin
 import { paragraphShouldNotBeEntirelyBold } from './index.ts';
 
 const LONG = 'Deze alinea is volledig dikgedrukt en veel te lang om nog als een kop te kunnen doorgaan.';
+const INTRO = '<p>Inleiding.</p>';
 
 const { fragment, validate, validator } = initializeRuleTest([paragraphShouldNotBeEntirelyBold]);
 
 describe('paragraphShouldNotBeEntirelyBold', () => {
   it('flags a long paragraph that is entirely bold', () => {
-    const [violation] = validate(`<p><strong>${LONG}</strong></p>`);
+    const [violation] = validate(`${INTRO}<p><strong>${LONG}</strong></p>`);
 
     expect(violation?.rule).toBe('PARAGRAPH_SHOULD_NOT_BE_ENTIRELY_BOLD');
     expect(violation?.severity).toBe('warning');
-    expect(violation?.scope).toBe('element');
+    expect(violation?.scope).toBe('document');
     expect(violation?.messages.title).toBe('Hele alinea is dikgedrukt');
     expect(violation?.messages.solutions?.join('')).toContain('alleen voor de woorden');
+  });
+
+  it('accepts an entirely bold first paragraph as a lead', () => {
+    expect(validate(`<h1>Titel</h1><p><b class="nl-paragraph__lead">${LONG}</b></p><p>${LONG}</p>`)).toHaveLength(0);
+  });
+
+  it('flags an entirely bold paragraph after the first', () => {
+    expect(validate(`<p><b>${LONG}</b></p><p><b>${LONG}</b></p>`)).toHaveLength(1);
   });
 
   it('accepts a paragraph with bold and plain text', () => {
@@ -28,7 +37,7 @@ describe('paragraphShouldNotBeEntirelyBold', () => {
   });
 
   it('flags a paragraph whose bold text is wrapped in another inline element', () => {
-    expect(validate(`<p><em><strong>${LONG}</strong></em></p>`)).toHaveLength(1);
+    expect(validate(`${INTRO}<p><em><strong>${LONG}</strong></em></p>`)).toHaveLength(1);
   });
 
   it('ignores elements that are not paragraphs', () => {
@@ -36,15 +45,15 @@ describe('paragraphShouldNotBeEntirelyBold', () => {
   });
 
   it('unwraps the bold children when corrected', () => {
-    const [violation] = validate(`<p><strong>${LONG}</strong> <b>${LONG}</b></p>`);
+    const [violation] = validate(`${INTRO}<p><strong>${LONG}</strong> <b>${LONG}</b></p>`);
     violation?.corrections?.[0]?.execute();
 
-    expect(fragment.querySelector('p')?.innerHTML).toBe(`${LONG} ${LONG}`);
+    expect(fragment.querySelector('p:last-child')?.innerHTML).toBe(`${LONG} ${LONG}`);
     expect(validator.validate([fragment])).toHaveLength(0);
   });
 
   it('offers removing the bold first, then converting to a heading at each level', () => {
-    const [violation] = validate(`<h2>Sectie</h2><p><strong>${LONG}</strong></p>`);
+    const [violation] = validate(`<h2>Sectie</h2>${INTRO}<p><strong>${LONG}</strong></p>`);
 
     expect(violation?.corrections?.map(({ label }) => label)).toEqual([
       'Dikgedrukt verwijderen',
@@ -54,16 +63,16 @@ describe('paragraphShouldNotBeEntirelyBold', () => {
   });
 
   it('offers only removing the bold when no heading precedes it', () => {
-    const [violation] = validate(`<p><strong>${LONG}</strong></p>`);
+    const [violation] = validate(`${INTRO}<p><strong>${LONG}</strong></p>`);
 
     expect(violation?.corrections?.map(({ label }) => label)).toEqual(['Dikgedrukt verwijderen']);
   });
 
   it('converts the paragraph to a heading one level below the preceding heading', () => {
-    const [violation] = validate(`<h2>Sectie</h2><p><strong>${LONG}</strong></p>`);
+    const [violation] = validate(`<h2>Sectie</h2>${INTRO}<p><strong>${LONG}</strong></p>`);
     violation?.corrections?.[1]?.execute();
 
-    expect(fragment.innerHTML).toBe(`<h2>Sectie</h2><h3>${LONG}</h3>`);
+    expect(fragment.innerHTML).toBe(`<h2>Sectie</h2>${INTRO}<h3>${LONG}</h3>`);
     expect(validator.validate([fragment])).toHaveLength(0);
   });
 
@@ -77,7 +86,7 @@ describe('paragraphShouldNotBeEntirelyBold', () => {
     });
 
     it('flags a paragraph of exactly 61 characters', () => {
-      expect(validate(`<p><strong>${'a'.repeat(61)}</strong></p>`)).toHaveLength(1);
+      expect(validate(`${INTRO}<p><strong>${'a'.repeat(61)}</strong></p>`)).toHaveLength(1);
     });
 
     it('reports one rule per bold paragraph when both rules run', () => {
