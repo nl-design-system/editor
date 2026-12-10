@@ -1,0 +1,7 @@
+.ma-body-copy {
+  --nl-paragraph-font-size: var(--basis-text-font-size-md);
+
+  & :is(p:not(:has(img:only-child)), h1, h2, h3, h4, h5, h6, ul, ol):not([contenteditable] *) {
+    max-inline-size: var(--ma-body-copy-items-max-inline-size);
+  }
+}
