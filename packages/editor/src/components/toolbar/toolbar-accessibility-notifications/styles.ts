@@ -23,11 +23,9 @@ export default css`
   .clippy-accessibility-notifications__panel {
     position: fixed;
     position-anchor: --clippy-notifications-trigger;
-    position-area: block-end span-inline-start;
-    position-try-fallbacks:
-      flip-block,
-      flip-inline,
-      flip-block flip-inline;
+    inset-block-start: anchor(--clippy-notifications-trigger bottom);
+    inset-inline-end: anchor(--clippy-notifications-trigger right);
+    position-try-fallbacks: flip-block;
     display: flex;
     flex-direction: column;
     min-inline-size: max-content;
@@ -41,6 +39,24 @@ export default css`
       inline-size: 100%;
       justify-content: flex-start;
     }
+  }
+
+  .clippy-accessibility-notifications__panel > :not(:first-child),
+  .clippy-accessibility-notifications__group > .nl-button:not(:first-of-type) {
+    border-block-start: var(--basis-border-width-sm) solid var(--basis-color-default-border-subtle);
+  }
+
+  .clippy-accessibility-notifications__group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .clippy-accessibility-notifications__group-label {
+    color: var(--basis-color-default-color-subtle);
+    font-size: var(--basis-text-font-size-sm);
+    font-weight: var(--basis-text-font-weight-bold);
+    padding-block: var(--basis-space-block-md);
+    padding-inline: var(--nl-button-padding-inline-start, var(--basis-space-inline-md));
   }
 
   .clippy-accessibility-notifications__dot-badge {

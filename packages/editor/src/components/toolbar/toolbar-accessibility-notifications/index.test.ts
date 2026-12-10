@@ -19,6 +19,24 @@ describe('<clippy-accessibility-notifications>', () => {
     document.body.innerHTML = '';
   });
 
+  it('groups the validations under "Validaties"', async () => {
+    await userEvent.click(trigger());
+
+    const group = page.getByRole('group', { name: 'Validaties' });
+    await expect.element(group.getByRole('button', { name: /Fouten, waarschuwingen/ })).toBeVisible();
+    await expect.element(group.getByRole('button', { name: 'Kopstructuur' })).not.toBeInTheDocument();
+  });
+
+  it('groups the content views under "Documentoverzichten"', async () => {
+    await userEvent.click(trigger());
+
+    const group = page.getByRole('group', { name: 'Documentoverzichten' });
+    await expect.element(group.getByRole('button', { name: 'Kopstructuur' })).toBeVisible();
+    await expect.element(group.getByRole('button', { name: 'Links' })).toBeVisible();
+    await expect.element(group.getByRole('button', { name: 'Taalwisselingen' })).toBeVisible();
+    await expect.element(group.getByRole('button', { name: /Fouten, waarschuwingen/ })).not.toBeInTheDocument();
+  });
+
   it('closes the menu when an item is chosen', async () => {
     await userEvent.click(trigger());
     await userEvent.click(page.getByRole('button', { name: 'Kopstructuur' }));

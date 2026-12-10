@@ -390,8 +390,8 @@ describe('ClippyHub drawer session', () => {
     );
 
     await expect.poll(() => hub?.drawer?.shadowRoot?.activeElement).toBe(heading());
-    expect(heading()).toHaveTextContent('Documentoverzicht');
-    expect(hub.drawer!.label).toBe('Documentoverzicht');
+    expect(heading()).toHaveTextContent('Documentoverzichten');
+    expect(hub.drawer!.label).toBe('Documentoverzichten');
     expect(contentViews.hidden).toBe(false);
     expect(validationsView.hidden).toBe(true);
   });

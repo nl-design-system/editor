@@ -4,7 +4,11 @@ import numberBadgeStyles from '@nl-design-system-candidate/number-badge-css/numb
 import { safeCustomElement } from '@nl-design-system-community/clippy-components/lib/decorators';
 import srOnly from '@nl-design-system-community/clippy-components/lib/sr-only';
 import AccessibleIcon from '@tabler/icons/outline/accessible.svg?raw';
+import AlertTriangleIcon from '@tabler/icons/outline/alert-triangle.svg?raw';
 import ChevronDownIcon from '@tabler/icons/outline/chevron-down.svg?raw';
+import LanguageIcon from '@tabler/icons/outline/language.svg?raw';
+import LinkIcon from '@tabler/icons/outline/link.svg?raw';
+import ListTreeIcon from '@tabler/icons/outline/list-tree.svg?raw';
 import { LitElement, html, nothing, unsafeCSS, type PropertyValues } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
@@ -132,19 +136,37 @@ export class AccessibilityNotifications extends LitElement {
           this._expanded
             ? html`
                 <div class="clippy-accessibility-notifications__panel">
-                  <button class="nl-button nl-button--subtle" @click=${() => this.#openOverview()}>
-                    ${msg('Errors, warnings and tips')}
-                    ${size > 0 ? html`<span class="nl-number-badge">${size}</span>` : nothing}
-                  </button>
-                  <button class="nl-button nl-button--subtle" @click=${() => this.#openOverview('heading-structure')}>
-                    ${msg('Heading structure')}
-                  </button>
-                  <button class="nl-button nl-button--subtle" @click=${() => this.#openOverview('link-list')}>
-                    ${msg('Links')}
-                  </button>
-                  <button class="nl-button nl-button--subtle" @click=${() => this.#openOverview('language-changes')}>
-                    ${msg('Language changes')}
-                  </button>
+                  <div class="clippy-accessibility-notifications__group" role="group" aria-labelledby="validations">
+                    <span class="clippy-accessibility-notifications__group-label" id="validations">
+                      ${msg('Validations', { id: 'accessibility-notifications-validations' })}
+                    </span>
+                    <button class="nl-button nl-button--subtle" @click=${() => this.#openOverview()}>
+                      <clippy-icon class="nl-button__icon-start">${unsafeSVG(AlertTriangleIcon)}</clippy-icon>
+                      ${msg('Errors, warnings and tips')}
+                      ${size > 0 ? html`<span class="nl-number-badge">${size}</span>` : nothing}
+                    </button>
+                  </div>
+                  <div
+                    class="clippy-accessibility-notifications__group"
+                    role="group"
+                    aria-labelledby="document-overviews"
+                  >
+                    <span class="clippy-accessibility-notifications__group-label" id="document-overviews">
+                      ${msg('Document overviews')}
+                    </span>
+                    <button class="nl-button nl-button--subtle" @click=${() => this.#openOverview('heading-structure')}>
+                      <clippy-icon class="nl-button__icon-start">${unsafeSVG(ListTreeIcon)}</clippy-icon>
+                      ${msg('Heading structure')}
+                    </button>
+                    <button class="nl-button nl-button--subtle" @click=${() => this.#openOverview('link-list')}>
+                      <clippy-icon class="nl-button__icon-start">${unsafeSVG(LinkIcon)}</clippy-icon>
+                      ${msg('Links')}
+                    </button>
+                    <button class="nl-button nl-button--subtle" @click=${() => this.#openOverview('language-changes')}>
+                      <clippy-icon class="nl-button__icon-start">${unsafeSVG(LanguageIcon)}</clippy-icon>
+                      ${msg('Language changes')}
+                    </button>
+                  </div>
                 </div>
               `
             : nothing

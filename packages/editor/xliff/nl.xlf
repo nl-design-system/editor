@@ -398,10 +398,6 @@
         <source>More corrections</source>
         <target>Meer correcties</target>
       </trans-unit>
-      <trans-unit id="sdb81093099bff15f">
-        <source>Document overview</source>
-        <target>Documentoverzicht</target>
-      </trans-unit>
       <trans-unit id="s0df0e8c4f3c2eba6">
         <source>Not set</source>
         <target>Niet ingesteld</target>
@@ -513,6 +509,14 @@
       <trans-unit id="s81fa26ccde47d6b4">
         <source>(opens in a new tab)</source>
         <target>(opent in een nieuw tabblad)</target>
+      </trans-unit>
+      <trans-unit id="accessibility-notifications-validations">
+        <source>Validations</source>
+        <target>Validaties</target>
+      </trans-unit>
+      <trans-unit id="sbc33c9954126cdc4">
+        <source>Document overviews</source>
+        <target>Documentoverzichten</target>
       </trans-unit>
     </body>
   </file>
