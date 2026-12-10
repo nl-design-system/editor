@@ -1,0 +1,24 @@
+---
+import {
+  coreValidations,
+  resolveMessages,
+  type CoreValidationRule,
+} from '@nl-design-system-community/clippy-a11y-validator';
+import type { Locale } from '../i18n/translations.ts';
+import { useTranslations } from '../i18n/translations.ts';
+import { ruleAnchor } from '../utils/ruleAnchor.ts';
+
+interface Props {
+  rules: CoreValidationRule[];
+}
+
+const locale = (Astro.currentLocale ?? 'nl') as Locale;
+const t = useTranslations(locale);
+const items = Astro.props.rules.map((rule) => {
+  const { documentationId, messages } = coreValidations[rule];
+  const { title } = resolveMessages(messages, locale, 'nl', undefined, documentationId);
+  return { href: `#${ruleAnchor(rule)}`, label: title };
+});
+---
+
+<clippy-table-of-contents slot="aside" label={t('toc.label')} items={JSON.stringify(items)} />
