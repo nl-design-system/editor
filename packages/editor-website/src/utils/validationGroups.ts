@@ -114,9 +114,11 @@ export const validationGroups: ValidationGroup[] = [
       {
         example: {
           en: `
+          <p>You can apply for a parking permit online.</p>
           <p><strong>The application takes five working days. You will get an email once the municipality has assessed your application.</strong></p>
         `,
           nl: `
+          <p>Je vraagt een parkeervergunning online aan.</p>
           <p><strong>De aanvraag duurt vijf werkdagen. Je krijgt bericht per e-mail zodra de gemeente je aanvraag heeft beoordeeld.</strong></p>
         `,
         },
