@@ -31,6 +31,6 @@ describe('or', () => {
   });
 
   it('is false without predicates', () => {
-    expect(or<[number]>()(1)).toBe(false);
+    expect(or<typeof isEven>()(1)).toBe(false);
   });
 });

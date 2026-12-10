@@ -94,6 +94,9 @@ export const isEntirelyBold: ValidationCondition = (element) => isEntirelyFormat
 
 export const isEntirelyItalic: ValidationCondition = (element) => isEntirelyFormattedWith(element, selectors.ITALIC);
 
+export const isFirstParagraph: DocumentValidationCondition = (_paragraph, { precedingMatches }) =>
+  precedingMatches(selectors.PARAGRAPH).length === 0;
+
 const isLineBreak = (node: Node): boolean => node instanceof Element && node.tagName === 'BR';
 
 const isWhitespaceText = (node: Node): boolean =>

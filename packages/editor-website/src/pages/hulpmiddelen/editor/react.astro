@@ -17,7 +17,9 @@ const t = useTranslations('nl');
   <SectionNavigation href={t('nav.href.libraries')} />
   <main>
     <h1 class="nl-heading nl-heading--level-1">{reactFrontmatter['title']}</h1>
-    <p class="nl-paragraph">{reactFrontmatter['intro']}</p>
+    <p class="nl-paragraph nl-paragraph--lead">
+      <b class="nl-paragraph__lead">{reactFrontmatter['intro']}</b>
+    </p>
     <PackageLinks pkg={reactPackage} />
 
     <Section content={ReactSection1}>

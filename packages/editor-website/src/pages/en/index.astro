@@ -2,6 +2,7 @@
 import Document from '../../layouts/document.astro';
 import ValidationCard from '../../components/ValidationCard.astro';
 import Section from '../../components/Section.astro';
+import SectionNavigation from '../../components/SectionNavigation.astro';
 import { frontmatter as indexFrontmatter } from '../../../../../docs/en/index.md';
 import { useTranslations } from '../../i18n/translations.ts';
 
@@ -9,9 +10,12 @@ const t = useTranslations('en');
 ---
 
 <Document title={t('index.title')}>
+  <SectionNavigation href={t('nav.href.editor')} />
   <main>
     <h1 class="nl-heading nl-heading--level-1">{indexFrontmatter['title']}</h1>
-    <p class="nl-paragraph">{indexFrontmatter['intro']}</p>
+    <p class="nl-paragraph nl-paragraph--lead">
+      <b class="nl-paragraph__lead">{indexFrontmatter['intro']}</b>
+    </p>
     <div class="utrecht-action-group">
       <a
         class="nl-button nl-button--primary"
@@ -32,7 +36,9 @@ const t = useTranslations('en');
     </div>
 
     <Section>
-      <h2 class="nl-heading nl-heading--level-2">What is Clippy Editor?</h2>
+      <h2 class="nl-heading nl-heading--level-2" id="what-is-clippy-editor">
+        What is Clippy Editor?
+      </h2>
       <p class="nl-paragraph">
         Clippy Editor helps editors of Dutch government websites create accessible content. It works in two places:
         while writing in the rich-text editor, and on the published page with Page review. Both use the same
@@ -48,7 +54,9 @@ const t = useTranslations('en');
     </Section>
 
     <Section>
-      <h2 class="nl-heading nl-heading--level-2">What problem does Clippy Editor solve?</h2>
+      <h2 class="nl-heading nl-heading--level-2" id="what-problem-does-clippy-editor-solve">
+        What problem does Clippy Editor solve?
+      </h2>
       <p class="nl-paragraph">
         Many accessibility problems are introduced while writing: a skipped heading level, an image without alt text, a
         link that says "click here" or empty paragraphs used for spacing. An automated test only finds these issues once
@@ -61,7 +69,9 @@ const t = useTranslations('en');
     </Section>
 
     <Section>
-      <h2 class="nl-heading nl-heading--level-2">How it works</h2>
+      <h2 class="nl-heading nl-heading--level-2" id="how-it-works">
+        How it works
+      </h2>
       <p class="nl-paragraph">
         In this example, heading level 3 follows heading level 1 directly. Clippy Editor marks the heading in the gutter
         and explains the issue below the text.
@@ -77,7 +87,9 @@ const t = useTranslations('en');
     </Section>
 
     <Section>
-      <h2 class="nl-heading nl-heading--level-2">Using Clippy Editor</h2>
+      <h2 class="nl-heading nl-heading--level-2" id="using-clippy-editor">
+        Using Clippy Editor
+      </h2>
       <ul>
         <li>
           Try the full editor in the{' '}

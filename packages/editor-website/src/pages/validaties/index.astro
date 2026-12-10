@@ -13,7 +13,9 @@ const t = useTranslations('nl');
   <SectionNavigation href={t('nav.href.guidelines')} />
   <main>
     <h1 class="nl-heading nl-heading--level-1">{guidelinesFrontmatter['title']}</h1>
-    <p class="nl-paragraph">{guidelinesFrontmatter['intro']}</p>
+    <p class="nl-paragraph nl-paragraph--lead">
+      <b class="nl-paragraph__lead">{guidelinesFrontmatter['intro']}</b>
+    </p>
 
     <Section>
       <h2 class="nl-heading nl-heading--level-2">Validaties per component</h2>

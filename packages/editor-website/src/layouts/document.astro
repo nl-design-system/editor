@@ -48,6 +48,7 @@ const locale = (Astro.currentLocale ?? 'nl') as Locale;
       import '@nl-design-system-candidate/heading-css/heading.css';
       import '@nl-design-system-candidate/link-css/link.css';
       import '@nl-design-system-candidate/paragraph-css/paragraph.css';
+      import '../styles/body-copy.css';
       import '@nl-design-system-community/clippy-components/clippy-breadcrumb-navigation';
       import '@nl-design-system-community/clippy-components/clippy-card';
       import '@nl-design-system-community/clippy-components/clippy-card-as-link';
@@ -62,7 +63,7 @@ const locale = (Astro.currentLocale ?? 'nl') as Locale;
   <body class="utrecht-body">
     <clippy-page-layout>
       <SiteHeader />
-      <clippy-layout size="md" purpose="default">
+      <clippy-layout class="ma-body-copy" size="md" purpose="default">
         <SiteBreadcrumb />
         <slot />
       </clippy-layout>
@@ -83,6 +84,7 @@ const locale = (Astro.currentLocale ?? 'nl') as Locale;
 
   main > .nl-paragraph {
     --nl-paragraph-margin-block-end: var(--basis-space-block-xl);
+    --nl-paragraph-lead-margin-block-end: var(--basis-space-block-xl);
   }
 
   .ma-page-section {

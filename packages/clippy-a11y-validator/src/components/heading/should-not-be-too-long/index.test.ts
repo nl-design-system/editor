@@ -46,7 +46,7 @@ describe('headingShouldNotBeTooLong', () => {
     const boldThenHeading = new Validator({
       validations: [paragraphShouldNotBeEntirelyBold, headingShouldNotBeTooLong],
     });
-    fragment.innerHTML = `<h1>Titel</h1><p><strong>${'a'.repeat(61)}</strong></p>`;
+    fragment.innerHTML = `<h1>Titel</h1><p>Inleiding.</p><p><strong>${'a'.repeat(61)}</strong></p>`;
     const [violation] = boldThenHeading.validate([fragment]);
     violation?.corrections?.find(({ label }) => label === 'Omzetten naar kopniveau 2')?.execute();
 
