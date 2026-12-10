@@ -9,6 +9,6 @@ export const and =
     predicates.every((predicate) => predicate(...args));
 
 export const or =
-  <A extends unknown[]>(...predicates: readonly ((...args: A) => boolean)[]) =>
-  (...args: A): boolean =>
+  <P extends (...args: never[]) => boolean>(...predicates: readonly P[]) =>
+  (...args: Parameters<P>): boolean =>
     predicates.some((predicate) => predicate(...args));
