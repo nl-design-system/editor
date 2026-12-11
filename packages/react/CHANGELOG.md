@@ -1,5 +1,15 @@
 # @nl-design-system-community/editor-react
 
+## 3.0.7
+
+### Patch Changes
+
+- Updated dependencies [8b5856f]
+- Updated dependencies [e8f2c38]
+- Updated dependencies [820d082]
+- Updated dependencies [820d082]
+  - @nl-design-system-community/editor@4.1.0
+
 ## 3.0.6
 
 ### Patch Changes
