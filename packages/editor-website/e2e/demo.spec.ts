@@ -1,4 +1,24 @@
+import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './fixtures/axe.ts';
+
+const typeInNewParagraph = async (page: Page, editor: Locator, text: string) => {
+  // A click lands on a coordinate, which wrapping and layout shifts move, so the caret is put at the end directly.
+  await editor
+    .getByRole('paragraph')
+    .filter({ hasText: /^Weer terug naar document taal/ })
+    .evaluate((paragraph) => {
+      paragraph.closest<HTMLElement>('[contenteditable="true"]')?.focus();
+      const range = document.createRange();
+      range.selectNodeContents(paragraph);
+      range.collapse(false);
+      const selection = getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+    });
+  await page.keyboard.press('Enter');
+  await page.keyboard.type(text);
+  await expect(editor.getByRole('paragraph').filter({ hasText: new RegExp(`^${text}$`) })).toBeVisible();
+};
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/demo');
@@ -123,7 +143,7 @@ test.describe('Lists', () => {
     const clippyEditor = page.locator('#clippy-editor-localhost');
     const editor = clippyEditor.getByRole('textbox');
 
-    await editor.getByRole('paragraph').filter({ hasText: /^$/ }).first().fill('ordered item');
+    await typeInNewParagraph(page, editor, 'ordered item');
 
     await clippyEditor.getByRole('button', { name: 'Genummerde lijst' }).click();
 
@@ -134,7 +154,7 @@ test.describe('Lists', () => {
     const clippyEditor = page.locator('#clippy-editor-localhost');
     const editor = clippyEditor.getByRole('textbox');
 
-    await editor.getByRole('paragraph').filter({ hasText: /^$/ }).first().fill('unordered item');
+    await typeInNewParagraph(page, editor, 'unordered item');
 
     await clippyEditor.getByRole('button', { name: 'Ongeordende lijst' }).click();
 
@@ -247,8 +267,7 @@ test.describe('Link dialog', () => {
     const clippyEditor = page.locator('#clippy-editor-localhost');
     const editor = clippyEditor.getByRole('textbox');
 
-    await editor.getByRole('paragraph').filter({ hasText: /^$/ }).first().click();
-    await page.keyboard.type('anchortext');
+    await typeInNewParagraph(page, editor, 'anchortext');
     await editor.getByText('anchortext').click({ clickCount: 3 });
 
     await clippyEditor.getByRole('button', { name: 'Link', exact: true }).click();
@@ -262,8 +281,7 @@ test.describe('Link dialog', () => {
     const clippyEditor = page.locator('#clippy-editor-localhost');
     const editor = clippyEditor.getByRole('textbox');
 
-    await editor.getByRole('paragraph').filter({ hasText: /^$/ }).first().click();
-    await page.keyboard.type('editanchor');
+    await typeInNewParagraph(page, editor, 'editanchor');
     await editor.getByText('editanchor').click({ clickCount: 3 });
     await clippyEditor.getByRole('button', { name: 'Link', exact: true }).click();
     await clippyEditor.getByRole('textbox', { name: 'Link naar:' }).fill('https://example.com');
@@ -285,8 +303,7 @@ test.describe('Link dialog', () => {
     const clippyEditor = page.locator('#clippy-editor-localhost');
     const editor = clippyEditor.getByRole('textbox');
 
-    await editor.getByRole('paragraph').filter({ hasText: /^$/ }).first().click();
-    await page.keyboard.type('removelink');
+    await typeInNewParagraph(page, editor, 'removelink');
     await editor.getByText('removelink').click({ clickCount: 3 });
     await clippyEditor.getByRole('button', { name: 'Link', exact: true }).click();
     await expect(clippyEditor.getByRole('dialog', { name: 'Link invoegen/bewerken' })).toBeVisible();
@@ -317,7 +334,7 @@ test.describe('Accessibility notifications', () => {
 
     const validationsView = page.locator('clippy-validations-view');
     await expect(page.getByRole('region', { name: 'Fouten, waarschuwingen of tips' })).toBeVisible();
-    await expect(validationsView.getByRole('button', { name: 'Omzetten naar kopniveau 3' })).toBeVisible();
+    await expect(validationsView.getByRole('button', { name: 'Omzetten naar kopniveau 2' })).toBeVisible();
   });
 
   test('opening a drawer narrows the page, so the drawer covers no content', async ({ page }, testInfo) => {

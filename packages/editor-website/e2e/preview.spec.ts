@@ -27,37 +27,41 @@ test.describe('Page review on the preview page', () => {
   test('the trigger counts the known issues in the demo content', async ({ page }) => {
     // The preview runs every core validation. The demo content triggers:
     //   - heading-level-must-not-skip: h1 → h3 (skipped h2)
-    //   - heading-must-not-be-empty: empty <h2>
+    //   - heading-should-not-contain-bold-or-italic: <h3><strong>Koopvaardij</strong></h3>
     //   - paragraph-should-not-resemble-list: "1 - Eerste item …"
-    await expect(issueCount(page)).toHaveText('Totaal 3 toegankelijkheidsmeldingen gevonden.');
+    //   - heading-must-not-be-empty: empty <h2>
+    //   - table-must-have-headings: a table without a header row
+    //   - table-must-have-multiple-rows: a table with a single row
+    //   - link-should-not-be-too-generic: "Lees meer"
+    await expect(issueCount(page)).toHaveText('Totaal 7 toegankelijkheidsmeldingen gevonden.');
   });
 
   test('the gutter shows an indicator for each known issue without opening the drawer', async ({ page }) => {
     const indicators = page.locator('main clippy-validations-gutter .clippy-validations-gutter__indicator');
-    await expect(issueCount(page)).toHaveText('Totaal 3 toegankelijkheidsmeldingen gevonden.');
-    await expect(indicators).toHaveCount(3);
+    await expect(issueCount(page)).toHaveText('Totaal 7 toegankelijkheidsmeldingen gevonden.');
+    await expect(indicators).toHaveCount(7);
 
     await openOverview(page, /^Fouten, waarschuwingen en tips/);
     await page.keyboard.press('Escape');
-    await expect(indicators).toHaveCount(3);
+    await expect(indicators).toHaveCount(7);
   });
 
   test('the validations drawer lists the issues', async ({ page }) => {
     await openOverview(page, /^Fouten, waarschuwingen en tips/);
 
     await expect(drawer(page)).toBeVisible();
-    await expect(items(page)).toHaveCount(3);
-    await expect(items(page).locator('.clippy-validation-item-actions').getByRole('button')).toHaveCount(3);
+    await expect(items(page)).toHaveCount(7);
+    await expect(items(page).locator('.clippy-validation-item-actions').getByRole('button')).toHaveCount(7);
   });
 
   test('reopening the validations drawer includes content added to main after load', async ({ page }) => {
-    await expect(issueCount(page)).toHaveText('Totaal 3 toegankelijkheidsmeldingen gevonden.');
+    await expect(issueCount(page)).toHaveText('Totaal 7 toegankelijkheidsmeldingen gevonden.');
 
     await page.locator('main').evaluate((main) => main.insertAdjacentHTML('beforeend', '<h2></h2>'));
     await openOverview(page, /^Fouten, waarschuwingen en tips/);
 
-    await expect(items(page)).toHaveCount(4);
-    await expect(issueCount(page)).toHaveText('Totaal 4 toegankelijkheidsmeldingen gevonden.');
+    await expect(items(page)).toHaveCount(8);
+    await expect(issueCount(page)).toHaveText('Totaal 8 toegankelijkheidsmeldingen gevonden.');
   });
 });
 
@@ -73,7 +77,7 @@ test('Page review falls back to the body when the page has no main', async ({ pa
 
   await page.goto('/preview');
 
-  await expect(issueCount(page)).toHaveText('Totaal 4 toegankelijkheidsmeldingen gevonden.');
+  await expect(issueCount(page)).toHaveText('Totaal 8 toegankelijkheidsmeldingen gevonden.');
 });
 
 test.describe('Back link on the preview page', () => {
