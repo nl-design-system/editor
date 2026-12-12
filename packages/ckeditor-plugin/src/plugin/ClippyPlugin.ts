@@ -10,10 +10,24 @@ import {
 import { EditorContentWrapper } from '@nl-design-system-community/editor/editor-wrapper';
 import { CustomEvents, type Gutter, validationInteractionMode } from '@nl-design-system-community/editor/gutter';
 import { ClippyHub } from '@nl-design-system-community/editor/hub';
-import { type Validation, type Violation, type ViolationsMap } from '@nl-design-system-community/editor/validators';
-import { Plugin, View, type Locale, type ObservableChangeEvent, type ToolbarView } from 'ckeditor5';
+import {
+  coreValidationRules,
+  type Validation,
+  type Violation,
+  type ViolationsMap,
+} from '@nl-design-system-community/editor/validators';
+import {
+  Plugin,
+  View,
+  type Locale,
+  type ModelElement,
+  type ObservableChangeEvent,
+  type ToolbarView,
+  type ViewElement,
+} from 'ckeditor5';
 import { adoptClippyStyles } from '../styles/';
 import { findMatchingCorrection, findOccurrenceIndex, runValidations } from '../utils/correction.ts';
+import { getAltTextButton } from './altTextButton.ts';
 
 export class ClippyPlugin extends Plugin {
   static get pluginName() {
@@ -146,8 +160,16 @@ export class ClippyPlugin extends Plugin {
 
   private _patchCorrectionsForCKEditor(violationsMap: ViolationsMap): ViolationsMap {
     for (const [range, violation] of violationsMap) {
-      const { corrections, rule } = violation;
+      const { corrections, element, rule } = violation;
       if (!corrections?.length || !rule) {
+        continue;
+      }
+
+      if (rule === coreValidationRules.IMAGE_MUST_HAVE_ALT_TEXT) {
+        violation.corrections = corrections.map((correction) => ({
+          ...correction,
+          execute: () => this._openAltTextForm(element),
+        }));
         continue;
       }
 
@@ -195,6 +217,39 @@ export class ClippyPlugin extends Plugin {
       // No matching correction, or it didn't modify the DOM (e.g. open dialog, select range), call original directly.
       originalExecute();
     };
+  }
+
+  private _openAltTextForm(element: HTMLElement): void {
+    const { componentFactory } = this.editor.ui;
+    const buttonName = getAltTextButton();
+    const image = this._imageFor(element);
+    if (!componentFactory.has(buttonName) || !image) {
+      return;
+    }
+
+    this.editor.model.change((writer) => writer.setSelection(image, 'on'));
+    this.editor.editing.view.focus();
+    const button = componentFactory.create(buttonName);
+    button.fire('execute');
+    button.destroy();
+  }
+
+  private _imageFor(element: HTMLElement): ModelElement | null {
+    if (!this.editor.plugins.has('ImageUtils')) {
+      return null;
+    }
+    const imageUtils = this.editor.plugins.get('ImageUtils');
+    const { domConverter } = this.editor.editing.view;
+    const { mapper } = this.editor.editing;
+    let viewElement = domConverter.mapDomToView(element) as ViewElement | null | undefined;
+    while (viewElement) {
+      const modelElement = mapper.toModelElement(viewElement);
+      if (modelElement && imageUtils.isImage(modelElement)) {
+        return modelElement;
+      }
+      viewElement = viewElement.parent as ViewElement | null;
+    }
+    return null;
   }
 
   private readonly _focusViolation = ({ element }: Violation) => {

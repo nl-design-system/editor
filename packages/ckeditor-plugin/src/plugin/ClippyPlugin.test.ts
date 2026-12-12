@@ -1,6 +1,15 @@
 import type { Violation, ViolationsMap } from '@nl-design-system-community/editor/validators';
 import { type Gutter, validationInteractionMode } from '@nl-design-system-community/editor/gutter';
-import { ClassicEditor, Essentials, Heading, Paragraph, type Editor } from 'ckeditor5';
+import {
+  ClassicEditor,
+  Essentials,
+  Heading,
+  Image,
+  ImageTextAlternative,
+  Paragraph,
+  type Editor,
+  type PluginConstructor,
+} from 'ckeditor5';
 import { afterEach, describe, expect, it } from 'vitest';
 import { page } from 'vitest/browser';
 import { ClippyPlugin } from './ClippyPlugin.ts';
@@ -14,7 +23,7 @@ afterEach(async () => {
   document.documentElement.removeAttribute('lang');
 });
 
-const createEditor = async (html: string): Promise<Editor> => {
+const createEditor = async (html: string, extraPlugins: PluginConstructor[] = []): Promise<Editor> => {
   const element = document.createElement('div');
   document.body.append(element);
 
@@ -27,7 +36,7 @@ const createEditor = async (html: string): Promise<Editor> => {
       ],
     },
     licenseKey: 'GPL',
-    plugins: [Essentials, Paragraph, Heading, ClippyPlugin],
+    plugins: [Essentials, Paragraph, Heading, ...extraPlugins, ClippyPlugin],
   });
   editor.setData(html);
   return editor;
@@ -87,6 +96,32 @@ describe('ClippyPlugin', () => {
 
     expect(violation.corrections?.[0]?.label).toBe('Bewerken');
     expect(violation.corrections?.[0]?.execute).not.toBe(original);
+  });
+
+  it('opens the alt text form of the image for the alt text correction, keeping its label', async () => {
+    const instance = await createEditor(
+      '<figure class="image"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></figure>',
+      [Image, ImageTextAlternative],
+    );
+    const plugin = instance.plugins.get(ClippyPlugin) as unknown as {
+      _patchCorrectionsForCKEditor: (map: ViolationsMap) => ViolationsMap;
+    };
+    const violation = {
+      corrections: [{ execute: () => {}, label: 'Alternatieve tekst toevoegen' }],
+      display: 'block',
+      element: instance.ui.getEditableElement()!.querySelector('img')!,
+      messages: { title: 'Deze afbeelding heeft geen alt-tekst.' },
+      rule: 'IMAGE_MUST_HAVE_ALT_TEXT',
+      scope: 'element',
+      severity: 'error',
+    } as Violation;
+
+    plugin._patchCorrectionsForCKEditor(new Map([[document.createRange(), violation]]));
+    violation.corrections?.[0]?.execute();
+
+    expect(violation.corrections?.[0]?.label).toBe('Alternatieve tekst toevoegen');
+    expect(instance.model.document.selection.getSelectedElement()?.name).toBe('imageBlock');
+    await expect.element(document.querySelector<HTMLElement>('.ck-text-alternative-form')).toBeVisible();
   });
 
   it('routes every alternative correction through the model, keeping its label', async () => {

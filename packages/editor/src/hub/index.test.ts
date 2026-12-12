@@ -5,6 +5,7 @@ import '@/components/toolbar/toolbar-accessibility-notifications';
 import '@/components/validations/gutter';
 import '@/components/validations/list';
 import { CustomEvents, type DocumentOverviewMode } from '@/events';
+import { setLocale } from '@/localization';
 import { DARK_COLOR_SCHEME_CLASS, THEME_CLASS } from '@/utils/colorScheme';
 import { VALIDATION_HOVER_HIGHLIGHT_NAMES } from '@/utils/highlights';
 import { ClippyHub } from './index';
@@ -151,6 +152,20 @@ describe('ClippyHub', () => {
     await validated;
 
     expect(rulesIn(trigger.violationsMap)).toContain(coreValidationRules.PARAGRAPH_SHOULD_NOT_BE_EMPTY);
+  });
+
+  it('labels corrections in the document language even when it validates before the locale has loaded', async () => {
+    // Back to the source locale, as before the Dutch copy has loaded; the hub must load it for the document language.
+    await setLocale('en');
+    target.innerHTML = '<h1>Titel</h1><img>';
+    const trigger = createTrigger();
+
+    hub = new ClippyHub({ createDrawer: false, identifier: IDENTIFIER, target });
+    hub.connect({ trigger });
+    await hub.validate();
+
+    const [violation] = trigger.violationsMap?.values() ?? [];
+    expect(violation?.corrections?.[0]?.label).toBe('Alternatieve tekst toevoegen');
   });
 
   it('stops pushing results once destroyed', async () => {
