@@ -74,7 +74,7 @@ export class ClippyAltTextWizard extends LitElement {
     });
   }
 
-  #handleContinue() {
+  async #handleContinue() {
     if (!this._pendingSelection) return;
 
     this.#answers.set(this.#currentState(), this._pendingSelection);
@@ -86,6 +86,28 @@ export class ClippyAltTextWizard extends LitElement {
     }
 
     this._pendingSelection = null;
+    await this.#focusStep();
+  }
+
+  async #handleBack() {
+    this.wizard.send({ type: 'BACK' });
+    this._pendingSelection = this.#answers.get(this.#currentState()) ?? null;
+    await this.#focusStep();
+  }
+
+  async #handleStartOver() {
+    this._pendingSelection = null;
+    this.#answers.clear();
+    this.wizard.restart();
+    await this.#focusStep();
+  }
+
+  async #focusStep() {
+    await this.updateComplete;
+    const target =
+      this.renderRoot.querySelector<HTMLElement>('input:checked') ??
+      this.renderRoot.querySelector<HTMLElement>('input, .clippy-wizard__result h3');
+    target?.focus();
   }
 
   #currentState() {
@@ -135,14 +157,7 @@ export class ClippyAltTextWizard extends LitElement {
 
   #renderBackButton() {
     return html`
-      <clippy-button
-        purpose="subtle"
-        type="button"
-        @click=${() => {
-          this.wizard.send({ type: 'BACK' });
-          this._pendingSelection = this.#answers.get(this.#currentState()) ?? null;
-        }}
-      >
+      <clippy-button purpose="subtle" type="button" @click=${this.#handleBack}>
         <clippy-icon slot="iconStart">${unsafeSVG(ArrowBackIcon)}</clippy-icon>
         ${msg('Back')}
       </clippy-button>
@@ -183,15 +198,7 @@ export class ClippyAltTextWizard extends LitElement {
 
   #renderStartOverButton() {
     return html`
-      <clippy-button
-        purpose="subtle"
-        type="button"
-        @click=${() => {
-          this._pendingSelection = null;
-          this.#answers.clear();
-          this.wizard.restart();
-        }}
-      >
+      <clippy-button purpose="subtle" type="button" @click=${this.#handleStartOver}>
         <clippy-icon slot="iconStart">${unsafeSVG(RefreshIcon)}</clippy-icon>
         ${msg('Start over')}
       </clippy-button>
@@ -202,7 +209,7 @@ export class ClippyAltTextWizard extends LitElement {
     return html`
       ${this.#renderBackButton()}
       <div class="clippy-wizard__result" role="status" aria-live="polite">
-        <h3 class="nl-heading nl-heading--level-3">${title}</h3>
+        <h3 class="nl-heading nl-heading--level-3" tabindex="-1">${title}</h3>
         ${instructions}
         <p class="nl-paragraph">
           <a class="nl-link" href=${documentationUrl} target="_blank" rel="noreferrer">
