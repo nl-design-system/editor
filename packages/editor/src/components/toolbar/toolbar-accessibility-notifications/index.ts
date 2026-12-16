@@ -128,7 +128,7 @@ export class AccessibilityNotifications extends LitElement {
           toggle
         >
           <clippy-icon slot="iconStart">${unsafeSVG(AccessibleIcon)}</clippy-icon>
-          ${msg('Show accessibility notifications')}
+          ${msg('Show accessibility notifications')}${size > 0 ? ` (${size})` : nothing}
           <clippy-icon slot="iconEnd">${unsafeSVG(ChevronDownIcon)}</clippy-icon>
         </clippy-button>
         ${size > 0 ? html`<span class="clippy-accessibility-notifications__dot-badge" aria-hidden="true"></span>` : nothing}

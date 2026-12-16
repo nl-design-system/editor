@@ -57,7 +57,6 @@ test.describe('Toolbar visibility', () => {
     'Tabel invoegen',
     'Horizontale lijn',
     'Sneltoetsen',
-    'Toon toegankelijkheidsmeldingen',
   ];
 
   buttons.forEach((button) => {
@@ -65,6 +64,11 @@ test.describe('Toolbar visibility', () => {
       const clippyEditor = page.locator('#clippy-editor-localhost');
       await expect(clippyEditor.getByRole('button', { name: button, exact: true })).toBeVisible();
     });
+  });
+
+  test('accessibility notifications button has the number of messages in its name', async ({ page }) => {
+    const notifications = page.locator('#clippy-editor-localhost clippy-accessibility-notifications');
+    await expect(notifications.getByRole('button', { name: /\(\d+\)/ })).toBeVisible();
   });
 
   test('all toolbar comboboxes are visible', async ({ page }) => {
