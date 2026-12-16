@@ -214,11 +214,12 @@ export class ToolbarLink extends LitElement {
 
             <div class="utrecht-form-field utrecht-form-field--text">
               <div class="utrecht-form-field__label">
-                <label class="utrecht-form-label">${msg('URL')}</label>
+                <label class="utrecht-form-label" for="clippy-link-url">${msg('URL')}</label>
               </div>
               <div class="utrecht-form-field__input">
                 <input
                   ${ref(this.#urlRef)}
+                  id="clippy-link-url"
                   type="url"
                   .value=${this.url}
                   class="utrecht-textbox utrecht-textbox--html-input"
@@ -226,7 +227,6 @@ export class ToolbarLink extends LitElement {
                     this.url = (e.target as HTMLInputElement).value;
                   }}
                   placeholder="https://example.com"
-                  aria-label=${msg('Link to:')}
                   required
                   aria-required="true"
                 />

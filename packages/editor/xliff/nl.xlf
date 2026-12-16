@@ -258,10 +258,6 @@
         <source>Update</source>
         <target>Bijwerken</target>
       </trans-unit>
-      <trans-unit id="s64666f3c1e287e34">
-        <source>Link to:</source>
-        <target>Link naar:</target>
-      </trans-unit>
       <trans-unit id="s9cd89b6df498ce8c">
         <source>URL title</source>
         <target>URL titel</target>
