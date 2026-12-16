@@ -221,15 +221,13 @@ export class ToolbarImageUpload extends LitElement {
   #commitPendingFiles() {
     const chain = this.editor?.chain();
     if (this.#replaceExisting) chain?.deleteSelection();
-    for (const file of this.#pendingFiles) {
-      chain
-        ?.insertContentAt(this.#insertPosition, {
-          attrs: { alt: file.name, src: file.url },
-          type: 'image',
-        })
-        .focus()
-        .run();
-    }
+    chain
+      ?.insertContentAt(
+        this.#insertPosition,
+        this.#pendingFiles.map(({ name, url }) => ({ attrs: { alt: name, src: url }, type: 'image' })),
+      )
+      .focus()
+      .run();
     this.#pendingFiles = [];
   }
 

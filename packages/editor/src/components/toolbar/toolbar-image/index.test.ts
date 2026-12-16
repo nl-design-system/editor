@@ -2,6 +2,8 @@ import './index';
 import { createTestEditor } from '@test/createTestEditor';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
+import type { ImageUpload } from '@/types/image';
+import { CustomEvents } from '@/events';
 import { initializeLocale } from '@/localization';
 import type { ToolbarImageUpload } from './index';
 
@@ -42,6 +44,20 @@ describe('<clippy-toolbar-image>', () => {
     await user.click(page.getByRole('button', { name: 'Bijwerken' }));
 
     expect(toolbar.editor!.getHTML()).not.toContain('alt=');
+  });
+
+  it('inserts every image when several are added at once', () => {
+    const toolbar = document.querySelector<ToolbarImageUpload>('clippy-toolbar-image')!;
+    const files: ImageUpload[] = [
+      { name: 'kat.png', type: 'image/png', url: 'https://example.com/kat.png' },
+      { name: 'hond.png', type: 'image/png', url: 'https://example.com/hond.png' },
+    ];
+
+    globalThis.dispatchEvent(new CustomEvent(CustomEvents.OPEN_IMAGE_DIALOG, { detail: { files, position: 0 } }));
+
+    const html = toolbar.editor!.getHTML();
+    expect(html).toContain('src="https://example.com/kat.png"');
+    expect(html).toContain('src="https://example.com/hond.png"');
   });
 
   it('keeps the aspect ratio lock button name fixed and toggles its pressed state', async () => {
