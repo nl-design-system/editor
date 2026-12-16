@@ -110,7 +110,6 @@ export class ToolbarImageUpload extends LitElement {
     if (!files?.length) return;
 
     this.#pendingFiles = Array.from(files).map((file) => ({
-      name: file.name,
       type: file.type,
       url: URL.createObjectURL(file),
     }));
@@ -138,7 +137,7 @@ export class ToolbarImageUpload extends LitElement {
 
   #prefillFromFile(file: ImageUpload) {
     this.src = file.url;
-    this.alt = file.name;
+    this.alt = file.alt ?? '';
     this.width = '';
     this.height = '';
     this.#extractAspectRatio(file.url);
@@ -224,7 +223,7 @@ export class ToolbarImageUpload extends LitElement {
     chain
       ?.insertContentAt(
         this.#insertPosition,
-        this.#pendingFiles.map(({ name, url }) => ({ attrs: { alt: name, src: url }, type: 'image' })),
+        this.#pendingFiles.map(({ url }) => ({ attrs: { src: url }, type: 'image' })),
       )
       .focus()
       .run();

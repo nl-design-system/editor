@@ -46,11 +46,26 @@ describe('<clippy-toolbar-image>', () => {
     expect(toolbar.editor!.getHTML()).not.toContain('alt=');
   });
 
-  it('inserts every image when several are added at once', () => {
+  it('leaves the alt text of a pasted or dropped image empty', async () => {
+    const toolbar = document.querySelector<ToolbarImageUpload>('clippy-toolbar-image')!;
+    const files: ImageUpload[] = [{ type: 'image/png', url: 'https://example.com/kat.png' }];
+
+    globalThis.dispatchEvent(new CustomEvent(CustomEvents.OPEN_IMAGE_DIALOG, { detail: { files, position: 0 } }));
+
+    await vi.waitFor(() => expect(page.getByLabelText('Bron')).toHaveValue('https://example.com/kat.png'));
+    expect(page.getByLabelText('Alt-tekst:')).toHaveValue('');
+
+    await user.click(page.getByRole('button', { name: 'Afbeelding invoegen' }));
+    const html = toolbar.editor!.getHTML();
+    expect(html).toContain('src="https://example.com/kat.png"');
+    expect(html).not.toContain('alt=');
+  });
+
+  it('inserts every image without alt text when several are added at once', () => {
     const toolbar = document.querySelector<ToolbarImageUpload>('clippy-toolbar-image')!;
     const files: ImageUpload[] = [
-      { name: 'kat.png', type: 'image/png', url: 'https://example.com/kat.png' },
-      { name: 'hond.png', type: 'image/png', url: 'https://example.com/hond.png' },
+      { type: 'image/png', url: 'https://example.com/kat.png' },
+      { type: 'image/png', url: 'https://example.com/hond.png' },
     ];
 
     globalThis.dispatchEvent(new CustomEvent(CustomEvents.OPEN_IMAGE_DIALOG, { detail: { files, position: 0 } }));
@@ -58,6 +73,7 @@ describe('<clippy-toolbar-image>', () => {
     const html = toolbar.editor!.getHTML();
     expect(html).toContain('src="https://example.com/kat.png"');
     expect(html).toContain('src="https://example.com/hond.png"');
+    expect(html).not.toContain('alt=');
   });
 
   it('keeps the aspect ratio lock button name fixed and toggles its pressed state', async () => {

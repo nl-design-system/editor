@@ -53,7 +53,7 @@ export const editorCorrections: Partial<Record<CoreValidationRule, EditorCorrect
       const { alt, src } = element as HTMLImageElement;
       globalThis.dispatchEvent(
         new CustomEvent(CustomEvents.OPEN_IMAGE_DIALOG, {
-          detail: { files: [{ name: alt, type: 'image/*', url: src }], replace: true },
+          detail: { files: [{ alt, type: 'image/*', url: src }], replace: true },
         }),
       );
     },
