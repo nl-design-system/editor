@@ -298,17 +298,17 @@
         <source>Dimensions</source>
         <target>Afmetingen</target>
       </trans-unit>
-      <trans-unit id="sf21fb4f4b9e8911f">
-        <source>Width</source>
-        <target>Breedte</target>
+      <trans-unit id="sde3bc66bef6da502">
+        <source>Width (px)</source>
+        <target>Breedte (px)</target>
       </trans-unit>
       <trans-unit id="sb4c530df28af9c49">
         <source>Lock aspect ratio</source>
         <target>Beeldverhouding vergrendelen</target>
       </trans-unit>
-      <trans-unit id="sffdadf0a576fd802">
-        <source>Height</source>
-        <target>Hoogte</target>
+      <trans-unit id="sc1b907205c95e1b1">
+        <source>Height (px)</source>
+        <target>Hoogte (px)</target>
       </trans-unit>
       <trans-unit id="sb9ebdd08bb1dbe7c">
         <source>Remove image</source>

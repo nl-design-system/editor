@@ -345,7 +345,7 @@ export class ToolbarImageUpload extends LitElement {
               <div class="toolbar-image__dimensions-row">
                 <div class="utrecht-form-field utrecht-form-field--text">
                   <div class="utrecht-form-field__label">
-                    <label class="utrecht-form-label" for="clippy-image-width">${msg('Width')}</label>
+                    <label class="utrecht-form-label" for="clippy-image-width">${msg('Width (px)')}</label>
                   </div>
                   <div class="utrecht-form-field__input">
                     <input
@@ -377,7 +377,7 @@ export class ToolbarImageUpload extends LitElement {
 
                 <div class="utrecht-form-field utrecht-form-field--text">
                   <div class="utrecht-form-field__label">
-                    <label class="utrecht-form-label" for="clippy-image-height">${msg('Height')}</label>
+                    <label class="utrecht-form-label" for="clippy-image-height">${msg('Height (px)')}</label>
                   </div>
                   <div class="utrecht-form-field__input">
                     <input
@@ -387,7 +387,6 @@ export class ToolbarImageUpload extends LitElement {
                       class="utrecht-textbox utrecht-textbox--html-input"
                       @input=${this.#handleHeightInput}
                       min="1"
-                      placeholder="px"
                     />
                   </div>
                 </div>
