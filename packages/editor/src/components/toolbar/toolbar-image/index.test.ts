@@ -76,6 +76,33 @@ describe('<clippy-toolbar-image>', () => {
     expect(html).not.toContain('alt=');
   });
 
+  it('resizes an existing image when its dimensions are changed, and restores it on undo', async () => {
+    const toolbar = document.querySelector<ToolbarImageUpload>('clippy-toolbar-image')!;
+    toolbar.editor!.commands.setContent('<img src="https://example.com/a.png" alt="Een kat" width="200" height="100">');
+    toolbar.editor!.commands.setNodeSelection(0);
+    const image = toolbar.editor!.view.dom.querySelector('img')!;
+    await user.keyboard('{Escape}');
+    await user.click(page.getByRole('button', { name: 'Afbeelding', exact: true }));
+
+    const widthInput = page.getByLabelText('Breedte (px)');
+    await vi.waitFor(() => {
+      expect(widthInput).toHaveValue(200);
+    });
+    await user.fill(widthInput, '320');
+    await user.fill(page.getByLabelText('Hoogte (px)'), '160');
+    await user.keyboard('{Enter}');
+
+    await vi.waitFor(() => {
+      expect(image.style.width).toBe('320px');
+      expect(image.style.height).toBe('160px');
+    });
+
+    toolbar.editor!.commands.undo();
+
+    expect(image.style.width).toBe('200px');
+    expect(image.style.height).toBe('100px');
+  });
+
   it('keeps the aspect ratio lock button name fixed and toggles its pressed state', async () => {
     const lockButton = page.getByRole('button', { name: 'Beeldverhouding vergrendelen' });
     expect(lockButton).toHaveAttribute('aria-pressed', 'true');

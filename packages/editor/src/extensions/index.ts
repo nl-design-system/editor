@@ -10,7 +10,6 @@ import HardBreak from '@tiptap/extension-hard-break';
 import Heading from '@tiptap/extension-heading';
 import Highlight from '@tiptap/extension-highlight';
 import HorizontalRule from '@tiptap/extension-horizontal-rule';
-import Image from '@tiptap/extension-image';
 import Italic from '@tiptap/extension-italic';
 import Link from '@tiptap/extension-link';
 import { BulletList, ListItem, OrderedList } from '@tiptap/extension-list';
@@ -27,6 +26,7 @@ import { HEADING_LEVELS, contentClasses, headingClasses } from '@/constants';
 import { CustomFileHandler } from '@/extensions/CustomFileHandler';
 import { DefinitionList } from '@/extensions/DefinitionList';
 import KeyboardShortcuts from '@/extensions/KeyboardShortcuts';
+import { ResizableImage } from '@/extensions/ResizableImage';
 import { Table, TableBody, TableCaption, TableFoot, TableHead } from '@/extensions/Table';
 import Validation, { type ValidationOptions } from '@/extensions/Validation';
 
@@ -179,7 +179,7 @@ export const editorExtensions = ({ identifier, readonly, scheduleValidation, val
   TextAlign.configure({
     types: ['heading', 'paragraph'],
   }),
-  Image.configure({
+  ResizableImage.configure({
     HTMLAttributes: {
       class: contentClasses.image,
     },
