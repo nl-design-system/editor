@@ -47,7 +47,9 @@ describe('ClippyPlugin', () => {
     document.documentElement.lang = 'en';
     await createEditor('<h2>Kop</h2><p>Tekst</p>');
 
-    await expect.element(page.getByRole('button', { name: 'Toon toegankelijkheidsmeldingen' })).toBeInTheDocument();
+    await expect
+      .element(page.getByRole('button', { name: /^Toon (\d+ )?toegankelijkheidsmelding/ }))
+      .toBeInTheDocument();
     for (const tag of [
       'clippy-accessibility-notifications',
       'clippy-validations-view',

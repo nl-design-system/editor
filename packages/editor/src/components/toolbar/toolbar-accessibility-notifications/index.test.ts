@@ -26,11 +26,14 @@ describe('<clippy-accessibility-notifications>', () => {
     await expect.element(button('Toon toegankelijkheidsmeldingen')).toBeVisible();
 
     const violation = {} as Violation;
+    element.violationsMap = new Map([[new Range(), violation]]);
+    await expect.element(button('Toon 1 toegankelijkheidsmelding')).toBeVisible();
+
     element.violationsMap = new Map([
       [new Range(), violation],
       [new Range(), violation],
     ]);
-    await expect.element(button('Toon toegankelijkheidsmeldingen (2)')).toBeVisible();
+    await expect.element(button('Toon 2 toegankelijkheidsmeldingen')).toBeVisible();
 
     element.violationsMap = new Map();
     await expect.element(button('Toon toegankelijkheidsmeldingen')).toBeVisible();
