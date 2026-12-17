@@ -1,5 +1,31 @@
 # @nl-design-system-community/editor
 
+## 4.1.0
+
+### Minor Changes
+
+- 820d082: De filters van de validaties tonen Fouten, Waarschuwingen en Tips in de kleur van hun ernst.
+
+### Patch Changes
+
+- 8b5856f: Ongenummerde lijsten tonen opsommingstekens in plaats van nummers wanneer `clippy-theme` samen met een thema zonder tokens voor opsommingstekens wordt gebruikt, zoals het ma-thema.
+- e8f2c38: Het menu van de toegankelijkheidsknop staat onder de knop en blijft daar tijdens het scrollen. De menu-items hebben een icoon en staan in twee groepen: 'Validaties' en 'Documentoverzichten'. Het zijpaneel heet nu 'Documentoverzichten' in plaats van 'Documentoverzicht'.
+- e7d3013: Meerdere afbeeldingen tegelijk plakken, slepen of selecteren voegt nu alle afbeeldingen in, in plaats van alleen de eerste.
+- b88366b: De naam van de knop voor tekstuitlijning in de werkbalk beschrijft nu de functie, gevolgd door de huidige uitlijning: bijvoorbeeld 'Tekstuitlijning: Centreren' in plaats van 'Centreren'.
+- 2f2695e: De knoppen om een melding op te lossen, zoals "Alternatieve tekst toevoegen", staan in CKEditor nu ook in de taal van de pagina.
+- 08385c1: Het URL-veld in het dialoogvenster 'Link invoegen/bewerken' heeft nu het zichtbare label 'URL' als toegankelijke naam, zodat het met spraakbediening te activeren is.
+- e7d3013: Als je een afbeelding plakt, sleept of selecteert, wordt de bestandsnaam niet meer ingevuld als alt-tekst.
+- 2f2695e: Je kunt de alt-tekst, breedte en hoogte van een bestaande afbeelding nu weer leegmaken in het afbeeldingsvenster.
+- 036d9cb: De velden voor de afmetingen van een afbeelding tonen de eenheid nu in het label: "Breedte (px)" en "Hoogte (px)".
+- 820d082: Het aantal bij de filters van de validaties staat nu in een ronde badge in de standaardkleur.
+- Updated dependencies [820d082]
+- Updated dependencies [348b6f8]
+- Updated dependencies [8044217]
+- Updated dependencies [bea96ee]
+- Updated dependencies [4d35cd0]
+  - @nl-design-system-community/clippy-a11y-validator@1.2.0
+  - @nl-design-system-community/clippy-alt-text-wizard@0.2.5
+
 ## 4.0.5
 
 ### Patch Changes

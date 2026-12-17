@@ -1,5 +1,23 @@
 # @nl-design-system-community/ckeditor-plugin
 
+## 0.5.7
+
+### Patch Changes
+
+- 2f2695e: De knop "Alternatieve tekst toevoegen" bij een melding opent in CKEditor en Drupal nu het venster voor de alt-tekst van de afbeelding. Met `setAltTextButton` geef je aan welke knop dat venster opent, als je CMS de knop van CKEditor vervangt.
+- Updated dependencies [8b5856f]
+- Updated dependencies [e8f2c38]
+- Updated dependencies [e7d3013]
+- Updated dependencies [b88366b]
+- Updated dependencies [2f2695e]
+- Updated dependencies [820d082]
+- Updated dependencies [08385c1]
+- Updated dependencies [e7d3013]
+- Updated dependencies [2f2695e]
+- Updated dependencies [036d9cb]
+- Updated dependencies [820d082]
+  - @nl-design-system-community/editor@4.1.0
+
 ## 0.5.6
 
 ### Patch Changes
