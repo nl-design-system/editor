@@ -12,7 +12,7 @@ const tag = 'clippy-toolbar-text-align';
 describe('<clippy-toolbar-text-align>', () => {
   let user: ReturnType<typeof userEvent.setup>;
 
-  const trigger = () => page.getByRole('button', { name: 'Links uitlijnen' }).first();
+  const trigger = () => page.getByRole('button', { name: /^Tekstuitlijning:/ });
   const group = () => page.getByRole('group', { name: 'Tekstuitlijning' });
   const host = () => document.querySelector<ToolbarTextAlign>(tag)!;
   const focusedLabel = () => host().shadowRoot?.activeElement?.textContent?.trim();
@@ -33,6 +33,15 @@ describe('<clippy-toolbar-text-align>', () => {
 
   afterEach(() => {
     document.body.innerHTML = '';
+  });
+
+  it('names the button after its function, followed by the current alignment', async () => {
+    await expect.element(trigger()).toHaveAccessibleName('Tekstuitlijning: Links uitlijnen');
+
+    await user.click(trigger());
+    await user.click(group().getByRole('button', { name: 'Centreren' }));
+
+    await expect.element(trigger()).toHaveAccessibleName('Tekstuitlijning: Centreren');
   });
 
   it('opens a named group of alignment buttons instead of a menu', async () => {
@@ -70,7 +79,7 @@ describe('<clippy-toolbar-text-align>', () => {
     await expect.element(group()).not.toBeInTheDocument();
     await vi.waitFor(() => {
       expect(focusIsInGroup()).toBe(false);
-      expect(focusedLabel()).toBe('Links uitlijnen');
+      expect(focusedLabel()).toBe('Tekstuitlijning: Links uitlijnen');
     });
   });
 
