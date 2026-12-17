@@ -7,7 +7,7 @@ describe('<clippy-alt-text-wizard>', () => {
 
   const root = () => wizard.shadowRoot!;
 
-  const questionText = () => root().querySelector('[role="radiogroup"] label')?.textContent?.trim();
+  const questionId = () => root().querySelector<HTMLInputElement>('input[type="radio"]')?.name;
 
   const radio = (value: 'yes' | 'no') =>
     root().querySelector<HTMLInputElement>(`input[type="radio"][value="${value}"]`)!;
@@ -15,8 +15,8 @@ describe('<clippy-alt-text-wizard>', () => {
   const button = (name: string) =>
     [...root().querySelectorAll('clippy-button')].find((el) => el.textContent?.trim() === name)!;
 
-  const expectQuestion = async (text: string) => {
-    await vi.waitFor(() => expect(questionText()).toBe(text));
+  const expectQuestion = async (id: string) => {
+    await vi.waitFor(() => expect(questionId()).toBe(id));
   };
 
   const answer = async (value: 'yes' | 'no') => {
@@ -37,7 +37,7 @@ describe('<clippy-alt-text-wizard>', () => {
     wizard = document.createElement('clippy-alt-text-wizard');
     wizard.lang = 'en';
     document.body.append(wizard);
-    await expectQuestion('If I remove the image, will information be lost?');
+    await expectQuestion('informationLost');
   });
 
   afterEach(() => {
@@ -46,11 +46,11 @@ describe('<clippy-alt-text-wizard>', () => {
 
   it('restores the selected answer when going back a step', async () => {
     await answer('yes');
-    await expectQuestion('Is the image clickable (link, button)?');
+    await expectQuestion('isClickable');
 
     await goBack();
 
-    await expectQuestion('If I remove the image, will information be lost?');
+    await expectQuestion('informationLost');
     expect(selection()).toEqual({ no: false, yes: true });
   });
 
@@ -58,18 +58,18 @@ describe('<clippy-alt-text-wizard>', () => {
     await answer('yes');
     await answer('yes');
     await answer('no');
-    await expectQuestion('Does the image contain text?');
+    await expectQuestion('containsText');
 
     await goBack();
-    await expectQuestion('Is the image a logo?');
+    await expectQuestion('isLogoClickable');
     expect(selection()).toEqual({ no: true, yes: false });
 
     await goBack();
-    await expectQuestion('Is the image clickable (link, button)?');
+    await expectQuestion('isClickable');
     expect(selection()).toEqual({ no: false, yes: true });
 
     await goBack();
-    await expectQuestion('If I remove the image, will information be lost?');
+    await expectQuestion('informationLost');
     expect(selection()).toEqual({ no: false, yes: true });
   });
 
@@ -79,16 +79,16 @@ describe('<clippy-alt-text-wizard>', () => {
     await goBack();
 
     await answer('no');
-    await expectQuestion('Is it a logo?');
+    await expectQuestion('isLogo');
 
     await goBack();
-    await expectQuestion('Is the image clickable (link, button)?');
+    await expectQuestion('isClickable');
     expect(selection()).toEqual({ no: true, yes: false });
   });
 
   it('does not carry a selection over to a question that has not been answered yet', async () => {
     await answer('yes');
-    await expectQuestion('Is the image clickable (link, button)?');
+    await expectQuestion('isClickable');
 
     expect(selection()).toEqual({ no: false, yes: false });
   });
@@ -100,7 +100,37 @@ describe('<clippy-alt-text-wizard>', () => {
     button('Start over').click();
     await wizard.updateComplete;
 
-    await expectQuestion('If I remove the image, will information be lost?');
+    await expectQuestion('informationLost');
     expect(selection()).toEqual({ no: false, yes: false });
+  });
+
+  it('moves focus to the first option of the next question', async () => {
+    await answer('yes');
+    await expectQuestion('isClickable');
+
+    expect(root().activeElement).toBe(radio('yes'));
+  });
+
+  it('moves focus to the selected answer when going back to a question', async () => {
+    await answer('no');
+    await goBack();
+    await expectQuestion('informationLost');
+
+    expect(root().activeElement).toBe(radio('no'));
+  });
+
+  it('moves focus to the heading of a result', async () => {
+    await answer('no');
+
+    expect(root().activeElement?.matches('.clippy-wizard__result h3')).toBe(true);
+  });
+
+  it('moves focus to the first option when starting over', async () => {
+    await answer('no');
+    button('Start over').click();
+    await wizard.updateComplete;
+    await expectQuestion('informationLost');
+
+    expect(root().activeElement).toBe(radio('yes'));
   });
 });
