@@ -110,6 +110,7 @@
 'sbc33c9954126cdc4': `Documentoverzichten`,
 'sbd432fec05ae41a3': `Alt-tekst keuzehulp`,
 'sbe4967a005d09e76': `Kantlijn met validatiemeldingen`,
+'sc1b907205c95e1b1': `Hoogte (px)`,
 'sc8d4a6e156c36ff4': str`${0} validatiemeldingen op deze regel openen, waarvan de ernstigste een tip is`,
 'sd34470879ed56c05': `Geen koppen gevonden in dit document.`,
 'sd3bb6f0d2e810165': `Afbeelding invoegen`,
@@ -121,6 +122,7 @@
 'sd830252189685028': `Fouten, waarschuwingen en tips`,
 'sd866c761109e386d': `Inhoud van de tekstbewerker`,
 'sd8f1677c72280555': str`Taal: ${0}`,
+'sde3bc66bef6da502': `Breedte (px)`,
 'sdf946172dfa0328f': `Superscript`,
 'se3b4c857f91f80d7': `Sneltoetsen`,
 'se44dd3f2702d6bdb': `Link verwijderen`,
@@ -131,12 +133,10 @@
 'sece974fe6c94a259': `Geen taalwisselingen gevonden in dit document.`,
 'sefcf950b3cc4fc3b': `Taal`,
 'sf206719dfc1ae30f': str`${0} validatiemeldingen op deze regel openen, waarvan de ernstigste een fout is`,
-'sf21fb4f4b9e8911f': `Breedte`,
 'sf76e08ece4d476b7': `(leeg)`,
 'sf7c0eba7c822e3d6': `Vetgedrukt`,
 'sf993bb199fefbe04': `Alle`,
 'sfc63e31ac7c956ed': `Selecteer`,
 'sff5bb7742c2896c8': `Linkdoel`,
-'sffdadf0a576fd802': `Hoogte`,
     };
   
