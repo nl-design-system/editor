@@ -92,18 +92,21 @@ describe('<clippy-heading-structure>', () => {
       expect(badges.map((b) => b.textContent?.trim())).toEqual(['H1', 'H2']);
     });
 
-    it('gives each badge an accessible aria-label with the heading level', async () => {
+    it('names the heading level in text instead of an aria-label on the badge', async () => {
       const { headingStructure } = await setupWithContent('<h1>Titel</h1>');
 
       const badge = headingStructure.shadowRoot?.querySelector('.nl-data-badge');
-      expect(badge).toHaveAttribute('aria-label', 'Kopniveau 1');
+      expect(badge).not.toHaveAttribute('aria-label');
+      expect(badge).toHaveAttribute('aria-hidden', 'true');
+      const button = headingStructure.shadowRoot?.querySelector('button');
+      expect(button).toHaveAccessibleName('Kopniveau 1 Titel');
     });
 
     it('renders the heading text in the link', async () => {
       const { headingStructure } = await setupWithContent('<h1>Mijn paginatitel</h1>');
 
       const button = headingStructure.shadowRoot?.querySelector('button');
-      expect(button?.textContent?.replace(/\s+/g, ' ').trim()).toBe('H1 Mijn paginatitel');
+      expect(button).toHaveAccessibleName('Kopniveau 1 Mijn paginatitel');
     });
 
     it('shows "(leeg)" when the heading is empty', async () => {
@@ -118,9 +121,9 @@ describe('<clippy-heading-structure>', () => {
 
       const buttons = Array.from(headingStructure.shadowRoot?.querySelectorAll('button') ?? []);
       expect(buttons.map((b) => b.textContent?.replace(/\s+/g, ' ').trim())).toEqual([
-        'H1 Eerste',
-        'H2 Tweede',
-        'H3 Derde',
+        'H1 Kopniveau 1 Eerste',
+        'H2 Kopniveau 2 Tweede',
+        'H3 Kopniveau 3 Derde',
       ]);
     });
   });

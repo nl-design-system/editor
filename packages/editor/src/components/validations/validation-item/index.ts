@@ -116,6 +116,7 @@ export class ValidationItem extends LitElement {
   identifier?: string;
 
   readonly #listItemRef: Ref<HTMLDivElement> = createRef();
+  readonly #headingRef: Ref<HTMLHeadingElement> = createRef();
   readonly #correctionsMenuToggleRef: Ref<ClippyButton> = createRef();
   readonly #correctionsMenuRef: Ref<HTMLUListElement> = createRef();
   #correctionsMenuWasOpen = false;
@@ -123,6 +124,11 @@ export class ValidationItem extends LitElement {
   override focus(): void {
     this.#listItemRef.value?.focus();
   }
+
+  readonly #describeByHeading = (button?: Element) => {
+    const heading = this.#headingRef.value;
+    if (button && heading) (button as ClippyButton).describedBy ??= [heading];
+  };
 
   readonly #focusNode = () => {
     if (!this.range) return;
@@ -314,7 +320,7 @@ export class ValidationItem extends LitElement {
       slot=${slot ?? nothing}
       purpose="primary"
       @click=${() => this.#applyFix(primary)}
-      aria-describedby=${ariaDescribedBy}
+      ${ref(this.#describeByHeading)}
     >
       ${primary.label ?? msg('Correct')}
     </clippy-button>`;
@@ -352,7 +358,7 @@ export class ValidationItem extends LitElement {
     return html`
       <div class="clippy-validation-item-actions">
         ${this.#renderCorrections()}
-        <clippy-button purpose="secondary" @click=${this.#focusNode} aria-describedby=${ariaDescribedBy}>
+        <clippy-button purpose="secondary" @click=${this.#focusNode} ${ref(this.#describeByHeading)}>
           ${msg('Focus')}
         </clippy-button>
       </div>
@@ -373,7 +379,7 @@ export class ValidationItem extends LitElement {
           >
             ${unsafeSVG(this.#getAlertIcon())}
           </span>
-          <h4 class="nl-heading nl-heading--level-4" id=${ariaDescribedBy}>
+          <h4 class="nl-heading nl-heading--level-4" id=${ariaDescribedBy} ${ref(this.#headingRef)}>
             <span class="sr-only">${this.#getSeverityPrefix()} </span>${this.heading}
           </h4>
         </div>
