@@ -83,13 +83,8 @@ describe('<clippy-toolbar>', () => {
       expect(page.getByRole('dialog', { name: 'Afbeelding invoegen' })).toHaveAttribute('open');
     });
 
-    // A preview <img> should appear with the filename as its alt text
-    await vi.waitFor(() => {
-      expect(page.getByRole('img', { name: 'clippy.png' })).toHaveAttribute('alt', 'clippy.png');
-    });
-
-    // The alt-text input should be pre-filled with the filename
-    expect(page.getByLabelText('Alt-tekst:')).toHaveValue('clippy.png');
+    // The file name does not describe the image, so the alt text is left for the author to write
+    expect(page.getByLabelText('Alt-tekst:')).toHaveValue('');
   });
 
   describe('group semantics', () => {

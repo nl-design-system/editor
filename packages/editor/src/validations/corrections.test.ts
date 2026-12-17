@@ -38,6 +38,7 @@ describe('editorCorrections', () => {
 
     const { detail } = opened.mock.calls[0]![0] as CustomEvent;
     expect(detail.replace).toBe(true);
+    expect(detail.files[0].alt).toBe('');
     expect(detail.files[0].url).toContain('paspoort.png');
   });
 

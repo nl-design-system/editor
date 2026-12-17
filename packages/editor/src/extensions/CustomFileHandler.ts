@@ -9,7 +9,6 @@ export const CustomFileHandler = FileHandler.configure({
     for (const file of files) {
       const blobUrl = URL.createObjectURL(file);
       filesToUpload.push({
-        name: file.name,
         type: file.type,
         url: blobUrl,
       });
@@ -30,7 +29,6 @@ export const CustomFileHandler = FileHandler.configure({
       }
       const blobUrl = URL.createObjectURL(file);
       filesToUpload.push({
-        name: file.name,
         type: file.type,
         url: blobUrl,
       });

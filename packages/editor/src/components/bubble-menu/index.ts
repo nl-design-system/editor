@@ -59,7 +59,7 @@ export class ImageBubbleMenu extends LitElement {
         detail: {
           files: [
             {
-              name: alt,
+              alt,
               type: '',
               url: src,
             },

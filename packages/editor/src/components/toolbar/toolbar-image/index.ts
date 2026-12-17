@@ -110,7 +110,6 @@ export class ToolbarImageUpload extends LitElement {
     if (!files?.length) return;
 
     this.#pendingFiles = Array.from(files).map((file) => ({
-      name: file.name,
       type: file.type,
       url: URL.createObjectURL(file),
     }));
@@ -138,7 +137,7 @@ export class ToolbarImageUpload extends LitElement {
 
   #prefillFromFile(file: ImageUpload) {
     this.src = file.url;
-    this.alt = file.name;
+    this.alt = file.alt ?? '';
     this.width = '';
     this.height = '';
     this.#extractAspectRatio(file.url);
@@ -221,15 +220,13 @@ export class ToolbarImageUpload extends LitElement {
   #commitPendingFiles() {
     const chain = this.editor?.chain();
     if (this.#replaceExisting) chain?.deleteSelection();
-    for (const file of this.#pendingFiles) {
-      chain
-        ?.insertContentAt(this.#insertPosition, {
-          attrs: { alt: file.name, src: file.url },
-          type: 'image',
-        })
-        .focus()
-        .run();
-    }
+    chain
+      ?.insertContentAt(
+        this.#insertPosition,
+        this.#pendingFiles.map(({ url }) => ({ attrs: { src: url }, type: 'image' })),
+      )
+      .focus()
+      .run();
     this.#pendingFiles = [];
   }
 

@@ -1,1 +1,1 @@
-export type ImageUpload = { name: string; type: string; url: string };
+export type ImageUpload = { alt?: string | null; type: string; url: string };
