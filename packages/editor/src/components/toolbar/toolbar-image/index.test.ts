@@ -78,7 +78,12 @@ describe('<clippy-toolbar-image>', () => {
 
   it('resizes an existing image when its dimensions are changed, and restores it on undo', async () => {
     const toolbar = document.querySelector<ToolbarImageUpload>('clippy-toolbar-image')!;
-    toolbar.editor!.commands.setContent('<img src="https://example.com/a.png" alt="Een kat" width="200" height="100">');
+    toolbar
+      .editor!.chain()
+      // tiptap merges steps within 500ms of each other, so keep the setup out of the undo history
+      .setMeta('addToHistory', false)
+      .setContent('<img src="https://example.com/a.png" alt="Een kat" width="200" height="100">')
+      .run();
     toolbar.editor!.commands.setNodeSelection(0);
     const image = toolbar.editor!.view.dom.querySelector('img')!;
     await user.keyboard('{Escape}');
