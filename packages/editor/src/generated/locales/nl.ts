@@ -63,7 +63,6 @@
 's620c25bb9799375e': `Geordende lijst`,
 's626daf42b1ab7df7': `Links uitlijnen`,
 's63a1c77c657a8c07': str`Geen validatiemeldingen gevonden`,
-'s64666f3c1e287e34': `Link naar:`,
 's669b18c6d2d9c95b': `Geen`,
 's67104c1ba3a78a63': `Alle validatiemeldingen tonen`,
 's68e8ffcd9c69ab5e': str`Tip '${0}' openen`,
