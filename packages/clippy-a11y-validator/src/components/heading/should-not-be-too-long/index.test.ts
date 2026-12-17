@@ -52,4 +52,20 @@ describe('headingShouldNotBeTooLong', () => {
 
     expect(boldThenHeading.validate([fragment]).map(({ rule }) => rule)).toEqual(['HEADING_SHOULD_NOT_BE_TOO_LONG']);
   });
+
+  describe('with the maxHeadingLength setting', () => {
+    const longer = new Validator({ settings: { maxHeadingLength: 90 }, validations: [headingShouldNotBeTooLong] });
+
+    it('accepts a heading up to the maximum', () => {
+      fragment.innerHTML = `<h2>${'a'.repeat(90)}</h2>`;
+
+      expect(longer.validate([fragment])).toHaveLength(0);
+    });
+
+    it('flags a heading beyond the maximum', () => {
+      fragment.innerHTML = `<h2>${'a'.repeat(91)}</h2>`;
+
+      expect(longer.validate([fragment]).map(({ rule }) => rule)).toEqual(['HEADING_SHOULD_NOT_BE_TOO_LONG']);
+    });
+  });
 });

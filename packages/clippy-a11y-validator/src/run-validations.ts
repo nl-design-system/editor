@@ -7,7 +7,7 @@ import type {
   Violation,
   ViolationPayload,
 } from './types/validation.ts';
-import type { LocaleOptions, ValidatorRunOptions } from './types/validator.ts';
+import type { LocaleOptions, ValidatorRunOptions, ValidatorSettings } from './types/validator.ts';
 import { matchingElements, DocumentContext } from './document-context.ts';
 import { resolveLocalised, resolveMessages } from './messages.ts';
 import { replaceTextPlaceholders } from './utils/html.ts';
@@ -40,7 +40,8 @@ const validateElement = (
 ): Pick<Violation, 'corrections' | 'focus' | 'payload'> | undefined => {
   if (validation.scope === 'element') {
     const { condition, corrections, focus, payload } = validation;
-    if (condition(element)) return undefined;
+    const { settings } = documentContext.for(element);
+    if (condition(element, { settings })) return undefined;
 
     const elementPayload = payload?.(element);
     const context = documentContext.for(element);
@@ -97,11 +98,11 @@ const toViolation = (
 export const runValidations = (
   documentContent: readonly Fragment[],
   validations: readonly Validation[],
-  options: Required<LocaleOptions> & ValidatorRunOptions,
+  options: Required<LocaleOptions> & ValidatorRunOptions & { settings: Required<ValidatorSettings> },
 ): Violation[] => {
-  const { severities } = options;
+  const { settings, severities } = options;
   const applicable = validations.filter(({ severity }) => severities === undefined || severities.includes(severity));
-  const documentContext = new DocumentContext(documentContent);
+  const documentContext = new DocumentContext(documentContent, settings);
 
   return matchingElements(documentContent, '*').flatMap((element) =>
     applicable
