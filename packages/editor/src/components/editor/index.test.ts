@@ -47,4 +47,10 @@ describe('<clippy-editor>', () => {
 
     await expect.poll(() => editable(editor)).toHaveAttribute('contenteditable', 'false');
   });
+
+  it('names its editing area in the document language', async () => {
+    const editor = createEditor();
+
+    await expect.poll(() => editable(editor)).toHaveAttribute('aria-label', 'Inhoud van de tekstbewerker');
+  });
 });
