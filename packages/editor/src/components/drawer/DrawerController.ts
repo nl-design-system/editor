@@ -36,10 +36,12 @@ const updatePageWidth = () => {
   const [openHost] = openHosts;
   const root = document.documentElement;
   const { style } = root;
+  const wasCovering = openHost?.hasAttribute(COVERING);
   openHost?.removeAttribute(COVERING);
   const width = openHost?.getBoundingClientRect().width ?? 0;
   const covering = Boolean(openHost) && width > root.clientWidth - MIN_PAGE_INLINE_SIZE;
   openHost?.toggleAttribute(COVERING, covering);
+  if (openHost && covering !== wasCovering) openHost.requestUpdate();
   const margin = !width || covering ? '' : `${width}px`;
   if (style.marginInlineEnd === margin) return;
   const anchor = elementAtCentre();

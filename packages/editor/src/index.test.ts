@@ -65,9 +65,7 @@ describe('<clippy-editor>', () => {
     } else {
       await user.keyboard('{control>}{alt>}{t}{/alt}{/control}');
     }
-    await expect
-      .element(page.getByLabelText('Fouten, waarschuwingen of tips', { exact: true }))
-      .not.toHaveAttribute('hidden');
+    await expect.element(page.getByRole('dialog', { name: 'Fouten, waarschuwingen of tips' })).toBeVisible();
 
     await vi.waitFor(() => {
       const validationsView = document.querySelector('clippy-validations-view');
