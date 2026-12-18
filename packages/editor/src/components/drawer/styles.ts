@@ -11,6 +11,10 @@ export default css`
     z-index: 2147483000;
   }
 
+  :host([covering]) {
+    inline-size: 100vw;
+  }
+
   :host([open]) {
     display: flex;
   }
@@ -27,10 +31,29 @@ export default css`
     padding-inline: 0;
     padding-block: 0;
     overflow: hidden;
+    position: absolute;
+    inset: 0;
+    color: inherit;
 
-    &:not([hidden]) {
+    &[open] {
       display: flex;
       flex-direction: column;
+    }
+  }
+
+  /* In the top layer, a Covering drawer takes the place of its host instead of the centred box of a dialog. */
+  .clippy-drawer:modal {
+    position: fixed;
+    inset-block-start: var(--clippy-drawer-offset-block-start, 0);
+    inset-block-end: 0;
+    inset-inline: 0;
+    block-size: auto;
+    inline-size: auto;
+    max-block-size: none;
+    max-inline-size: none;
+
+    &::backdrop {
+      background: none;
     }
   }
 

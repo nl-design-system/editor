@@ -1,20 +1,28 @@
 import { localized, msg } from '@lit/localize';
 import { safeCustomElement } from '@nl-design-system-community/clippy-components/lib/decorators';
 import X from '@tabler/icons/outline/x.svg?raw';
-import { html, LitElement } from 'lit';
-import { property, state } from 'lit/decorators.js';
+import { html, LitElement, type PropertyValues } from 'lit';
+import { property, query, state } from 'lit/decorators.js';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import '@nl-design-system-community/clippy-components/clippy-button';
 import '@nl-design-system-community/clippy-components/clippy-icon';
 import { localizeHost } from '@/localization';
-import { DrawerController } from './DrawerController';
+import { COVERING, DrawerController } from './DrawerController';
 import drawerStyles from './styles';
 
 const tag = 'clippy-sidebar';
 
+const focusedElementIn = (host: HTMLElement): HTMLElement | null => {
+  let active = (host.getRootNode() as Document | ShadowRoot).activeElement;
+  if (!active || !host.contains(active)) return null;
+  while (active.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
+  return active as HTMLElement;
+};
+
 /**
  * Panel docked at the end side of the screen, with a header, a body and an optional footer.
  * While it is open, the page narrows by its width, and another open drawer on the page closes.
+ * It has the dialog role. Its dialog is modal while it is Covering, so the page behind it cannot be reached.
  * It knows nothing about what is slotted into it.
  *
  * @tag clippy-sidebar
@@ -44,15 +52,32 @@ export class Drawer extends LitElement {
     this.addController(new DrawerController(this));
   }
 
-  @property({ reflect: true, type: Boolean })
-  open = false;
+  #open = false;
 
-  /** Accessible name of the drawer region, and its heading unless a header is slotted. */
+  /** Closing makes the page reachable at once, so a caller can move focus to it right after. */
+  @property({ reflect: true, type: Boolean })
+  get open(): boolean {
+    return this.#open;
+  }
+
+  set open(value: boolean) {
+    this.#open = value;
+    if (!value) this.dialog?.close();
+  }
+
+  /** Accessible name of the drawer, and its heading unless a header is slotted. */
   @property()
   label = '';
 
   @state()
   private hasFooter = false;
+
+  @query('dialog')
+  private readonly dialog!: HTMLDialogElement | null;
+
+  get covering(): boolean {
+    return this.hasAttribute(COVERING);
+  }
 
   /** Focus the heading with the `label`, shown while nothing is slotted into the header. */
   override focus() {
@@ -76,17 +101,49 @@ export class Drawer extends LitElement {
     }
   };
 
+  /** A close request without Escape, such as the back gesture on Android, also closes the drawer. */
+  readonly #handleCancel = (event: Event) => {
+    event.preventDefault();
+    this.#close();
+  };
+
+  /** A close request that cannot be cancelled closes the dialog itself, so the drawer follows. */
+  readonly #handleDialogClose = (event: Event) => {
+    // After a switch between modal and non-modal, the dialog is open again by now.
+    if (this.open && !(event.target as HTMLDialogElement).open) this.#close();
+  };
+
+  /** Shows the dialog before the `toggle` event, so a listener can move focus into it. */
+  protected override update(changed: PropertyValues<this>): void {
+    super.update(changed);
+    this.#showDialog();
+  }
+
+  /** Opens the dialog as modal while it is Covering, keeping focus where it is when it was open already. */
+  #showDialog(): void {
+    const { dialog } = this;
+    if (!dialog || !this.open) return;
+    // A modal dialog that moved with the drawer is still open, but no longer modal.
+    const shownAsNeeded = dialog.open && dialog.matches(':modal') === this.covering;
+    if (shownAsNeeded) return;
+    const focused = focusedElementIn(this);
+    dialog.close();
+    if (this.covering) dialog.showModal();
+    else dialog.show();
+    focused?.focus();
+  }
+
   readonly #handleFooterSlotChange = (event: Event) => {
     this.hasFooter = (event.target as HTMLSlotElement).assignedElements().length > 0;
   };
 
   override render() {
     return html`
-      <div
+      <dialog
         class="clippy-drawer"
-        role="region"
         aria-label=${this.label}
-        ?hidden=${!this.open}
+        @cancel=${this.#handleCancel}
+        @close=${this.#handleDialogClose}
         @keydown=${this.#handleKeydown}
       >
         <div class="clippy-drawer__header">
@@ -102,7 +159,7 @@ export class Drawer extends LitElement {
         <div class="clippy-drawer__footer" ?hidden=${!this.hasFooter}>
           <slot name="footer" @slotchange=${this.#handleFooterSlotChange}></slot>
         </div>
-      </div>
+      </dialog>
     `;
   }
 }

@@ -20,6 +20,18 @@ const typeInNewParagraph = async (page: Page, editor: Locator, text: string) => 
   await expect(editor.getByRole('paragraph').filter({ hasText: new RegExp(`^${text}$`) })).toBeVisible();
 };
 
+const validationsDrawer = (page: Page) => page.locator('clippy-sidebar[open]').getByRole('dialog');
+
+const focusButton = (page: Page) =>
+  page.locator('clippy-validation-item .clippy-validation-item-actions > clippy-button:last-child').first();
+
+const openValidationsDrawer = async (page: Page) => {
+  const notifications = page.locator('#clippy-editor-localhost [data-toolbar-item="accessibility-notifications"]');
+  await notifications.locator('clippy-button').click();
+  await notifications.locator('[aria-labelledby="validations"]').getByRole('button').click();
+  await expect(validationsDrawer(page)).toBeVisible();
+};
+
 test.beforeEach(async ({ page }) => {
   await page.goto('/demo');
   const clippyEditor = page.locator('#clippy-editor-localhost');
@@ -328,24 +340,17 @@ test.describe('Accessibility notifications', () => {
   });
 
   test('open the validations drawer and list notifications', async ({ page }) => {
-    const clippyEditor = page.locator('#clippy-editor-localhost');
-    await clippyEditor.getByRole('button', { name: 'Toon toegankelijkheidsmeldingen' }).click();
-    await clippyEditor.getByRole('button', { name: 'Fouten, waarschuwingen en tips' }).click();
+    await openValidationsDrawer(page);
 
-    const validationsView = page.locator('clippy-validations-view');
-    await expect(page.getByRole('region', { name: 'Fouten, waarschuwingen of tips' })).toBeVisible();
-    await expect(validationsView.getByRole('button', { name: 'Omzetten naar kopniveau 2' })).toBeVisible();
+    await expect(page.locator('clippy-sidebar[open] clippy-validation-item').first()).toBeVisible();
   });
 
   test('opening a drawer narrows the page, so the drawer covers no content', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name === 'chromium-400-zoom', 'The drawer takes the full width there');
     const clippyEditor = page.locator('#clippy-editor-localhost');
-    await clippyEditor.getByRole('button', { name: 'Toon toegankelijkheidsmeldingen' }).click();
-    await clippyEditor.getByRole('button', { name: 'Fouten, waarschuwingen en tips' }).click();
+    await openValidationsDrawer(page);
 
-    const drawer = page.locator('body > clippy-sidebar[open]');
-    await expect(drawer.getByRole('region', { name: 'Fouten, waarschuwingen of tips' })).toBeVisible();
-    const drawerBox = (await drawer.boundingBox())!;
+    const drawerBox = (await page.locator('body > clippy-sidebar[open]').boundingBox())!;
     const editorBox = (await clippyEditor.boundingBox())!;
     expect(editorBox.x + editorBox.width).toBeLessThanOrEqual(drawerBox.x);
     expect(await page.evaluate(() => document.documentElement.style.marginInlineEnd)).toBe(`${drawerBox.width}px`);
@@ -353,29 +358,30 @@ test.describe('Accessibility notifications', () => {
 
   test('a drawer as wide as the screen lies over the page instead of narrowing it', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'chromium-400-zoom', 'Only the narrow viewport has no room beside the drawer');
-    const clippyEditor = page.locator('#clippy-editor-localhost');
     const scrollWidth = () => page.evaluate(() => document.documentElement.scrollWidth);
     const scrollWidthBefore = await scrollWidth();
-    await clippyEditor.getByRole('button', { name: 'Toon toegankelijkheidsmeldingen' }).click();
-    await clippyEditor.getByRole('button', { name: 'Fouten, waarschuwingen en tips' }).click();
+    await openValidationsDrawer(page);
 
-    const drawer = page.locator('body > clippy-sidebar[open]');
-    await expect(drawer.getByRole('region', { name: 'Fouten, waarschuwingen of tips' })).toBeVisible();
-    const drawerBox = (await drawer.boundingBox())!;
+    const drawerBox = (await page.locator('body > clippy-sidebar[open]').boundingBox())!;
     expect(drawerBox.x).toBe(0);
     expect(await page.evaluate(() => document.documentElement.style.marginInlineEnd)).toBe('');
     expect(await scrollWidth()).toBe(scrollWidthBefore);
   });
 
-  test('navigate to node via Focus button, keeping the drawer open', async ({ page }) => {
-    const clippyEditor = page.locator('#clippy-editor-localhost');
-    await clippyEditor.getByRole('button', { name: 'Toon toegankelijkheidsmeldingen' }).click();
-    await clippyEditor.getByRole('button', { name: 'Fouten, waarschuwingen en tips' }).click();
+  test('navigate to node via Focus button, keeping a docked drawer open', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'chromium-400-zoom', 'The drawer covers the page there');
+    await openValidationsDrawer(page);
 
-    const region = page.getByRole('region', { name: 'Fouten, waarschuwingen of tips' });
-    await expect(region).toBeVisible();
+    await focusButton(page).click();
+    await expect(validationsDrawer(page)).toBeVisible();
+  });
 
-    await page.locator('clippy-validations-view').getByRole('button', { name: 'Focus' }).first().click();
-    await expect(region).toBeVisible();
+  test('navigate to node via Focus button, closing a drawer that covers the page', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'chromium-400-zoom', 'Only the narrow viewport has no room beside the drawer');
+    await openValidationsDrawer(page);
+
+    await focusButton(page).click();
+    await expect(validationsDrawer(page)).toBeHidden();
+    await expect(page.locator('#clippy-editor-localhost').getByRole('textbox')).toBeFocused();
   });
 });

@@ -14,10 +14,14 @@ const createDrawer = (children = '<h3 slot="header">Titel</h3><p>Inhoud</p>'): D
 const openDrawer = async (children?: string): Promise<Drawer> => {
   const drawer = createDrawer(children);
   drawer.open = true;
-  document.body.replaceChildren(drawer);
+  document.body.append(drawer);
   await drawer.updateComplete;
   return drawer;
 };
+
+const dialogOf = (drawer: Drawer) => drawer.shadowRoot!.querySelector('dialog')!;
+
+const isModal = (drawer: Drawer) => dialogOf(drawer).matches(':modal');
 
 const part = (drawer: Drawer, name: string) =>
   drawer.shadowRoot!.querySelector<HTMLElement>(`.clippy-drawer__${name}`)!;
@@ -32,15 +36,15 @@ describe('<clippy-sidebar>', () => {
     document.documentElement.removeAttribute('style');
   });
 
-  it('is a region named by its label that is hidden while closed', async () => {
+  it('has the dialog role, named by its label, and is hidden while closed', async () => {
     const drawer = await openDrawer();
 
-    await expect.element(page.getByRole('region', { name: 'Lade' })).toBeVisible();
+    await expect.element(page.getByRole('dialog', { name: 'Lade' })).toBeVisible();
 
     drawer.open = false;
     await drawer.updateComplete;
 
-    await expect.element(page.getByRole('region', { name: 'Lade' })).not.toBeInTheDocument();
+    await expect.element(page.getByRole('dialog', { name: 'Lade' })).not.toBeInTheDocument();
   });
 
   it('shows the header slot on one line with the close button', async () => {
@@ -101,6 +105,118 @@ describe('<clippy-sidebar>', () => {
     await drawer.updateComplete;
 
     expect(document.documentElement.style.marginInlineEnd).toBe('');
+  });
+
+  it('is Docked while the page keeps room beside it', async () => {
+    const drawer = await openDrawer();
+
+    expect(drawer.covering).toBe(false);
+    expect(drawer).not.toHaveAttribute('covering');
+  });
+
+  it('covers the full width of the page instead of narrowing it while the page would get too narrow, as at 400% zoom', async () => {
+    await page.viewport(600, 800);
+    try {
+      const drawer = await openDrawer();
+
+      await expect.poll(() => drawer.covering).toBe(true);
+      expect(drawer).toHaveAttribute('covering');
+      expect(drawer.getBoundingClientRect().width).toBeGreaterThanOrEqual(document.documentElement.clientWidth);
+      expect(document.documentElement.style.marginInlineEnd).toBe('');
+    } finally {
+      await page.viewport(1024, 1280);
+    }
+  });
+
+  it('is Docked again once the screen gets wide enough, as when zooming out', async () => {
+    await page.viewport(600, 800);
+    const drawer = await openDrawer();
+    await expect.poll(() => drawer.covering).toBe(true);
+
+    await page.viewport(1024, 1280);
+
+    await expect.poll(() => drawer.covering).toBe(false);
+    const { width } = drawer.getBoundingClientRect();
+    expect(document.documentElement.style.marginInlineEnd).toBe(`${width}px`);
+  });
+
+  it('stops covering once it closes', async () => {
+    await page.viewport(600, 800);
+    try {
+      const drawer = await openDrawer();
+      await expect.poll(() => drawer.covering).toBe(true);
+
+      drawer.open = false;
+      await drawer.updateComplete;
+
+      expect(drawer).not.toHaveAttribute('covering');
+    } finally {
+      await page.viewport(1024, 1280);
+    }
+  });
+
+  describe('beside a button on the page', () => {
+    let pageButton: HTMLButtonElement;
+
+    const openCoveringDrawer = async () => {
+      await page.viewport(600, 800);
+      const drawer = await openDrawer();
+      await expect.poll(() => isModal(drawer)).toBe(true);
+      return drawer;
+    };
+
+    beforeEach(() => {
+      pageButton = document.body.appendChild(document.createElement('button'));
+    });
+
+    afterEach(async () => {
+      await page.viewport(1024, 1280);
+    });
+
+    it('leaves the page reachable while it is Docked', async () => {
+      const drawer = await openDrawer();
+
+      pageButton.focus();
+
+      expect(document.activeElement).toBe(pageButton);
+      expect(isModal(drawer)).toBe(false);
+    });
+
+    it('keeps the page out of reach while it is Covering', async () => {
+      await openCoveringDrawer();
+
+      pageButton.focus();
+
+      expect(document.activeElement).not.toBe(pageButton);
+    });
+
+    it('keeps focus where it is when it starts Covering, as when zooming in', async () => {
+      const drawer = await openDrawer();
+      const closeButton = drawer.shadowRoot!.querySelector('clippy-button')!;
+      closeButton.shadowRoot!.querySelector('button')!.focus();
+
+      await page.viewport(600, 800);
+      await expect.poll(() => isModal(drawer)).toBe(true);
+
+      expect(closeButton.shadowRoot!.activeElement).toBe(closeButton.shadowRoot!.querySelector('button'));
+    });
+
+    it('stays modal when it moves while it is Covering', async () => {
+      const drawer = await openCoveringDrawer();
+
+      document.body.prepend(drawer);
+
+      await expect.poll(() => isModal(drawer)).toBe(true);
+    });
+
+    it('leaves the page reachable as soon as it closes while it is Covering', async () => {
+      const drawer = await openCoveringDrawer();
+
+      drawer.open = false;
+      pageButton.focus();
+
+      expect(document.activeElement).toBe(pageButton);
+    });
   });
 
   it('shows a thin scrollbar in the brand colours of the drawer', async () => {
