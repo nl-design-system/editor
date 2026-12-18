@@ -514,6 +514,14 @@
         <source>Document overviews</source>
         <target>Documentoverzichten</target>
       </trans-unit>
+      <trans-unit id="sa82d600d759ff606">
+        <source>Show 1 accessibility notification</source>
+        <target>Toon 1 toegankelijkheidsmelding</target>
+      </trans-unit>
+      <trans-unit id="s5c5cdea39eea0e8a">
+        <source>Show <x id="0" equiv-text="${size}"/> accessibility notifications</source>
+        <target>Toon <x id="0" equiv-text="${size}"/> toegankelijkheidsmeldingen</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

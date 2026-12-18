@@ -96,7 +96,7 @@ test.describe('Voorbeeld 2: Clippy hub', () => {
   test('renders the content, the trigger and a gutter indicator for the empty paragraph', async ({ page }) => {
     const example = page.locator('.clippy-hub-example');
     await expect(example.getByRole('textbox')).toBeVisible();
-    await expect(example.getByRole('button', { name: 'Toon toegankelijkheidsmeldingen' })).toBeVisible();
+    await expect(example.getByRole('button', { name: /^Toon (\d+ )?toegankelijkheidsmelding/ })).toBeVisible();
     await expect(example.locator('clippy-validations-gutter .clippy-validations-gutter__indicator')).toHaveCount(1);
   });
 

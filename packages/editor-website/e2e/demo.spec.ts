@@ -57,7 +57,6 @@ test.describe('Toolbar visibility', () => {
     'Tabel invoegen',
     'Horizontale lijn',
     'Sneltoetsen',
-    'Toon toegankelijkheidsmeldingen',
   ];
 
   buttons.forEach((button) => {
@@ -65,6 +64,11 @@ test.describe('Toolbar visibility', () => {
       const clippyEditor = page.locator('#clippy-editor-localhost');
       await expect(clippyEditor.getByRole('button', { name: button, exact: true })).toBeVisible();
     });
+  });
+
+  test('accessibility notifications button has the number of messages in its name', async ({ page }) => {
+    const notifications = page.locator('#clippy-editor-localhost clippy-accessibility-notifications');
+    await expect(notifications.getByRole('button', { name: /\d+/ })).toBeVisible();
   });
 
   test('all toolbar comboboxes are visible', async ({ page }) => {
@@ -329,7 +333,7 @@ test.describe('Accessibility notifications', () => {
 
   test('open the validations drawer and list notifications', async ({ page }) => {
     const clippyEditor = page.locator('#clippy-editor-localhost');
-    await clippyEditor.getByRole('button', { name: 'Toon toegankelijkheidsmeldingen' }).click();
+    await clippyEditor.getByRole('button', { name: /^Toon (\d+ )?toegankelijkheidsmelding/ }).click();
     await clippyEditor.getByRole('button', { name: 'Fouten, waarschuwingen en tips' }).click();
 
     const validationsView = page.locator('clippy-validations-view');
@@ -340,7 +344,7 @@ test.describe('Accessibility notifications', () => {
   test('opening a drawer narrows the page, so the drawer covers no content', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name === 'chromium-400-zoom', 'The drawer takes the full width there');
     const clippyEditor = page.locator('#clippy-editor-localhost');
-    await clippyEditor.getByRole('button', { name: 'Toon toegankelijkheidsmeldingen' }).click();
+    await clippyEditor.getByRole('button', { name: /^Toon (\d+ )?toegankelijkheidsmelding/ }).click();
     await clippyEditor.getByRole('button', { name: 'Fouten, waarschuwingen en tips' }).click();
 
     const drawer = page.locator('body > clippy-sidebar[open]');
@@ -356,7 +360,7 @@ test.describe('Accessibility notifications', () => {
     const clippyEditor = page.locator('#clippy-editor-localhost');
     const scrollWidth = () => page.evaluate(() => document.documentElement.scrollWidth);
     const scrollWidthBefore = await scrollWidth();
-    await clippyEditor.getByRole('button', { name: 'Toon toegankelijkheidsmeldingen' }).click();
+    await clippyEditor.getByRole('button', { name: /^Toon (\d+ )?toegankelijkheidsmelding/ }).click();
     await clippyEditor.getByRole('button', { name: 'Fouten, waarschuwingen en tips' }).click();
 
     const drawer = page.locator('body > clippy-sidebar[open]');
@@ -369,7 +373,7 @@ test.describe('Accessibility notifications', () => {
 
   test('navigate to node via Focus button, keeping the drawer open', async ({ page }) => {
     const clippyEditor = page.locator('#clippy-editor-localhost');
-    await clippyEditor.getByRole('button', { name: 'Toon toegankelijkheidsmeldingen' }).click();
+    await clippyEditor.getByRole('button', { name: /^Toon (\d+ )?toegankelijkheidsmelding/ }).click();
     await clippyEditor.getByRole('button', { name: 'Fouten, waarschuwingen en tips' }).click();
 
     const region = page.getByRole('region', { name: 'Fouten, waarschuwingen of tips' });

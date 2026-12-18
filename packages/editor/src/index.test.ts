@@ -93,6 +93,6 @@ describe('<clippy-editor>', () => {
     await expect(page.getByRole('button', { name: 'Link', exact: true })).toBeVisible();
     expect(page.getByRole('button', { name: 'Afbeelding' })).toBeVisible();
     expect(page.getByRole('button', { name: 'Sneltoetsen' })).toBeVisible();
-    expect(page.getByRole('button', { name: 'Toon toegankelijkheidsmeldingen' })).toBeVisible();
+    expect(page.getByRole('button', { name: /^Toon (\d+ )?toegankelijkheidsmelding/ })).toBeVisible();
   });
 });

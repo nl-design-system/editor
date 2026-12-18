@@ -1,6 +1,7 @@
 import './index';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
+import type { Violation } from '@/types/validation';
 
 const tag = 'clippy-accessibility-notifications';
 
@@ -17,6 +18,25 @@ describe('<clippy-accessibility-notifications>', () => {
 
   afterEach(() => {
     document.body.innerHTML = '';
+  });
+
+  it('includes the number of messages in the accessible name of the trigger', async () => {
+    const button = (name: string) => page.getByRole('button', { name, exact: true });
+    const element = document.querySelector(tag)!;
+    await expect.element(button('Toon toegankelijkheidsmeldingen')).toBeVisible();
+
+    const violation = {} as Violation;
+    element.violationsMap = new Map([[new Range(), violation]]);
+    await expect.element(button('Toon 1 toegankelijkheidsmelding')).toBeVisible();
+
+    element.violationsMap = new Map([
+      [new Range(), violation],
+      [new Range(), violation],
+    ]);
+    await expect.element(button('Toon 2 toegankelijkheidsmeldingen')).toBeVisible();
+
+    element.violationsMap = new Map();
+    await expect.element(button('Toon toegankelijkheidsmeldingen')).toBeVisible();
   });
 
   it('groups the validations under "Validaties"', async () => {
