@@ -19,8 +19,6 @@ import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { editor } from '@/decorators/TipTapDecorator';
 import { linkDialogStyles } from './styles';
 
-const ariaDescribedby = 'clippy-toolbar-link-dialog';
-
 const tag = 'clippy-toolbar-link';
 
 export interface SelectOption {
@@ -182,7 +180,6 @@ export class ToolbarLink extends LitElement {
       <clippy-modal
         .title=${msg('Insert/Edit Link')}
         actions="none"
-        aria-describedby=${ariaDescribedby}
         data-testid="clippy-link-dialog"
       >
         <div class="utrecht-document">
@@ -247,7 +244,6 @@ export class ToolbarLink extends LitElement {
                     this.linkTitle = (e.target as HTMLInputElement).value;
                   }}
                   placeholder=${msg('URL title')}
-                  aria-describedby="link-title-help"
                 />
               </div>
             </div>

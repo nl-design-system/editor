@@ -55,13 +55,13 @@ describe('<clippy-toolbar-text-align>', () => {
   });
 
   it('exposes whether the group is expanded on the trigger', async () => {
-    await expect.element(trigger()).not.toHaveAttribute('aria-expanded');
+    await expect.element(trigger()).toHaveAttribute('aria-expanded', 'false');
 
     await user.click(trigger());
     await expect.element(trigger()).toHaveAttribute('aria-expanded', 'true');
 
     await user.click(trigger());
-    await expect.element(trigger()).not.toHaveAttribute('aria-expanded');
+    await expect.element(trigger()).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('closes on Escape and returns focus to the trigger', async () => {
