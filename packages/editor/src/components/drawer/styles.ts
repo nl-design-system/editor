@@ -11,10 +11,6 @@ export default css`
     z-index: 2147483000;
   }
 
-  :host([covering]) {
-    inline-size: 100vw;
-  }
-
   :host([open]) {
     display: flex;
   }

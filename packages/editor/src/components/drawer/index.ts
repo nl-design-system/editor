@@ -7,7 +7,7 @@ import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import '@nl-design-system-community/clippy-components/clippy-button';
 import '@nl-design-system-community/clippy-components/clippy-icon';
 import { localizeHost } from '@/localization';
-import { COVERING, DrawerController } from './DrawerController';
+import { DrawerController } from './DrawerController';
 import drawerStyles from './styles';
 
 const tag = 'clippy-sidebar';
@@ -75,9 +75,8 @@ export class Drawer extends LitElement {
   @query('dialog')
   private readonly dialog!: HTMLDialogElement | null;
 
-  get covering(): boolean {
-    return this.hasAttribute(COVERING);
-  }
+  @property({ attribute: false })
+  covering = false;
 
   /** Focus the heading with the `label`, shown while nothing is slotted into the header. */
   override focus() {
