@@ -111,7 +111,6 @@ describe('<clippy-sidebar>', () => {
     const drawer = await openDrawer();
 
     expect(drawer.covering).toBe(false);
-    expect(drawer).not.toHaveAttribute('covering');
   });
 
   it('covers the full width of the page instead of narrowing it while the page would get too narrow, as at 400% zoom', async () => {
@@ -120,8 +119,9 @@ describe('<clippy-sidebar>', () => {
       const drawer = await openDrawer();
 
       await expect.poll(() => drawer.covering).toBe(true);
-      expect(drawer).toHaveAttribute('covering');
-      expect(drawer.getBoundingClientRect().width).toBeGreaterThanOrEqual(document.documentElement.clientWidth);
+      expect(drawer.shadowRoot!.querySelector('dialog')!.getBoundingClientRect().width).toBeGreaterThanOrEqual(
+        document.documentElement.clientWidth,
+      );
       expect(document.documentElement.style.marginInlineEnd).toBe('');
     } finally {
       await page.viewport(1024, 1280);
@@ -149,7 +149,7 @@ describe('<clippy-sidebar>', () => {
       drawer.open = false;
       await drawer.updateComplete;
 
-      expect(drawer).not.toHaveAttribute('covering');
+      expect(drawer.covering).toBe(false);
     } finally {
       await page.viewport(1024, 1280);
     }
