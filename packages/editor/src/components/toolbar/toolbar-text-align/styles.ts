@@ -21,10 +21,12 @@ export default css`
     gap: 0.5rem;
     padding-block: 0.5rem;
     padding-inline: 0.5rem;
-    background-color: var(--nl-color-surface-default, white);
-    border: 1px solid var(--nl-color-border-default, #ccc);
+    background-color: var(--basis-color-default-bg-document);
+    border-color: var(--basis-color-default-border-default);
+    border-style: solid;
+    border-width: var(--basis-border-width-sm);
     border-radius: var(--nl-button-border-radius);
-    box-shadow: var(--nl-box-shadow-elevated, 0 2px 8px rgba(0, 0, 0, 0.15));
+    box-shadow: var(--basis-box-shadow-lg);
     z-index: 1000;
 
     clippy-button {
