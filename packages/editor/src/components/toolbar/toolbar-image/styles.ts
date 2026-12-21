@@ -75,4 +75,9 @@ export const imageDialogStyles = css`
   .toolbar-image__remove-button {
     margin-inline-end: auto;
   }
+
+  clippy-toggletip {
+    --clippy-toggletip-font-size: var(--basis-text-font-size-md);
+    --clippy-toggletip-line-height: var(--basis-text-line-height-md);
+  }
 `;

@@ -6,6 +6,7 @@ import AlignLeftJustifiedIcon from '@tabler/icons/outline/align-left-justified.s
 import AlignLeftIcon from '@tabler/icons/outline/align-left.svg?raw';
 import AlignRightIcon from '@tabler/icons/outline/align-right.svg?raw';
 import ChevronDownIcon from '@tabler/icons/outline/chevron-down.svg?raw';
+import '@nl-design-system-community/clippy-components/clippy-toggletip';
 import { html, LitElement } from 'lit';
 import { state } from 'lit/decorators.js';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
@@ -90,18 +91,21 @@ export class ToolbarTextAlign extends LitElement {
     const activeAlignment = this.#getActiveAlignment();
 
     return html`
-      <clippy-button
-        class="clippy-toolbar-text-align__trigger"
-        @click=${this.#toggleBubbleMenu}
-        .expanded=${this.open}
-        size="small"
-        purpose="subtle"
-        icon-only
-      >
-        <clippy-icon slot="iconStart">${unsafeSVG(iconMap[activeAlignment])}</clippy-icon>
-        ${msg('Text alignment')}: ${this.#getAlignmentLabel(activeAlignment)}
-        <clippy-icon slot="iconEnd" class="clippy-icon__dropdown">${unsafeSVG(ChevronDownIcon)}</clippy-icon>
-      </clippy-button>
+      <clippy-toggletip>
+        <clippy-button
+          class="clippy-toolbar-text-align__trigger"
+          @click=${this.#toggleBubbleMenu}
+          .expanded=${this.open}
+          size="small"
+          purpose="subtle"
+          icon-only
+        >
+          <clippy-icon slot="iconStart">${unsafeSVG(iconMap[activeAlignment])}</clippy-icon>
+          ${msg('Text alignment')}: ${this.#getAlignmentLabel(activeAlignment)}
+          <clippy-icon slot="iconEnd" class="clippy-icon__dropdown">${unsafeSVG(ChevronDownIcon)}</clippy-icon>
+        </clippy-button>
+        <span slot="content">${msg('Text alignment')}: ${this.#getAlignmentLabel(activeAlignment)}</span>
+      </clippy-toggletip>
 
       ${
         this.open

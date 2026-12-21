@@ -10,6 +10,7 @@ import PhotoIcon from '@tabler/icons/outline/photo.svg?raw';
 import formFieldStyles from '@utrecht/form-field-css/dist/index.css?inline';
 import '@nl-design-system-community/clippy-components/clippy-button';
 import '@nl-design-system-community/clippy-components/clippy-icon';
+import '@nl-design-system-community/clippy-components/clippy-toggletip';
 import formLabelStyles from '@utrecht/form-label-css/dist/index.css?inline';
 import textBoxStyles from '@utrecht/textbox-css/dist/index.css?inline';
 import { html, LitElement, nothing, unsafeCSS } from 'lit';
@@ -248,10 +249,13 @@ export class ToolbarImageUpload extends LitElement {
     const isEditing = this.editor?.isActive('image') ?? false;
 
     return html`
-      <clippy-button @click=${this.#openForEdit} .pressed=${isEditing} icon-only toggle size="small" purpose="subtle">
-        <clippy-icon slot="iconStart">${unsafeSVG(PhotoIcon)}</clippy-icon>
-        ${msg('Image')}
-      </clippy-button>
+      <clippy-toggletip>
+        <clippy-button @click=${this.#openForEdit} .pressed=${isEditing} icon-only toggle size="small" purpose="subtle">
+          <clippy-icon slot="iconStart">${unsafeSVG(PhotoIcon)}</clippy-icon>
+          ${msg('Image')}
+        </clippy-button>
+        <span slot="content">${msg('Image')}</span>
+      </clippy-toggletip>
 
       <input
         ${ref(this.#fileInputRef)}

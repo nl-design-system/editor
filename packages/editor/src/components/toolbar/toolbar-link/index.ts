@@ -9,6 +9,7 @@ import LinkIcon from '@tabler/icons/outline/link.svg?raw';
 import formFieldStyles from '@utrecht/form-field-css/dist/index.css?inline';
 import '@nl-design-system-community/clippy-components/clippy-button';
 import '@nl-design-system-community/clippy-components/clippy-icon';
+import '@nl-design-system-community/clippy-components/clippy-toggletip';
 import '@nl-design-system-community/clippy-components/clippy-combobox';
 import formLabelStyles from '@utrecht/form-label-css/dist/index.css?inline';
 import textBoxStyles from '@utrecht/textbox-css/dist/index.css?inline';
@@ -166,17 +167,20 @@ export class ToolbarLink extends LitElement {
 
   override render() {
     return html`
-      <clippy-button
-        @click=${this.#openLinkDialog}
-        .pressed=${this.editor?.isActive('link') ?? false}
-        icon-only
-        toggle
-        size="small"
-        purpose="subtle"
-      >
-        <clippy-icon slot="iconStart">${unsafeSVG(LinkIcon)}</clippy-icon>
-        ${msg('Link')}
-      </clippy-button>
+      <clippy-toggletip>
+        <clippy-button
+          @click=${this.#openLinkDialog}
+          .pressed=${this.editor?.isActive('link') ?? false}
+          icon-only
+          toggle
+          size="small"
+          purpose="subtle"
+        >
+          <clippy-icon slot="iconStart">${unsafeSVG(LinkIcon)}</clippy-icon>
+          ${msg('Link')}
+        </clippy-button>
+        <span slot="content">${msg('Link')}</span>
+      </clippy-toggletip>
       <clippy-modal
         .title=${msg('Insert/Edit Link')}
         actions="none"
