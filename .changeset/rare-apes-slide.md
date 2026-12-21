@@ -3,4 +3,4 @@
 
 ---
 
-Het menu van de knop voor tekstuitlijning in de werkbalk neemt de achtergrond- en randkleur over van het thema, zodat de iconen ook in het donkere kleurschema genoeg contrast hebben.
+Het menu voor tekstuitlijning in de werkbalk heeft ook in het donkere kleurschema genoeg contrast en staat nu netjes onder de knop.

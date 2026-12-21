@@ -8,11 +8,13 @@ export default css`
 
   .bubble-menu {
     display: flex;
-    gap: 0.25rem;
-    padding: 0.5rem;
-    background: var(--basis-color-default-bg-document);
-    border-radius: 0.25rem;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    column-gap: var(--basis-space-column-sm);
+    row-gap: var(--basis-space-row-sm);
+    padding-block: var(--basis-space-block-md);
+    padding-inline: var(--basis-space-inline-md);
+    background-color: var(--basis-color-default-bg-document);
+    border-radius: var(--basis-border-radius-sm);
+    box-shadow: var(--basis-box-shadow-md);
 
     &::after {
       content: ' ';
