@@ -215,6 +215,16 @@ describe('<validation-item> solution', () => {
     await expect.element(page.getByRole('button', { name: 'Focus' })).toBeInTheDocument();
   });
 
+  it.each(['Focus', 'Omzetten naar kopniveau 3'])('describes the %s button by the message heading', async (name) => {
+    const item = await renderItem({ corrections: [{ execute: () => {}, label: 'Omzetten naar kopniveau 3' }] });
+    const heading = item.shadowRoot?.querySelector('h4');
+
+    await vi.waitFor(() => {
+      const button = page.getByRole('button', { name }).element() as HTMLButtonElement;
+      expect(button.ariaDescribedByElements).toEqual([heading]);
+    });
+  });
+
   it('places the link to the criterion between the explanation and the solution', async () => {
     const item = await renderItem({ ...ENTIRELY_BOLD, href: 'https://example.com' });
 

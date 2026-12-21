@@ -141,7 +141,8 @@ export class HeadingStructure extends LitElement {
                             this.#scrollToHeading(element);
                           }}
                         >
-                          <span class="nl-data-badge" aria-label=${msg(str`Heading level ${level}`)}>H${level}</span>
+                          <span class="nl-data-badge" aria-hidden="true">H${level}</span>
+                          <span class="sr-only">${msg(str`Heading level ${level}`)}</span>
                           <span class="clippy-heading-structure__text">${text || msg('(empty)')}</span>
                         </button>
                         ${
