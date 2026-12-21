@@ -125,7 +125,7 @@ export class Editor extends LitElement {
     identifier: () => this.id,
   });
 
-  #isLocaleInitialized = false;
+  #localeReady?: Promise<void>;
 
   /** @internal */
   get editor(): TiptapEditor | undefined {
@@ -134,9 +134,8 @@ export class Editor extends LitElement {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    if (!this.#isLocaleInitialized) {
-      this.#isLocaleInitialized = true;
-      initializeLocale()
+    if (!this.#localeReady) {
+      this.#localeReady = initializeLocale()
         .then(() => {
           this.requestUpdate();
         })
@@ -156,7 +155,12 @@ export class Editor extends LitElement {
       return;
     }
 
-    this.#tiptap.create(value?.innerHTML ?? '');
+    // Tiptap reads its msg() attributes once, so wait for the translations.
+    this.#localeReady
+      ?.then(() => {
+        this.#tiptap.create(value?.innerHTML ?? '');
+      })
+      .catch(console.error);
   }
 
   override updated(changedProperties: PropertyValues<this>): void {
