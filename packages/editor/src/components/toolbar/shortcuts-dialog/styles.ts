@@ -7,14 +7,27 @@ export default css`
     color: var(--basis-color-text);
     padding-block: var(--basis-space-block-xl);
     padding-inline: var(--basis-space-inline-xl);
-    inline-size: 100%;
-    max-inline-size: 650px;
+    box-sizing: border-box;
+    inline-size: 650px;
+  }
+
+  @media (max-width: 30em) {
+    .clippy-shortcuts__dialog {
+      padding-block: var(--basis-space-block-md);
+      padding-inline: var(--basis-space-inline-md);
+    }
+  }
+
+  .clippy-shortcuts__dialog :is(h2, th, td) {
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
 
   .clippy-shortcuts__header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: var(--basis-space-inline-md);
     & h1 {
       margin-block: var(--basis-space-inline-sm);
     }
