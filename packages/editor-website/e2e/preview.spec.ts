@@ -10,7 +10,7 @@ const drawer = (page: Page) => page.getByRole('region', { name: 'Fouten, waarsch
 const items = (page: Page) => page.locator('clippy-validations-view').locator('clippy-validation-item');
 
 const openOverview = async (page: Page, name: RegExp | string) => {
-  await page.getByRole('button', { name: 'Toon toegankelijkheidsmeldingen' }).click();
+  await page.getByRole('button', { name: /^Toon (\d+ )?toegankelijkheidsmelding/ }).click();
   await page.getByRole('button', { name, exact: true }).click();
 };
 

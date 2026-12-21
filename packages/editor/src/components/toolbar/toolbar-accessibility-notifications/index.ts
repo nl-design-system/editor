@@ -43,6 +43,12 @@ declare global {
  *
  * @tag clippy-accessibility-notifications
  */
+const triggerLabel = (size: number): string => {
+  if (size === 0) return msg('Show accessibility notifications');
+  if (size === 1) return msg('Show 1 accessibility notification');
+  return msg(str`Show ${size} accessibility notifications`);
+};
+
 @localized()
 @safeCustomElement(tag)
 export class AccessibilityNotifications extends LitElement {
@@ -128,7 +134,7 @@ export class AccessibilityNotifications extends LitElement {
           toggle
         >
           <clippy-icon slot="iconStart">${unsafeSVG(AccessibleIcon)}</clippy-icon>
-          ${msg('Show accessibility notifications')}
+          ${triggerLabel(size)}
           <clippy-icon slot="iconEnd">${unsafeSVG(ChevronDownIcon)}</clippy-icon>
         </clippy-button>
         ${size > 0 ? html`<span class="clippy-accessibility-notifications__dot-badge" aria-hidden="true"></span>` : nothing}
