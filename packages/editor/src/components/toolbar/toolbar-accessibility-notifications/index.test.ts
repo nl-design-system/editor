@@ -65,11 +65,13 @@ describe('<clippy-accessibility-notifications>', () => {
   });
 
   it('tells assistive technology whether the menu is open', async () => {
+    await expect.element(trigger()).toHaveAttribute('aria-expanded', 'false');
+
     await userEvent.click(trigger());
     await expect.element(trigger()).toHaveAttribute('aria-expanded', 'true');
 
     await userEvent.keyboard('{Escape}');
-    await expect.element(trigger()).not.toHaveAttribute('aria-expanded', 'true');
+    await expect.element(trigger()).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('closes the menu with Escape', async () => {
