@@ -14,7 +14,7 @@ export default css`
     --ams-tabs-button-font-size: var(--basis-text-font-size-md);
     --ams-tabs-button-font-weight: var(--basis-text-font-weight-default);
     --ams-tabs-button-line-height: var(--basis-text-line-height-md);
-    --ams-tabs-button-outline-offset: calc(-1 * var(--basis-focus-outline-offset));
+    --ams-tabs-button-outline-offset: calc(-1 * var(--basis-focus-outline-width));
     --ams-tabs-button-padding-block: var(--basis-space-block-sm);
     --ams-tabs-button-padding-inline: var(--basis-space-inline-md);
     --ams-tabs-button-hover-box-shadow: inset 0 calc(-1 * var(--basis-border-width-sm)) 0 0 currentColor;
