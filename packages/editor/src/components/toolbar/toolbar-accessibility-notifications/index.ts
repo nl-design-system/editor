@@ -126,12 +126,10 @@ export class AccessibilityNotifications extends LitElement {
         <clippy-button
           @click=${this.#togglePanel}
           .expanded=${this._expanded}
-          .pressed=${this._expanded}
           .disabled=${this.disabled}
           icon-only
           size="small"
           purpose="subtle"
-          toggle
         >
           <clippy-icon slot="iconStart">${unsafeSVG(AccessibleIcon)}</clippy-icon>
           ${triggerLabel(size)}
