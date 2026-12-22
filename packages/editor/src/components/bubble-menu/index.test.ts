@@ -79,7 +79,7 @@ describe('<clippy-bubble-menu>', () => {
   it('stores the chosen alignment on the image and keeps break text pressed', async () => {
     await user.click(toolbar().getByRole('button', { name: 'Centreren' }));
 
-    expect(editor.getHTML()).toContain('data-alignment="center"');
+    expect(editor.getHTML()).toContain('style="display: block; margin-inline: auto;"');
     await expectPressed(['Tekst onderbreken', 'Centreren']);
   });
 
@@ -101,7 +101,7 @@ describe('<clippy-bubble-menu>', () => {
     }
 
     (alignmentButton('Centreren').element() as HTMLElement).click();
-    expect(editor.getHTML()).toContain('data-alignment="float-start"');
+    expect(editor.getHTML()).toContain('style="float: left;');
 
     await user.click(toolbar().getByRole('button', { name: 'Tekst onderbreken' }));
     await expect.element(alignmentButton('Centreren')).not.toHaveAttribute('aria-disabled');
@@ -111,7 +111,7 @@ describe('<clippy-bubble-menu>', () => {
     await user.click(toolbar().getByRole('button', { name: 'Tekst laten omlopen, afbeelding rechts' }));
     await user.click(toolbar().getByRole('button', { name: 'Tekst onderbreken' }));
 
-    expect(editor.getHTML()).not.toContain('data-alignment');
+    expect(editor.getHTML()).not.toContain('style=');
     await expectPressed(['Tekst onderbreken', 'Links uitlijnen']);
   });
 
@@ -119,16 +119,19 @@ describe('<clippy-bubble-menu>', () => {
     await user.click(toolbar().getByRole('button', { name: 'Rechts uitlijnen' }));
     await user.click(toolbar().getByRole('button', { name: 'Tekst onderbreken' }));
 
-    expect(editor.getHTML()).toContain('data-alignment="end"');
+    expect(editor.getHTML()).toContain('style="display: block; margin-inline-start: auto;"');
     await expectPressed(['Tekst onderbreken', 'Rechts uitlijnen']);
   });
 
-  it('keeps the image class when the alignment changes', async () => {
-    await user.click(toolbar().getByRole('button', { name: 'Rechts uitlijnen' }));
+  it('keeps the image class and size when the alignment changes', async () => {
+    const image = document.querySelector<HTMLImageElement>('.editor img')!;
 
-    const image = document.querySelector('.editor img')!;
+    await user.click(toolbar().getByRole('button', { name: 'Tekst laten omlopen, afbeelding links' }));
     expect(image).toHaveClass('utrecht-image');
-    expect(image).toHaveAttribute('data-alignment', 'end');
+    expect(image.style.width).toBe('100px');
+
+    await user.click(toolbar().getByRole('button', { name: 'Tekst onderbreken' }));
+    expect(image.style.width).toBe('100px');
   });
 
   it('places the image on the chosen side of the editor', async () => {
@@ -152,12 +155,12 @@ describe('<clippy-bubble-menu>', () => {
     };
 
     await user.click(toolbar().getByRole('button', { name: 'Tekst laten omlopen, afbeelding links' }));
-    expect(editor.getHTML()).toContain('data-alignment="float-start"');
+    expect(editor.getHTML()).toContain('style="float: left;');
     expect(textBox().left).toBeGreaterThanOrEqual(imageBox().right);
     expect(textBox().top).toBeLessThan(imageBox().bottom);
 
     await user.click(toolbar().getByRole('button', { name: 'Tekst laten omlopen, afbeelding rechts' }));
-    expect(editor.getHTML()).toContain('data-alignment="float-end"');
+    expect(editor.getHTML()).toContain('style="float: right;');
     expect(textBox().right).toBeLessThanOrEqual(imageBox().left);
     expect(textBox().top).toBeLessThan(imageBox().bottom);
   });
@@ -250,13 +253,34 @@ describe('Image alignment in HTML', () => {
     editor?.destroy();
   });
 
-  it('reads the alignment from the data-alignment attribute', async () => {
-    editor = await createTestEditor('<img src="https://example.com/kat.png" data-alignment="end">');
-    expect(editor.getHTML()).toContain('data-alignment="end"');
+  it.each([
+    ['float: left', 'style="float: left;'],
+    ['float: right', 'style="float: right;'],
+    ['display: block; margin-inline: auto', 'style="display: block; margin-inline: auto;"'],
+    ['display: block; margin-inline-start: auto', 'style="display: block; margin-inline-start: auto;"'],
+  ])('reads the alignment from style="%s"', async (style, expected) => {
+    editor = await createTestEditor(`<img src="https://example.com/kat.png" style="${style}">`);
+    expect(editor.getHTML()).toContain(expected);
   });
 
-  it('drops an unknown alignment', async () => {
-    editor = await createTestEditor('<img src="https://example.com/kat.png" data-alignment="diagonal">');
-    expect(editor.getHTML()).not.toContain('data-alignment');
+  it('aligns the image in the HTML without editor styles', async () => {
+    editor = await createTestEditor(
+      '<img src="https://example.com/kat.png" width="100" height="100" style="float: right"><p>Tekst</p>',
+    );
+    document.body.innerHTML = `<div style="inline-size: 600px">${editor.getHTML()}</div>`;
+    const container = document.body.firstElementChild!.getBoundingClientRect();
+    const image = document.querySelector('img')!.getBoundingClientRect();
+    const text = document.querySelector('p')!.getBoundingClientRect();
+
+    expect(Math.round(image.right)).toBe(Math.round(container.right));
+    expect(text.top).toBeLessThan(image.bottom);
+    document.body.innerHTML = '';
+  });
+
+  it('drops styles that do not align the image', async () => {
+    editor = await createTestEditor(
+      '<img src="https://example.com/kat.png" style="float: none; border: 1px solid red; margin-inline-end: auto">',
+    );
+    expect(editor.getHTML()).not.toContain('style=');
   });
 });

@@ -47,38 +47,32 @@ export default css`
     outline: none;
   }
 
-  img[data-alignment='center'] {
-    display: block;
-    margin-inline: auto;
+  [data-resize-container][data-alignment] img {
+    float: none !important;
+    margin: 0 !important;
   }
 
-  img[data-alignment='end'] {
-    display: block;
-    margin-inline-start: auto;
-  }
-
-  [data-resize-container]:has(img[data-alignment='center'], img[data-alignment='end']) {
+  [data-resize-container][data-alignment='center'],
+  [data-resize-container][data-alignment='end'] {
     display: flex !important;
     inline-size: fit-content;
   }
 
-  [data-resize-container]:has(img[data-alignment='center']) {
+  [data-resize-container][data-alignment='center'] {
     margin-inline: auto;
   }
 
-  [data-resize-container]:has(img[data-alignment='end']) {
+  [data-resize-container][data-alignment='end'] {
     margin-inline-start: auto;
   }
 
-  :not([data-resize-wrapper]) > img[data-alignment='float-start'],
-  [data-resize-container]:has(img[data-alignment='float-start']) {
+  [data-resize-container][data-alignment='float-start'] {
     float: inline-start;
     margin-block-end: var(--basis-space-block-md);
     margin-inline-end: var(--basis-space-inline-lg);
   }
 
-  :not([data-resize-wrapper]) > img[data-alignment='float-end'],
-  [data-resize-container]:has(img[data-alignment='float-end']) {
+  [data-resize-container][data-alignment='float-end'] {
     float: inline-end;
     margin-block-end: var(--basis-space-block-md);
     margin-inline-start: var(--basis-space-inline-lg);
