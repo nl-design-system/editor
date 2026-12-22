@@ -8,6 +8,7 @@ import { page, userEvent } from 'vitest/browser';
 import { CustomEvents } from '@/events';
 import { initializeLocale } from '@/localization';
 import baseStyles from '@/styles';
+import { isMacOS } from '@/utils/isMacOS';
 import type { ImageBubbleMenu } from './index';
 
 const tag = 'clippy-bubble-menu';
@@ -188,6 +189,16 @@ describe('<clippy-bubble-menu>', () => {
         .element(toolbar())
         .toHaveAttribute('aria-keyshortcuts', expect.stringMatching(/^(Control|Meta)\+F9$/));
     });
+  });
+
+  it('shows focus on the first button when the shortcut follows a mouse click', async () => {
+    await user.click(document.querySelector('.editor p')!);
+    editor.commands.setNodeSelection(imagePosition());
+    await user.keyboard(isMacOS() ? '{Meta>}{F9}{/Meta}' : '{Control>}{F9}{/Control}');
+
+    expect(focusedLabel()).toBe('Tekst onderbreken');
+    const button = document.querySelector(tag)!.shadowRoot!.activeElement!.shadowRoot!.activeElement!;
+    expect(button.matches(':focus-visible')).toBe(true);
   });
 
   describe('keyboard', () => {

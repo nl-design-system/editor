@@ -59,7 +59,7 @@ export class ImageBubbleMenu extends LitElement {
 
   readonly #focusFirstElement = () => {
     const { value } = this.#focusNode;
-    value?.shadowRoot?.querySelector('button')?.focus();
+    value?.shadowRoot?.querySelector('button')?.focus({ focusVisible: true });
   };
 
   override firstUpdated(): void {
