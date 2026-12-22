@@ -82,6 +82,25 @@ describe('<clippy-bubble-menu>', () => {
     const center = (box: DOMRect) => box.left + box.width / 2;
     expect(Math.abs(center(imageBox()) - center(editorBox()))).toBeLessThan(1);
   });
+
+  it('lets the following text wrap around the image', async () => {
+    const imageBox = () => document.querySelector('.editor img')!.getBoundingClientRect();
+    const textBox = () => {
+      const range = document.createRange();
+      range.selectNodeContents([...document.querySelectorAll('.editor p')].at(-1)!.firstChild!);
+      return range.getBoundingClientRect();
+    };
+
+    await user.click(toolbar().getByRole('button', { name: 'Tekst laten omlopen, afbeelding links' }));
+    expect(editor.getHTML()).toContain('data-alignment="float-start"');
+    expect(textBox().left).toBeGreaterThanOrEqual(imageBox().right);
+    expect(textBox().top).toBeLessThan(imageBox().bottom);
+
+    await user.click(toolbar().getByRole('button', { name: 'Tekst laten omlopen, afbeelding rechts' }));
+    expect(editor.getHTML()).toContain('data-alignment="float-end"');
+    expect(textBox().right).toBeLessThanOrEqual(imageBox().left);
+    expect(textBox().top).toBeLessThan(imageBox().bottom);
+  });
 });
 
 describe('Image alignment in HTML', () => {

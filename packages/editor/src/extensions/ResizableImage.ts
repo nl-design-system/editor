@@ -3,7 +3,7 @@ import Image from '@tiptap/extension-image';
 
 const toPixels = (size: unknown) => (size ? `${size}px` : '');
 
-export const imageAlignments = ['start', 'center', 'end'] as const;
+export const imageAlignments = ['start', 'center', 'end', 'float-start', 'float-end'] as const;
 
 export type ImageAlignment = (typeof imageAlignments)[number];
 

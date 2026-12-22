@@ -5,6 +5,8 @@ import AlignCenterIcon from '@tabler/icons/outline/align-center.svg?raw';
 import AlignLeftIcon from '@tabler/icons/outline/align-left.svg?raw';
 import AlignRightIcon from '@tabler/icons/outline/align-right.svg?raw';
 import EditIcon from '@tabler/icons/outline/edit.svg?raw';
+import FloatLeftIcon from '@tabler/icons/outline/float-left.svg?raw';
+import FloatRightIcon from '@tabler/icons/outline/float-right.svg?raw';
 import { NodeSelection } from '@tiptap/pm/state';
 import { html, LitElement, nothing } from 'lit';
 import { state } from 'lit/decorators.js';
@@ -20,6 +22,8 @@ import bubbleMenuStyles from './styles';
 const alignmentIcons: Record<ImageAlignment, string> = {
   center: AlignCenterIcon,
   end: AlignRightIcon,
+  'float-end': FloatRightIcon,
+  'float-start': FloatLeftIcon,
   start: AlignLeftIcon,
 };
 
@@ -54,6 +58,8 @@ export class ImageBubbleMenu extends LitElement {
     const labels: Record<ImageAlignment, string> = {
       center: msg('Center'),
       end: msg('Align right'),
+      'float-end': msg('Wrap text, image on the right'),
+      'float-start': msg('Wrap text, image on the left'),
       start: msg('Align left'),
     };
     return labels[alignment];

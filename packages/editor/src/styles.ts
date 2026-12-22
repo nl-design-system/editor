@@ -70,6 +70,20 @@ export default css`
     margin-inline-start: auto;
   }
 
+  :not([data-resize-wrapper]) > img[data-alignment='float-start'],
+  [data-resize-container]:has(img[data-alignment='float-start']) {
+    float: inline-start;
+    margin-block-end: var(--basis-space-block-md);
+    margin-inline-end: var(--basis-space-inline-lg);
+  }
+
+  :not([data-resize-wrapper]) > img[data-alignment='float-end'],
+  [data-resize-container]:has(img[data-alignment='float-end']) {
+    float: inline-end;
+    margin-block-end: var(--basis-space-block-md);
+    margin-inline-start: var(--basis-space-inline-lg);
+  }
+
   [data-resizer] {
     background-color: transparent;
   }

@@ -522,6 +522,14 @@
         <source>Show <x id="0" equiv-text="${size}"/> accessibility notifications</source>
         <target>Toon <x id="0" equiv-text="${size}"/> toegankelijkheidsmeldingen</target>
       </trans-unit>
+      <trans-unit id="s5ade0290813d314f">
+        <source>Wrap text, image on the right</source>
+        <target>Tekst laten omlopen, afbeelding rechts</target>
+      </trans-unit>
+      <trans-unit id="sd81a907957b24942">
+        <source>Wrap text, image on the left</source>
+        <target>Tekst laten omlopen, afbeelding links</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
