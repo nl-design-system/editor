@@ -3,6 +3,7 @@ import { css } from 'lit';
 export default css`
   .clippy-toolbar-text-align__trigger {
     anchor-name: --clippy-text-align-trigger;
+    display: inline-flex;
   }
 
   .clippy-icon__dropdown {
@@ -16,15 +17,16 @@ export default css`
     position-try-fallbacks: flip-block;
     box-sizing: border-box;
     max-inline-size: 100vw;
+    margin-block: var(--basis-space-block-sm);
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    padding-block: 0.5rem;
-    padding-inline: 0.5rem;
-    background-color: var(--nl-color-surface-default, white);
-    border: 1px solid var(--nl-color-border-default, #ccc);
-    border-radius: var(--nl-button-border-radius);
-    box-shadow: var(--nl-box-shadow-elevated, 0 2px 8px rgba(0, 0, 0, 0.15));
+    column-gap: var(--basis-space-column-sm);
+    row-gap: var(--basis-space-row-sm);
+    padding-block: var(--basis-space-block-md);
+    padding-inline: var(--basis-space-inline-md);
+    background-color: var(--basis-color-default-bg-document);
+    border-radius: var(--basis-border-radius-sm);
+    box-shadow: var(--basis-box-shadow-md);
     z-index: 1000;
 
     clippy-button {
