@@ -67,6 +67,7 @@ export default css`
     scrollbar-width: thin;
     scrollbar-color: var(--basis-color-action-1-border-default) var(--basis-color-action-1-bg-default);
     padding-inline: var(--basis-space-inline-xl);
+    padding-block-start: var(--basis-space-block-sm);
     padding-block-end: var(--basis-space-block-xl);
   }
 
