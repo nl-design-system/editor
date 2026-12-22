@@ -47,4 +47,16 @@ export default css`
     block-size: calc(100% - 2 * var(--_clippy-toolbar-wrapper-padding-block));
     background: var(--basis-color-accent-1-border-subtle);
   }
+
+  clippy-toggletip {
+    --clippy-toggletip-font-size: var(--basis-text-font-size-md);
+    --clippy-toggletip-line-height: var(--basis-text-line-height-md);
+  }
+
+  .clippy-toolbar__shortcut {
+    color: var(--basis-color-default-inverse-color-subtle);
+    display: block;
+    font-size: var(--basis-text-font-size-sm);
+    line-height: var(--basis-text-line-height-sm);
+  }
 `;

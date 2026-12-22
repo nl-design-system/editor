@@ -87,6 +87,47 @@ describe('<clippy-toolbar>', () => {
     expect(page.getByLabelText('Alt-tekst:')).toHaveValue('');
   });
 
+  describe('toggletip', () => {
+    const toggletipContent = () =>
+      page.getByRole('tooltip').element().querySelector<HTMLSlotElement>('slot[name="content"]')!.assignedElements();
+    const toggletipText = () =>
+      toggletipContent()
+        .map((element) => element.textContent?.replaceAll(/\s+/g, ' ').trim())
+        .join(' ');
+
+    it('shows the name and keyboard shortcut of a hovered button', async () => {
+      await user.hover(page.getByRole('button', { name: 'Vetgedrukt' }));
+
+      await vi.waitFor(() => expect(page.getByRole('tooltip')).toBeVisible());
+      expect(toggletipText()).toMatch(/^Vetgedrukt \((Control|Cmd) \+ B\)$/);
+    });
+
+    it('shows the name of a focused button without a shortcut', async () => {
+      await user.unhover(page.getByRole('button', { name: 'Vetgedrukt' }));
+      (page.getByRole('button', { name: 'Horizontale lijn' }).element() as HTMLElement).focus();
+
+      await vi.waitFor(() => expect(toggletipText()).toBe('Horizontale lijn'));
+      expect(toggletipContent().some((element) => element.querySelector('kbd'))).toBe(false);
+    });
+
+    it('hides the toggletip of a hidden text direction button until the text direction is unusual', async () => {
+      const toolbar = document.querySelector<Toolbar>(tag)!;
+      const toggletip = () =>
+        toolbar.shadowRoot!.querySelector('[data-toolbar-item="text-direction-rtl"]')!.closest('clippy-toggletip');
+
+      expect(toggletip()).toHaveAttribute('hidden');
+
+      toolbar.editor!.commands.setContent('<p lang="nl" dir="rtl">Tekst</p>');
+      await vi.waitFor(() => expect(toggletip()).not.toHaveAttribute('hidden'));
+    });
+
+    it('shows a toggletip for buttons rendered by nested toolbar components', async () => {
+      await user.hover(page.getByRole('button', { name: 'Link', exact: true }));
+
+      await vi.waitFor(() => expect(toggletipText()).toBe('Link'));
+    });
+  });
+
   describe('group semantics', () => {
     it('renders groups with role="group"', async () => {
       const toolbar = document.querySelector(tag)!;

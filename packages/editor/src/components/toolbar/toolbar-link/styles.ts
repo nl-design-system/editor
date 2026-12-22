@@ -35,4 +35,9 @@ export const linkDialogStyles = css`
   .ams-dialog__footer {
     display: none;
   }
+
+  clippy-toggletip {
+    --clippy-toggletip-font-size: var(--basis-text-font-size-md);
+    --clippy-toggletip-line-height: var(--basis-text-line-height-md);
+  }
 `;

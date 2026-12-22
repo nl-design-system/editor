@@ -18,6 +18,7 @@ import SeparatorIcon from '@tabler/icons/outline/separator.svg?raw';
 import StrikethroughIcon from '@tabler/icons/outline/strikethrough.svg?raw';
 import '@nl-design-system-community/clippy-components/clippy-button';
 import '@nl-design-system-community/clippy-components/clippy-icon';
+import '@nl-design-system-community/clippy-components/clippy-toggletip';
 import SubscriptIcon from '@tabler/icons/outline/subscript.svg?raw';
 import SuperscriptIcon from '@tabler/icons/outline/superscript.svg?raw';
 import './toolbar-format-select';
@@ -32,15 +33,21 @@ import { property, query } from 'lit/decorators.js';
 import { createRef, type Ref } from 'lit/directives/ref.js';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { editor } from '@/decorators/TipTapDecorator';
+import { CustomEvents } from '@/events';
 import './toolbar-image';
 import './toolbar-link';
-import { CustomEvents } from '@/events';
+import { isMacOS } from '@/utils/isMacOS';
 import type { AccessibilityNotifications } from './toolbar-accessibility-notifications';
 import toolbarStyles from './styles';
 import { type ToolbarConfig, type ToolbarItem, defaultToolbarConfig } from './toolbar-config';
 import { isDefaultDir } from './toolbar-language-select/languages';
 
 const tag = 'clippy-toolbar';
+
+const formatShortcut = (...keys: string[]) => {
+  const mod = isMacOS() ? 'Cmd' : 'Control';
+  return keys.map((key) => (key === 'Mod' ? mod : key)).join(' + ');
+};
 
 declare global {
   interface HTMLElementTagNameMap {
@@ -155,237 +162,315 @@ export class Toolbar extends LitElement {
       [
         'bold',
         () => html`
-          <clippy-button
-            data-toolbar-item="bold"
-            toggle
-            .pressed=${this.editor?.isActive('bold') ?? false}
-            @click=${() => this.editor?.chain().focus().toggleBold().run()}
-            icon-only
-            size="small"
-            purpose="subtle"
-          >
-            <clippy-icon slot="iconStart">${unsafeSVG(BoldIcon)}</clippy-icon>
-            ${msg('Bold')}
-          </clippy-button>
+          <clippy-toggletip>
+            <clippy-button
+              data-toolbar-item="bold"
+              toggle
+              .pressed=${this.editor?.isActive('bold') ?? false}
+              @click=${() => this.editor?.chain().focus().toggleBold().run()}
+              icon-only
+              size="small"
+              purpose="subtle"
+            >
+              <clippy-icon slot="iconStart">${unsafeSVG(BoldIcon)}</clippy-icon>
+              ${msg('Bold')}
+            </clippy-button>
+            <div slot="content">
+              ${msg('Bold')}
+              <span class="clippy-toolbar__shortcut">(<kbd>${formatShortcut('Mod', 'B')}</kbd>)</span>
+            </div>
+          </clippy-toggletip>
         `,
       ],
       [
         'italic',
         () => html`
-          <clippy-button
-            data-toolbar-item="italic"
-            toggle
-            .pressed=${this.editor?.isActive('italic') ?? false}
-            @click=${() => this.editor?.chain().focus().toggleItalic().run()}
-            icon-only
-            size="small"
-            purpose="subtle"
-          >
-            <clippy-icon slot="iconStart">${unsafeSVG(ItalicIcon)}</clippy-icon>
-            ${msg('Italic')}
-          </clippy-button>
+          <clippy-toggletip>
+            <clippy-button
+              data-toolbar-item="italic"
+              toggle
+              .pressed=${this.editor?.isActive('italic') ?? false}
+              @click=${() => this.editor?.chain().focus().toggleItalic().run()}
+              icon-only
+              size="small"
+              purpose="subtle"
+            >
+              <clippy-icon slot="iconStart">${unsafeSVG(ItalicIcon)}</clippy-icon>
+              ${msg('Italic')}
+            </clippy-button>
+            <div slot="content">
+              ${msg('Italic')}
+              <span class="clippy-toolbar__shortcut">(<kbd>${formatShortcut('Mod', 'I')}</kbd>)</span>
+            </div>
+          </clippy-toggletip>
         `,
       ],
       [
         'underline',
         () => html`
-          <clippy-button
-            data-toolbar-item="underline"
-            toggle
-            .pressed=${this.editor?.isActive('underline') ?? false}
-            @click=${() => this.editor?.chain().focus().toggleUnderline().run()}
-            icon-only
-            size="small"
-            purpose="subtle"
-          >
-            <clippy-icon slot="iconStart">${unsafeSVG(UnderlineIcon)}</clippy-icon>
-            ${msg('Underline')}
-          </clippy-button>
+          <clippy-toggletip>
+            <clippy-button
+              data-toolbar-item="underline"
+              toggle
+              .pressed=${this.editor?.isActive('underline') ?? false}
+              @click=${() => this.editor?.chain().focus().toggleUnderline().run()}
+              icon-only
+              size="small"
+              purpose="subtle"
+            >
+              <clippy-icon slot="iconStart">${unsafeSVG(UnderlineIcon)}</clippy-icon>
+              ${msg('Underline')}
+            </clippy-button>
+            <div slot="content">
+              ${msg('Underline')}
+              <span class="clippy-toolbar__shortcut">(<kbd>${formatShortcut('Mod', 'U')}</kbd>)</span>
+            </div>
+          </clippy-toggletip>
         `,
       ],
       [
         'strike',
         () => html`
-          <clippy-button
-            data-toolbar-item="strike"
-            toggle
-            .pressed=${this.editor?.isActive('strike') ?? false}
-            @click=${() => this.editor?.chain().focus().toggleStrike().run()}
-            icon-only
-            size="small"
-            purpose="subtle"
-          >
-            <clippy-icon slot="iconStart">${unsafeSVG(StrikethroughIcon)}</clippy-icon>
-            ${msg('Strike')}
-          </clippy-button>
+          <clippy-toggletip>
+            <clippy-button
+              data-toolbar-item="strike"
+              toggle
+              .pressed=${this.editor?.isActive('strike') ?? false}
+              @click=${() => this.editor?.chain().focus().toggleStrike().run()}
+              icon-only
+              size="small"
+              purpose="subtle"
+            >
+              <clippy-icon slot="iconStart">${unsafeSVG(StrikethroughIcon)}</clippy-icon>
+              ${msg('Strike')}
+            </clippy-button>
+            <div slot="content">
+              ${msg('Strike')}
+              <span class="clippy-toolbar__shortcut">(<kbd>${formatShortcut('Mod', 'Shift', 'S')}</kbd>)</span>
+            </div>
+          </clippy-toggletip>
         `,
       ],
       [
         'code',
         () => html`
-          <clippy-button
-            data-toolbar-item="code"
-            toggle
-            .pressed=${this.editor?.isActive('code') ?? false}
-            @click=${() => this.editor?.chain().focus().toggleCode().run()}
-            icon-only
-            size="small"
-            purpose="subtle"
-          >
-            <clippy-icon slot="iconStart">${unsafeSVG(CodeIcon)}</clippy-icon>
-            ${msg('Code')}
-          </clippy-button>
+          <clippy-toggletip>
+            <clippy-button
+              data-toolbar-item="code"
+              toggle
+              .pressed=${this.editor?.isActive('code') ?? false}
+              @click=${() => this.editor?.chain().focus().toggleCode().run()}
+              icon-only
+              size="small"
+              purpose="subtle"
+            >
+              <clippy-icon slot="iconStart">${unsafeSVG(CodeIcon)}</clippy-icon>
+              ${msg('Code')}
+            </clippy-button>
+            <div slot="content">
+              ${msg('Code')}
+              <span class="clippy-toolbar__shortcut">(<kbd>${formatShortcut('Mod', 'E')}</kbd>)</span>
+            </div>
+          </clippy-toggletip>
         `,
       ],
       [
         'highlight',
         () => html`
-          <clippy-button
-            data-toolbar-item="highlight"
-            toggle
-            .pressed=${this.editor?.isActive('highlight') ?? false}
-            @click=${() => this.editor?.chain().focus().toggleHighlight().run()}
-            icon-only
-            size="small"
-            purpose="subtle"
-          >
-            <clippy-icon slot="iconStart">${unsafeSVG(IconHighlight)}</clippy-icon>
-            ${msg('Highlight')}
-          </clippy-button>
+          <clippy-toggletip>
+            <clippy-button
+              data-toolbar-item="highlight"
+              toggle
+              .pressed=${this.editor?.isActive('highlight') ?? false}
+              @click=${() => this.editor?.chain().focus().toggleHighlight().run()}
+              icon-only
+              size="small"
+              purpose="subtle"
+            >
+              <clippy-icon slot="iconStart">${unsafeSVG(IconHighlight)}</clippy-icon>
+              ${msg('Highlight')}
+            </clippy-button>
+            <div slot="content">
+              ${msg('Highlight')}
+              <span class="clippy-toolbar__shortcut">(<kbd>${formatShortcut('Mod', 'Shift', 'H')}</kbd>)</span>
+            </div>
+          </clippy-toggletip>
         `,
       ],
       [
         'superscript',
         () => html`
-          <clippy-button
-            data-toolbar-item="superscript"
-            .pressed=${this.editor?.isActive('superscript') ?? false}
-            toggle
-            @click=${() => this.editor?.chain().focus().toggleSuperscript().run()}
-            icon-only
-            size="small"
-            purpose="subtle"
-          >
-            <clippy-icon slot="iconStart">${unsafeSVG(SuperscriptIcon)}</clippy-icon>
-            ${msg('Superscript')}
-          </clippy-button>
+          <clippy-toggletip>
+            <clippy-button
+              data-toolbar-item="superscript"
+              .pressed=${this.editor?.isActive('superscript') ?? false}
+              toggle
+              @click=${() => this.editor?.chain().focus().toggleSuperscript().run()}
+              icon-only
+              size="small"
+              purpose="subtle"
+            >
+              <clippy-icon slot="iconStart">${unsafeSVG(SuperscriptIcon)}</clippy-icon>
+              ${msg('Superscript')}
+            </clippy-button>
+            <div slot="content">
+              ${msg('Superscript')}
+              <span class="clippy-toolbar__shortcut">(<kbd>${formatShortcut('Mod', '.')}</kbd>)</span>
+            </div>
+          </clippy-toggletip>
         `,
       ],
       [
         'subscript',
         () => html`
-          <clippy-button
-            data-toolbar-item="subscript"
-            .pressed=${this.editor?.isActive('subscript') ?? false}
-            toggle
-            @click=${() => this.editor?.chain().focus().toggleSubscript().run()}
-            icon-only
-            size="small"
-            purpose="subtle"
-          >
-            <clippy-icon slot="iconStart">${unsafeSVG(SubscriptIcon)}</clippy-icon>
-            ${msg('Subscript')}
-          </clippy-button>
+          <clippy-toggletip>
+            <clippy-button
+              data-toolbar-item="subscript"
+              .pressed=${this.editor?.isActive('subscript') ?? false}
+              toggle
+              @click=${() => this.editor?.chain().focus().toggleSubscript().run()}
+              icon-only
+              size="small"
+              purpose="subtle"
+            >
+              <clippy-icon slot="iconStart">${unsafeSVG(SubscriptIcon)}</clippy-icon>
+              ${msg('Subscript')}
+            </clippy-button>
+            <div slot="content">
+              ${msg('Subscript')}
+              <span class="clippy-toolbar__shortcut">(<kbd>${formatShortcut('Mod', ',')}</kbd>)</span>
+            </div>
+          </clippy-toggletip>
         `,
       ],
       [
         'undo',
         () => html`
-          <clippy-button
-            data-toolbar-item="undo"
-            ?disabled=${!((!this.editor?.isDestroyed && this.editor?.can().undo()) ?? false)}
-            @click=${() => this.editor?.commands.undo()}
-            icon-only
-            size="small"
-            purpose="subtle"
-          >
-            <clippy-icon slot="iconStart">${unsafeSVG(ArrowBackUpIcon)}</clippy-icon>
-            ${msg('Undo')}
-          </clippy-button>
+          <clippy-toggletip>
+            <clippy-button
+              data-toolbar-item="undo"
+              ?disabled=${!((!this.editor?.isDestroyed && this.editor?.can().undo()) ?? false)}
+              @click=${() => this.editor?.commands.undo()}
+              icon-only
+              size="small"
+              purpose="subtle"
+            >
+              <clippy-icon slot="iconStart">${unsafeSVG(ArrowBackUpIcon)}</clippy-icon>
+              ${msg('Undo')}
+            </clippy-button>
+            <div slot="content">
+              ${msg('Undo')}
+              <span class="clippy-toolbar__shortcut">(<kbd>${formatShortcut('Mod', 'Z')}</kbd>)</span>
+            </div>
+          </clippy-toggletip>
         `,
       ],
       [
         'redo',
         () => html`
-          <clippy-button
-            data-toolbar-item="redo"
-            ?disabled=${!((!this.editor?.isDestroyed && this.editor?.can().redo()) ?? false)}
-            @click=${() => this.editor?.commands.redo()}
-            icon-only
-            size="small"
-            purpose="subtle"
-          >
-            <clippy-icon slot="iconStart">${unsafeSVG(ArrowForwardUpIcon)}</clippy-icon>
-            ${msg('Redo')}
-          </clippy-button>
+          <clippy-toggletip>
+            <clippy-button
+              data-toolbar-item="redo"
+              ?disabled=${!((!this.editor?.isDestroyed && this.editor?.can().redo()) ?? false)}
+              @click=${() => this.editor?.commands.redo()}
+              icon-only
+              size="small"
+              purpose="subtle"
+            >
+              <clippy-icon slot="iconStart">${unsafeSVG(ArrowForwardUpIcon)}</clippy-icon>
+              ${msg('Redo')}
+            </clippy-button>
+            <div slot="content">
+              ${msg('Redo')}
+              <span class="clippy-toolbar__shortcut">(<kbd>${formatShortcut('Mod', 'Shift', 'Z')}</kbd>)</span>
+            </div>
+          </clippy-toggletip>
         `,
       ],
       [
         'ordered-list',
         () => html`
-          <clippy-button
-            data-toolbar-item="ordered-list"
-            toggle
-            .pressed=${this.editor?.isActive('orderedList') ?? false}
-            @click=${() => {
-              this.editor?.chain().focus().toggleOrderedList().run();
-            }}
-            icon-only
-            size="small"
-            purpose="subtle"
-          >
-            <clippy-icon slot="iconStart">${unsafeSVG(OrderedListIcon)}</clippy-icon>
-            ${msg('Numbered list')}
-          </clippy-button>
+          <clippy-toggletip>
+            <clippy-button
+              data-toolbar-item="ordered-list"
+              toggle
+              .pressed=${this.editor?.isActive('orderedList') ?? false}
+              @click=${() => {
+                this.editor?.chain().focus().toggleOrderedList().run();
+              }}
+              icon-only
+              size="small"
+              purpose="subtle"
+            >
+              <clippy-icon slot="iconStart">${unsafeSVG(OrderedListIcon)}</clippy-icon>
+              ${msg('Numbered list')}
+            </clippy-button>
+            <div slot="content">
+              ${msg('Numbered list')}
+              <span class="clippy-toolbar__shortcut">(<kbd>${formatShortcut('Mod', 'Shift', '7')}</kbd>)</span>
+            </div>
+          </clippy-toggletip>
         `,
       ],
       [
         'bullet-list',
         () => html`
-          <clippy-button
-            data-toolbar-item="bullet-list"
-            toggle
-            .pressed=${this.editor?.isActive('bulletList') ?? false}
-            @click=${() => this.editor?.chain().focus().toggleBulletList().run()}
-            icon-only
-            size="small"
-            purpose="subtle"
-          >
-            <clippy-icon slot="iconStart">${unsafeSVG(BulletListIcon)}</clippy-icon>
-            ${msg('Unordered list')}
-          </clippy-button>
+          <clippy-toggletip>
+            <clippy-button
+              data-toolbar-item="bullet-list"
+              toggle
+              .pressed=${this.editor?.isActive('bulletList') ?? false}
+              @click=${() => this.editor?.chain().focus().toggleBulletList().run()}
+              icon-only
+              size="small"
+              purpose="subtle"
+            >
+              <clippy-icon slot="iconStart">${unsafeSVG(BulletListIcon)}</clippy-icon>
+              ${msg('Unordered list')}
+            </clippy-button>
+            <div slot="content">
+              ${msg('Unordered list')}
+              <span class="clippy-toolbar__shortcut">(<kbd>${formatShortcut('Mod', 'Shift', '8')}</kbd>)</span>
+            </div>
+          </clippy-toggletip>
         `,
       ],
       [
         'definition-list',
         () => html`
-          <clippy-button
-            data-toolbar-item="definition-list"
-            toggle
-            .pressed=${this.editor?.isActive('definitionList') ?? false}
-            @click=${() => this.editor?.chain().focus().insertDefinitionList().run()}
-            icon-only
-            size="small"
-            purpose="subtle"
-          >
-            <clippy-icon slot="iconStart">${unsafeSVG(ListDetailsIcon)}</clippy-icon>
-            ${msg('Definition list')}
-          </clippy-button>
+          <clippy-toggletip>
+            <clippy-button
+              data-toolbar-item="definition-list"
+              toggle
+              .pressed=${this.editor?.isActive('definitionList') ?? false}
+              @click=${() => this.editor?.chain().focus().insertDefinitionList().run()}
+              icon-only
+              size="small"
+              purpose="subtle"
+            >
+              <clippy-icon slot="iconStart">${unsafeSVG(ListDetailsIcon)}</clippy-icon>
+              ${msg('Definition list')}
+            </clippy-button>
+            <span slot="content">${msg('Definition list')}</span>
+          </clippy-toggletip>
         `,
       ],
       [
         'insert-table',
         () => html`
-          <clippy-button
-            data-toolbar-item="insert-table"
-            @click=${() => this.editor?.chain().focus().insertTable({ cols: 3, rows: 2, withHeaderRow: true }).run()}
-            icon-only
-            size="small"
-            purpose="subtle"
-          >
-            <clippy-icon slot="iconStart">${unsafeSVG(TableIcon)}</clippy-icon>
-            ${msg('Insert table')}
-          </clippy-button>
+          <clippy-toggletip>
+            <clippy-button
+              data-toolbar-item="insert-table"
+              @click=${() => this.editor?.chain().focus().insertTable({ cols: 3, rows: 2, withHeaderRow: true }).run()}
+              icon-only
+              size="small"
+              purpose="subtle"
+            >
+              <clippy-icon slot="iconStart">${unsafeSVG(TableIcon)}</clippy-icon>
+              ${msg('Insert table')}
+            </clippy-button>
+            <span slot="content">${msg('Insert table')}</span>
+          </clippy-toggletip>
         `,
       ],
       [
@@ -405,72 +490,82 @@ export class Toolbar extends LitElement {
       [
         'horizontal-rule',
         () => html`
-          <clippy-button
-            data-toolbar-item="horizontal-rule"
-            @click=${() => this.editor?.chain().focus().setHorizontalRule().run()}
-            icon-only
-            size="small"
-            purpose="subtle"
-          >
-            <clippy-icon slot="iconStart">${unsafeSVG(SeparatorIcon)}</clippy-icon>
-            ${msg('Horizontal rule')}
-          </clippy-button>
+          <clippy-toggletip>
+            <clippy-button
+              data-toolbar-item="horizontal-rule"
+              @click=${() => this.editor?.chain().focus().setHorizontalRule().run()}
+              icon-only
+              size="small"
+              purpose="subtle"
+            >
+              <clippy-icon slot="iconStart">${unsafeSVG(SeparatorIcon)}</clippy-icon>
+              ${msg('Horizontal rule')}
+            </clippy-button>
+            <span slot="content">${msg('Horizontal rule')}</span>
+          </clippy-toggletip>
         `,
       ],
       [
         'text-direction-ltr',
         () => html`
-          <clippy-button
-            data-toolbar-item="text-direction-ltr"
-            toggle
-            .pressed=${
-              this.editor?.isActive(this.editor?.state.selection.$anchor.node().type.name, { dir: 'ltr' }) ?? false
-            }
-            @click=${() => this.#toggleTextDirection('rtl')}
-            icon-only
-            size="small"
-            purpose="subtle"
-            ?hidden=${!this.#isOddTextDirection()}
-          >
-            <clippy-icon slot="iconStart">${unsafeSVG(IconTextDirectionLtr)}</clippy-icon>
-            ${msg('Left to right')}
-          </clippy-button>
+          <clippy-toggletip ?hidden=${!this.#isOddTextDirection()}>
+            <clippy-button
+              data-toolbar-item="text-direction-ltr"
+              toggle
+              .pressed=${
+                this.editor?.isActive(this.editor?.state.selection.$anchor.node().type.name, { dir: 'ltr' }) ?? false
+              }
+              @click=${() => this.#toggleTextDirection('rtl')}
+              icon-only
+              size="small"
+              purpose="subtle"
+            >
+              <clippy-icon slot="iconStart">${unsafeSVG(IconTextDirectionLtr)}</clippy-icon>
+              ${msg('Left to right')}
+            </clippy-button>
+            <span slot="content">${msg('Left to right')}</span>
+          </clippy-toggletip>
         `,
       ],
       [
         'text-direction-rtl',
         () => html`
-          <clippy-button
-            data-toolbar-item="text-direction-rtl"
-            toggle
-            .pressed=${
-              this.editor?.isActive(this.editor?.state.selection.$anchor.node().type.name, { dir: 'rtl' }) ?? false
-            }
-            @click=${() => this.#toggleTextDirection('rtl')}
-            icon-only
-            size="small"
-            purpose="subtle"
-            ?hidden=${!this.#isOddTextDirection()}
-          >
-            <clippy-icon slot="iconStart">${unsafeSVG(IconTextDirectionRtl)}</clippy-icon>
-            ${msg('Right to left')}
-          </clippy-button>
+          <clippy-toggletip ?hidden=${!this.#isOddTextDirection()}>
+            <clippy-button
+              data-toolbar-item="text-direction-rtl"
+              toggle
+              .pressed=${
+                this.editor?.isActive(this.editor?.state.selection.$anchor.node().type.name, { dir: 'rtl' }) ?? false
+              }
+              @click=${() => this.#toggleTextDirection('rtl')}
+              icon-only
+              size="small"
+              purpose="subtle"
+            >
+              <clippy-icon slot="iconStart">${unsafeSVG(IconTextDirectionRtl)}</clippy-icon>
+              ${msg('Right to left')}
+            </clippy-button>
+            <span slot="content">${msg('Right to left')}</span>
+          </clippy-toggletip>
         `,
       ],
       [
         'keyboard-shortcuts',
         () => html`
-          <clippy-button
-            data-toolbar-item="keyboard-shortcuts"
-            .pressed=${this.#dialogRef.value?.open ?? false}
-            @click=${this.#toggleOpenShortcuts}
-            icon-only
-            size="small"
-            purpose="subtle"
-          >
-            <clippy-icon slot="iconStart">${unsafeSVG(KeyboardIcon)}</clippy-icon>
-            ${msg('Keyboard shortcuts')}
-          </clippy-button>
+          <clippy-toggletip>
+            <clippy-button
+              data-toolbar-item="keyboard-shortcuts"
+              .pressed=${this.#dialogRef.value?.open ?? false}
+              @click=${this.#toggleOpenShortcuts}
+              icon-only
+              size="small"
+              purpose="subtle"
+            >
+              <clippy-icon slot="iconStart">${unsafeSVG(KeyboardIcon)}</clippy-icon>
+              ${msg('Keyboard shortcuts')}
+            </clippy-button>
+            <span slot="content">${msg('Keyboard shortcuts')}</span>
+          </clippy-toggletip>
         `,
       ],
     ]);
