@@ -4,7 +4,7 @@ export default css`
   .clippy-shortcuts__dialog {
     background-color: var(--basis-color-default-bg-document);
     border: 1px solid var(--basis-color-action-1-color-active);
-    color: var(--basis-color-text);
+    color: var(--basis-color-default-color-document);
     padding-block: var(--basis-space-block-xl);
     padding-inline: var(--basis-space-inline-xl);
     box-sizing: border-box;
