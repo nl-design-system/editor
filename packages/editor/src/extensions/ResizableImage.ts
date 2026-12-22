@@ -3,7 +3,30 @@ import Image from '@tiptap/extension-image';
 
 const toPixels = (size: unknown) => (size ? `${size}px` : '');
 
+export const imageAlignments = ['start', 'center', 'end'] as const;
+
+export type ImageAlignment = (typeof imageAlignments)[number];
+
+const isImageAlignment = (value: unknown): value is ImageAlignment => imageAlignments.includes(value as ImageAlignment);
+
 export const ResizableImage = Image.extend({
+  addAttributes() {
+    return {
+      ...this.parent?.(),
+      alignment: {
+        default: null,
+        parseHTML: (element) => {
+          const alignment = element.dataset['alignment'];
+          return isImageAlignment(alignment) ? alignment : null;
+        },
+        renderHTML: (attributes) => {
+          const { alignment } = attributes;
+          return isImageAlignment(alignment) ? { 'data-alignment': alignment } : {};
+        },
+      },
+    };
+  },
+
   addNodeView() {
     const createNodeView = this.parent?.();
     if (!createNodeView) return null;

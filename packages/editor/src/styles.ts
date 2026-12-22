@@ -47,6 +47,29 @@ export default css`
     outline: none;
   }
 
+  img[data-alignment='center'] {
+    display: block;
+    margin-inline: auto;
+  }
+
+  img[data-alignment='end'] {
+    display: block;
+    margin-inline-start: auto;
+  }
+
+  [data-resize-container]:has(img[data-alignment='center'], img[data-alignment='end']) {
+    display: flex !important;
+    inline-size: fit-content;
+  }
+
+  [data-resize-container]:has(img[data-alignment='center']) {
+    margin-inline: auto;
+  }
+
+  [data-resize-container]:has(img[data-alignment='end']) {
+    margin-inline-start: auto;
+  }
+
   [data-resizer] {
     background-color: transparent;
   }
