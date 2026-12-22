@@ -3,6 +3,7 @@ import type { Editor } from '@tiptap/core';
 import { createTestEditor } from '@test/createTestEditor';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
+import { CustomEvents } from '@/events';
 import { initializeLocale } from '@/localization';
 import baseStyles from '@/styles';
 import type { ImageBubbleMenu } from './index';
@@ -15,6 +16,7 @@ describe('<clippy-bubble-menu>', () => {
   let editor: Editor;
 
   const toolbar = () => page.getByRole('toolbar', { name: 'Opties voor uitlijning van afbeelding' });
+  const focusedLabel = () => document.querySelector(tag)!.shadowRoot?.activeElement?.textContent?.trim();
   const imagePosition = () => {
     let position = -1;
     editor.state.doc.descendants((node, pos) => {
@@ -100,6 +102,40 @@ describe('<clippy-bubble-menu>', () => {
     expect(editor.getHTML()).toContain('data-alignment="float-end"');
     expect(textBox().right).toBeLessThanOrEqual(imageBox().left);
     expect(textBox().top).toBeLessThan(imageBox().bottom);
+  });
+
+  describe('keyboard', () => {
+    beforeEach(() => {
+      globalThis.dispatchEvent(new CustomEvent(CustomEvents.FOCUS_BUBBLE_MENU));
+    });
+
+    it('moves focus between the buttons with the arrow keys, wrapping at the ends', async () => {
+      expect(focusedLabel()).toBe('Links uitlijnen');
+
+      await user.keyboard('{ArrowRight}');
+      expect(focusedLabel()).toBe('Centreren');
+
+      await user.keyboard('{ArrowLeft}{ArrowLeft}');
+      expect(focusedLabel()).toBe('Afbeelding bewerken');
+
+      await user.keyboard('{ArrowDown}');
+      expect(focusedLabel()).toBe('Links uitlijnen');
+    });
+
+    it('moves focus to the first and last button with Home and End', async () => {
+      await user.keyboard('{End}');
+      expect(focusedLabel()).toBe('Afbeelding bewerken');
+
+      await user.keyboard('{Home}');
+      expect(focusedLabel()).toBe('Links uitlijnen');
+    });
+
+    it('returns focus to the selected image on Escape', async () => {
+      await user.keyboard('{Escape}');
+
+      expect(editor.isFocused).toBe(true);
+      expect(editor.isActive('image')).toBe(true);
+    });
   });
 });
 

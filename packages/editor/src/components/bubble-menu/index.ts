@@ -1,3 +1,4 @@
+import type { ClippyButton } from '@nl-design-system-community/clippy-components/clippy-button';
 import type { Editor } from '@tiptap/core';
 import { localized, msg } from '@lit/localize';
 import { safeCustomElement } from '@nl-design-system-community/clippy-components/lib/decorators';
@@ -65,6 +66,31 @@ export class ImageBubbleMenu extends LitElement {
     return labels[alignment];
   }
 
+  readonly #onKeydown = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      this.editor?.commands.focus();
+      return;
+    }
+
+    const buttons = [...(this.shadowRoot?.querySelectorAll('clippy-button') ?? [])];
+    const current = buttons.indexOf(this.shadowRoot?.activeElement as ClippyButton);
+    const last = buttons.length - 1;
+    const targets: Record<string, number> = {
+      ArrowDown: current === last ? 0 : current + 1,
+      ArrowLeft: current === 0 ? last : current - 1,
+      ArrowRight: current === last ? 0 : current + 1,
+      ArrowUp: current === 0 ? last : current - 1,
+      End: last,
+      Home: 0,
+    };
+    const target = targets[event.key];
+    if (current === -1 || target === undefined) return;
+
+    event.preventDefault();
+    buttons[target].buttonElement.focus();
+  };
+
   #setAlignment(alignment: ImageAlignment): void {
     if (!this.editor) return;
 
@@ -105,7 +131,7 @@ export class ImageBubbleMenu extends LitElement {
     const activeAlignment: ImageAlignment = attrs['alignment'] ?? 'start';
 
     return html`
-      <div class="bubble-menu" role="toolbar" aria-label=${msg('Image alignment options')}>
+      <div class="bubble-menu" role="toolbar" aria-label=${msg('Image alignment options')} @keydown=${this.#onKeydown}>
         ${imageAlignments.map(
           (alignment, index) => html`
             <clippy-button
