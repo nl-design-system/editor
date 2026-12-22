@@ -110,7 +110,7 @@ describe('<clippy-sidebar>', () => {
   it('is Docked while the page keeps room beside it', async () => {
     const drawer = await openDrawer();
 
-    expect(drawer.covering).toBe(false);
+    expect(drawer.mode).toBe('docked');
   });
 
   it('covers the full width of the page instead of narrowing it while the page would get too narrow, as at 400% zoom', async () => {
@@ -118,8 +118,8 @@ describe('<clippy-sidebar>', () => {
     try {
       const drawer = await openDrawer();
 
-      await expect.poll(() => drawer.covering).toBe(true);
-      expect(drawer.shadowRoot!.querySelector('dialog')!.getBoundingClientRect().width).toBeGreaterThanOrEqual(
+      await expect.poll(() => drawer.mode).toBe('modal');
+      expect(dialogOf(drawer).getBoundingClientRect().width).toBeGreaterThanOrEqual(
         document.documentElement.clientWidth,
       );
       expect(document.documentElement.style.marginInlineEnd).toBe('');
@@ -131,25 +131,25 @@ describe('<clippy-sidebar>', () => {
   it('is Docked again once the screen gets wide enough, as when zooming out', async () => {
     await page.viewport(600, 800);
     const drawer = await openDrawer();
-    await expect.poll(() => drawer.covering).toBe(true);
+    await expect.poll(() => drawer.mode).toBe('modal');
 
     await page.viewport(1024, 1280);
 
-    await expect.poll(() => drawer.covering).toBe(false);
+    await expect.poll(() => drawer.mode).toBe('docked');
     const { width } = drawer.getBoundingClientRect();
     expect(document.documentElement.style.marginInlineEnd).toBe(`${width}px`);
   });
 
-  it('stops covering once it closes', async () => {
+  it('is no longer modal once it closes', async () => {
     await page.viewport(600, 800);
     try {
       const drawer = await openDrawer();
-      await expect.poll(() => drawer.covering).toBe(true);
+      await expect.poll(() => drawer.mode).toBe('modal');
 
       drawer.open = false;
       await drawer.updateComplete;
 
-      expect(drawer.covering).toBe(false);
+      expect(drawer.mode).toBe('docked');
     } finally {
       await page.viewport(1024, 1280);
     }
@@ -158,7 +158,7 @@ describe('<clippy-sidebar>', () => {
   describe('beside a button on the page', () => {
     let pageButton: HTMLButtonElement;
 
-    const openCoveringDrawer = async () => {
+    const openModalDrawer = async () => {
       await page.viewport(600, 800);
       const drawer = await openDrawer();
       await expect.poll(() => isModal(drawer)).toBe(true);
@@ -182,15 +182,15 @@ describe('<clippy-sidebar>', () => {
       expect(isModal(drawer)).toBe(false);
     });
 
-    it('keeps the page out of reach while it is Covering', async () => {
-      await openCoveringDrawer();
+    it('keeps the page out of reach while it is modal', async () => {
+      await openModalDrawer();
 
       pageButton.focus();
 
       expect(document.activeElement).not.toBe(pageButton);
     });
 
-    it('keeps focus where it is when it starts Covering, as when zooming in', async () => {
+    it('keeps focus where it is when it becomes modal, as when zooming in', async () => {
       const drawer = await openDrawer();
       const closeButton = drawer.shadowRoot!.querySelector('clippy-button')!;
       closeButton.shadowRoot!.querySelector('button')!.focus();
@@ -201,16 +201,16 @@ describe('<clippy-sidebar>', () => {
       expect(closeButton.shadowRoot!.activeElement).toBe(closeButton.shadowRoot!.querySelector('button'));
     });
 
-    it('stays modal when it moves while it is Covering', async () => {
-      const drawer = await openCoveringDrawer();
+    it('stays modal when it moves', async () => {
+      const drawer = await openModalDrawer();
 
       document.body.prepend(drawer);
 
       await expect.poll(() => isModal(drawer)).toBe(true);
     });
 
-    it('leaves the page reachable as soon as it closes while it is Covering', async () => {
-      const drawer = await openCoveringDrawer();
+    it('leaves the page reachable as soon as it closes while it is modal', async () => {
+      const drawer = await openModalDrawer();
 
       drawer.open = false;
       pageButton.focus();

@@ -261,14 +261,14 @@ export class ClippyHub {
     const node = this.#violationsMap?.get(range)?.element ?? range.commonAncestorContainer;
     const element = node instanceof HTMLElement ? node : node.parentElement;
     if (!element) return;
-    this.#leaveCoveringDrawer(event);
+    this.#leaveModalDrawer(event);
     this.#focusContent(element);
   };
 
-  /** Closes a Covering drawer that `event` comes from, so the content it points at is not hidden behind it. */
-  #leaveCoveringDrawer(event: Event): void {
+  /** Closes a modal drawer that `event` comes from, so the content it points at is not hidden behind it. */
+  #leaveModalDrawer(event: Event): void {
     const { drawer } = this;
-    if (drawer?.covering && event.composedPath().includes(drawer)) {
+    if (drawer?.mode === 'modal' && event.composedPath().includes(drawer)) {
       drawer.open = false;
     }
   }

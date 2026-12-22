@@ -37,7 +37,7 @@ export default css`
     }
   }
 
-  /* In the top layer, a Covering drawer takes the place of its host instead of the centred box of a dialog. */
+  /* In the top layer, a modal drawer takes the place of its host instead of the centred box of a dialog. */
   .clippy-drawer:modal {
     position: fixed;
     inset-block-start: var(--clippy-drawer-offset-block-start, 0);
