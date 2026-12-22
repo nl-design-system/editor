@@ -69,6 +69,7 @@
 's67104c1ba3a78a63': `Alle validatiemeldingen tonen`,
 's68e8ffcd9c69ab5e': str`Tip '${0}' openen`,
 's6be0f6b61f69de1c': `Richtlijnen voor koppen`,
+'s6da0239cc02de2fd': str`Afbeelding geselecteerd. Druk op ${0} voor de afbeeldingsopties.`,
 's6e25e81e2a70abab': `Ga naar link in de tekstbewerker`,
 's7417792bbe720149': `Opnieuw`,
 's77958f74fde3c368': `Definitielijst`,

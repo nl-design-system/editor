@@ -104,6 +104,31 @@ describe('<clippy-bubble-menu>', () => {
     expect(textBox().top).toBeLessThan(imageBox().bottom);
   });
 
+  describe('shortcut', () => {
+    const liveRegion = () => document.querySelector(tag)!.shadowRoot!.querySelector('[aria-live="polite"]')!;
+
+    it('announces the shortcut to the image options when an image is selected', () => {
+      expect(liveRegion().textContent?.trim()).toMatch(
+        /^Afbeelding geselecteerd\. Druk op (Control|Command) \+ F9 voor de afbeeldingsopties\.$/,
+      );
+    });
+
+    it('keeps the live region in place and empties it when the image is deselected', async () => {
+      const region = liveRegion();
+      editor.commands.setTextSelection(1);
+
+      await expect.element(toolbar()).not.toBeInTheDocument();
+      expect(liveRegion()).toBe(region);
+      expect(region.textContent?.trim()).toBe('');
+    });
+
+    it('exposes the shortcut on the toolbar', async () => {
+      await expect
+        .element(toolbar())
+        .toHaveAttribute('aria-keyshortcuts', expect.stringMatching(/^(Control|Meta)\+F9$/));
+    });
+  });
+
   describe('keyboard', () => {
     beforeEach(() => {
       globalThis.dispatchEvent(new CustomEvent(CustomEvents.FOCUS_BUBBLE_MENU));

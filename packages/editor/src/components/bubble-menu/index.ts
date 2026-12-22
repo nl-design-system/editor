@@ -1,7 +1,8 @@
 import type { ClippyButton } from '@nl-design-system-community/clippy-components/clippy-button';
 import type { Editor } from '@tiptap/core';
-import { localized, msg } from '@lit/localize';
+import { localized, msg, str } from '@lit/localize';
 import { safeCustomElement } from '@nl-design-system-community/clippy-components/lib/decorators';
+import srOnly from '@nl-design-system-community/clippy-components/lib/sr-only';
 import AlignCenterIcon from '@tabler/icons/outline/align-center.svg?raw';
 import AlignLeftIcon from '@tabler/icons/outline/align-left.svg?raw';
 import AlignRightIcon from '@tabler/icons/outline/align-right.svg?raw';
@@ -16,6 +17,7 @@ import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { editor } from '@/decorators/TipTapDecorator';
 import { CustomEvents } from '@/events';
 import { type ImageAlignment, imageAlignments } from '@/extensions/ResizableImage';
+import { isMacOS } from '@/utils/isMacOS';
 import '@nl-design-system-community/clippy-components/clippy-button';
 import '@nl-design-system-community/clippy-components/clippy-icon';
 import bubbleMenuStyles from './styles';
@@ -39,7 +41,7 @@ export class ImageBubbleMenu extends LitElement {
   @state()
   visible = false;
 
-  static override readonly styles = [bubbleMenuStyles];
+  static override readonly styles = [bubbleMenuStyles, srOnly];
 
   readonly #focusFirstElement = () => {
     const { value } = this.#focusNode;
@@ -120,18 +122,18 @@ export class ImageBubbleMenu extends LitElement {
     );
   };
 
-  override render() {
-    if (!this.editor) return nothing;
-
-    const attrs = this.editor.getAttributes('image');
-    const isImageSelected = this.editor.isActive('image');
-
-    if (!isImageSelected || !attrs) return nothing;
-
+  #renderToolbar() {
+    const attrs = this.editor!.getAttributes('image');
     const activeAlignment: ImageAlignment = attrs['alignment'] ?? 'start';
 
     return html`
-      <div class="bubble-menu" role="toolbar" aria-label=${msg('Image alignment options')} @keydown=${this.#onKeydown}>
+      <div
+        class="bubble-menu"
+        role="toolbar"
+        aria-label=${msg('Image alignment options')}
+        aria-keyshortcuts=${isMacOS() ? 'Meta+F9' : 'Control+F9'}
+        @keydown=${this.#onKeydown}
+      >
         ${imageAlignments.map(
           (alignment, index) => html`
             <clippy-button
@@ -153,6 +155,20 @@ export class ImageBubbleMenu extends LitElement {
           ${msg('Edit image')}
         </clippy-button>
       </div>
+    `;
+  }
+
+  override render() {
+    if (!this.editor) return nothing;
+
+    const isImageSelected = this.editor.isActive('image');
+    const shortcut = isMacOS() ? 'Command + F9' : 'Control + F9';
+
+    return html`
+      <div class="sr-only" aria-live="polite">
+        ${isImageSelected ? msg(str`Image selected. Press ${shortcut} for the image options.`) : nothing}
+      </div>
+      ${isImageSelected ? this.#renderToolbar() : nothing}
     `;
   }
 }
