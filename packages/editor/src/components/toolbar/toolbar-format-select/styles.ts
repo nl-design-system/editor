@@ -3,6 +3,7 @@ import { css } from 'lit';
 export default css`
   clippy-combobox {
     --utrecht-pointer-target-min-size: var(--clippy-button-small-min-block-size);
+    --basis-pointer-target-min-block-size: var(--clippy-button-small-min-block-size);
     --utrecht-textbox-padding-block-end: var(--basis-space-none);
     --utrecht-textbox-padding-block-start: var(--basis-space-none);
     --utrecht-textbox-background-color: transparent;
