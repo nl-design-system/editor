@@ -9,7 +9,6 @@ import ListIcon from '@tabler/icons/outline/list.svg?raw';
 import { html, LitElement, unsafeCSS } from 'lit';
 import '@nl-design-system-community/clippy-components/clippy-button';
 import { property, state } from 'lit/decorators.js';
-import { ifDefined } from 'lit/directives/if-defined.js';
 import { map } from 'lit/directives/map.js';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import type { ViolationsMap } from '@/types/validation';
@@ -112,7 +111,6 @@ export class ValidationFilters extends LitElement {
             <clippy-button
               class="clippy-validation-filters__filter clippy-validation-filters__filter--${key}"
               purpose="secondary"
-              hint=${ifDefined(key === validationSeverity.ERROR ? 'negative' : undefined)}
               size="small"
               toggle
               ?pressed=${isActive}
