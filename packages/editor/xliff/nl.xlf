@@ -534,6 +534,18 @@
         <source>Image selected. Press <x id="0" equiv-text="${shortcut}"/> for the image options.</source>
         <target>Afbeelding geselecteerd. Druk op <x id="0" equiv-text="${shortcut}"/> voor de afbeeldingsopties.</target>
       </trans-unit>
+      <trans-unit id="s3a137600ab6b66f6">
+        <source>Text wrapping</source>
+        <target>Tekstomloop</target>
+      </trans-unit>
+      <trans-unit id="sf0a15fe5de5a118f">
+        <source>Break text</source>
+        <target>Tekst onderbreken</target>
+      </trans-unit>
+      <trans-unit id="sdf9bc5d9b7f3e3de">
+        <source>Alignment</source>
+        <target>Uitlijning</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

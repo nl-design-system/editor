@@ -1,6 +1,8 @@
 import './index';
+import type { ClippyButton } from '@nl-design-system-community/clippy-components/clippy-button';
 import type { Editor } from '@tiptap/core';
 import { createTestEditor } from '@test/createTestEditor';
+import { waitFor } from '@testing-library/dom';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { CustomEvents } from '@/events';
@@ -16,6 +18,14 @@ describe('<clippy-bubble-menu>', () => {
   let editor: Editor;
 
   const toolbar = () => page.getByRole('toolbar', { name: 'Opties voor uitlijning van afbeelding' });
+  const expectPressed = async (pressed: string[]) => {
+    const buttons = [
+      ...document.querySelector(tag)!.shadowRoot!.querySelectorAll<ClippyButton>('[role="group"] clippy-button'),
+    ];
+    await waitFor(() =>
+      expect(buttons.filter((button) => button.pressed).map((button) => button.textContent?.trim())).toEqual(pressed),
+    );
+  };
   const focusedLabel = () => document.querySelector(tag)!.shadowRoot?.activeElement?.textContent?.trim();
   const imagePosition = () => {
     let position = -1;
@@ -45,24 +55,72 @@ describe('<clippy-bubble-menu>', () => {
     document.body.innerHTML = '';
   });
 
-  it('marks left alignment as pressed when the image has no alignment', async () => {
-    await expect
-      .element(toolbar().getByRole('button', { name: 'Links uitlijnen' }))
-      .toHaveAttribute('aria-pressed', 'true');
-    await expect.element(toolbar().getByRole('button', { name: 'Centreren' })).toHaveAttribute('aria-pressed', 'false');
-    await expect
-      .element(toolbar().getByRole('button', { name: 'Rechts uitlijnen' }))
-      .toHaveAttribute('aria-pressed', 'false');
+  it('groups the options into text wrapping and alignment', async () => {
+    const names = (group: string) =>
+      [
+        ...document
+          .querySelector(tag)!
+          .shadowRoot!.querySelectorAll(`[role="group"][aria-label="${group}"] clippy-button`),
+      ].map((button) => button.textContent?.trim());
+
+    await expect.element(toolbar().getByRole('group', { name: 'Tekstomloop' })).toBeInTheDocument();
+    expect(names('Tekstomloop')).toEqual([
+      'Tekst onderbreken',
+      'Tekst laten omlopen, afbeelding links',
+      'Tekst laten omlopen, afbeelding rechts',
+    ]);
+    expect(names('Uitlijning')).toEqual(['Links uitlijnen', 'Centreren', 'Rechts uitlijnen']);
   });
 
-  it('stores the chosen alignment on the image', async () => {
+  it('marks break text and left alignment as pressed when the image has no alignment', async () => {
+    await expectPressed(['Tekst onderbreken', 'Links uitlijnen']);
+  });
+
+  it('stores the chosen alignment on the image and keeps break text pressed', async () => {
     await user.click(toolbar().getByRole('button', { name: 'Centreren' }));
 
     expect(editor.getHTML()).toContain('data-alignment="center"');
-    await expect.element(toolbar().getByRole('button', { name: 'Centreren' })).toHaveAttribute('aria-pressed', 'true');
-    await expect
-      .element(toolbar().getByRole('button', { name: 'Links uitlijnen' }))
-      .toHaveAttribute('aria-pressed', 'false');
+    await expectPressed(['Tekst onderbreken', 'Centreren']);
+  });
+
+  it('presses only the wrap button while the text wraps around the image', async () => {
+    await user.click(toolbar().getByRole('button', { name: 'Tekst laten omlopen, afbeelding links' }));
+
+    await expectPressed(['Tekst laten omlopen, afbeelding links']);
+  });
+
+  it('disables the alignment buttons while the text wraps around the image', async () => {
+    const alignmentButton = (name: string) =>
+      toolbar().getByRole('group', { name: 'Uitlijning' }).getByRole('button', { name });
+
+    await expect.element(alignmentButton('Centreren')).not.toHaveAttribute('aria-disabled');
+
+    await user.click(toolbar().getByRole('button', { name: 'Tekst laten omlopen, afbeelding links' }));
+    for (const name of ['Links uitlijnen', 'Centreren', 'Rechts uitlijnen']) {
+      await expect.element(alignmentButton(name)).toHaveAttribute('aria-disabled', 'true');
+    }
+
+    (alignmentButton('Centreren').element() as HTMLElement).click();
+    expect(editor.getHTML()).toContain('data-alignment="float-start"');
+
+    await user.click(toolbar().getByRole('button', { name: 'Tekst onderbreken' }));
+    await expect.element(alignmentButton('Centreren')).not.toHaveAttribute('aria-disabled');
+  });
+
+  it('breaks the text with left alignment when the text wrapped around the image', async () => {
+    await user.click(toolbar().getByRole('button', { name: 'Tekst laten omlopen, afbeelding rechts' }));
+    await user.click(toolbar().getByRole('button', { name: 'Tekst onderbreken' }));
+
+    expect(editor.getHTML()).not.toContain('data-alignment');
+    await expectPressed(['Tekst onderbreken', 'Links uitlijnen']);
+  });
+
+  it('keeps the alignment when break text is chosen again', async () => {
+    await user.click(toolbar().getByRole('button', { name: 'Rechts uitlijnen' }));
+    await user.click(toolbar().getByRole('button', { name: 'Tekst onderbreken' }));
+
+    expect(editor.getHTML()).toContain('data-alignment="end"');
+    await expectPressed(['Tekst onderbreken', 'Rechts uitlijnen']);
   });
 
   it('keeps the image class when the alignment changes', async () => {
@@ -129,30 +187,61 @@ describe('<clippy-bubble-menu>', () => {
     });
   });
 
-  describe('keyboard', () => {
+  describe.each([
+    { name: 'with focusgroup', focusgroup: true },
+    { name: 'without focusgroup', focusgroup: false },
+  ])('keyboard, $name', ({ focusgroup }) => {
+    const focusGroup = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'focusGroup');
+
     beforeEach(() => {
+      if (!focusgroup) Reflect.deleteProperty(HTMLElement.prototype, 'focusGroup');
       globalThis.dispatchEvent(new CustomEvent(CustomEvents.FOCUS_BUBBLE_MENU));
     });
 
-    it('moves focus between the buttons with the arrow keys, wrapping at the ends', async () => {
-      expect(focusedLabel()).toBe('Links uitlijnen');
-
-      await user.keyboard('{ArrowRight}');
-      expect(focusedLabel()).toBe('Centreren');
-
-      await user.keyboard('{ArrowLeft}{ArrowLeft}');
-      expect(focusedLabel()).toBe('Afbeelding bewerken');
-
-      await user.keyboard('{ArrowDown}');
-      expect(focusedLabel()).toBe('Links uitlijnen');
+    afterEach(() => {
+      if (focusGroup) Object.defineProperty(HTMLElement.prototype, 'focusGroup', focusGroup);
     });
 
-    it('moves focus to the first and last button with Home and End', async () => {
+    it('makes each group a focusgroup', async () => {
+      await expect
+        .element(toolbar().getByRole('group', { name: 'Tekstomloop' }))
+        .toHaveAttribute('focusgroup', 'toolbar inline wrap');
+      await expect
+        .element(toolbar().getByRole('group', { name: 'Uitlijning' }))
+        .toHaveAttribute('focusgroup', 'toolbar inline wrap');
+    });
+
+    it('moves focus within a group with the arrow keys, wrapping at the ends', async () => {
+      expect(focusedLabel()).toBe('Tekst onderbreken');
+
+      await user.keyboard('{ArrowRight}');
+      expect(focusedLabel()).toBe('Tekst laten omlopen, afbeelding links');
+
+      await user.keyboard('{ArrowLeft}{ArrowLeft}');
+      expect(focusedLabel()).toBe('Tekst laten omlopen, afbeelding rechts');
+
+      await user.keyboard('{ArrowRight}');
+      expect(focusedLabel()).toBe('Tekst onderbreken');
+    });
+
+    it('moves focus to the first and last button of a group with Home and End', async () => {
       await user.keyboard('{End}');
-      expect(focusedLabel()).toBe('Afbeelding bewerken');
+      expect(focusedLabel()).toBe('Tekst laten omlopen, afbeelding rechts');
 
       await user.keyboard('{Home}');
+      expect(focusedLabel()).toBe('Tekst onderbreken');
+    });
+
+    it.runIf(focusgroup && focusGroup)('makes each group a single Tab stop', async () => {
+      await user.keyboard('{ArrowRight}');
+      await user.keyboard('{Tab}');
       expect(focusedLabel()).toBe('Links uitlijnen');
+
+      await user.keyboard('{Tab}');
+      expect(focusedLabel()).toBe('Afbeelding bewerken');
+
+      await user.keyboard('{Shift>}{Tab}{/Shift}{Shift>}{Tab}{/Shift}');
+      expect(focusedLabel()).toBe('Tekst laten omlopen, afbeelding links');
     });
 
     it('returns focus to the selected image on Escape', async () => {

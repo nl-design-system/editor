@@ -27,4 +27,18 @@ export default css`
       border-color: var(--basis-color-default-bg-document) transparent transparent transparent;
     }
   }
+
+  .bubble-menu__group {
+    display: flex;
+    column-gap: var(--basis-space-column-sm);
+    align-items: center;
+
+    &::after {
+      content: '';
+      display: block;
+      align-self: stretch;
+      inline-size: var(--basis-border-width-md);
+      background: var(--basis-color-accent-1-border-subtle);
+    }
+  }
 `;

@@ -8,21 +8,38 @@ import AlignLeftIcon from '@tabler/icons/outline/align-left.svg?raw';
 import AlignRightIcon from '@tabler/icons/outline/align-right.svg?raw';
 import EditIcon from '@tabler/icons/outline/edit.svg?raw';
 import FloatLeftIcon from '@tabler/icons/outline/float-left.svg?raw';
+import FloatNoneIcon from '@tabler/icons/outline/float-none.svg?raw';
 import FloatRightIcon from '@tabler/icons/outline/float-right.svg?raw';
 import { NodeSelection } from '@tiptap/pm/state';
 import { html, LitElement, nothing } from 'lit';
 import { state } from 'lit/decorators.js';
 import { createRef, type Ref, ref } from 'lit/directives/ref.js';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
+import type { ImageAlignment } from '@/extensions/ResizableImage';
 import { editor } from '@/decorators/TipTapDecorator';
 import { CustomEvents } from '@/events';
-import { type ImageAlignment, imageAlignments } from '@/extensions/ResizableImage';
 import { isMacOS } from '@/utils/isMacOS';
 import '@nl-design-system-community/clippy-components/clippy-button';
 import '@nl-design-system-community/clippy-components/clippy-icon';
 import bubbleMenuStyles from './styles';
 
-const alignmentIcons: Record<ImageAlignment, string> = {
+const supportsFocusgroup = (): boolean => 'focusGroup' in HTMLElement.prototype;
+
+type ImageLayout = 'break' | ImageAlignment;
+
+const wrapLayouts: ImageLayout[] = ['break', 'float-start', 'float-end'];
+const breakLayouts: ImageLayout[] = ['start', 'center', 'end'];
+
+const isFloating = (alignment: ImageAlignment | null) => alignment === 'float-start' || alignment === 'float-end';
+
+const isPressed = (layout: ImageLayout, alignment: ImageAlignment | null): boolean => {
+  if (layout === 'break') return !isFloating(alignment);
+  if (layout === 'start') return alignment === null || alignment === 'start';
+  return layout === alignment;
+};
+
+const alignmentIcons: Record<ImageLayout, string> = {
+  break: FloatNoneIcon,
   center: AlignCenterIcon,
   end: AlignRightIcon,
   'float-end': FloatRightIcon,
@@ -57,8 +74,9 @@ export class ImageBubbleMenu extends LitElement {
     globalThis.removeEventListener(CustomEvents.FOCUS_BUBBLE_MENU, this.#focusFirstElement);
   }
 
-  #getAlignmentLabel(alignment: ImageAlignment): string {
-    const labels: Record<ImageAlignment, string> = {
+  #getAlignmentLabel(alignment: ImageLayout): string {
+    const labels: Record<ImageLayout, string> = {
+      break: msg('Break text'),
       center: msg('Center'),
       end: msg('Align right'),
       'float-end': msg('Wrap text, image on the right'),
@@ -75,14 +93,15 @@ export class ImageBubbleMenu extends LitElement {
       return;
     }
 
-    const buttons = [...(this.shadowRoot?.querySelectorAll('clippy-button') ?? [])];
+    if (supportsFocusgroup()) return;
+
+    const group = (this.shadowRoot?.activeElement as HTMLElement | null)?.closest('[role="group"]');
+    const buttons = [...(group?.querySelectorAll('clippy-button') ?? [])];
     const current = buttons.indexOf(this.shadowRoot?.activeElement as ClippyButton);
     const last = buttons.length - 1;
     const targets: Record<string, number> = {
-      ArrowDown: current === last ? 0 : current + 1,
       ArrowLeft: current === 0 ? last : current - 1,
       ArrowRight: current === last ? 0 : current + 1,
-      ArrowUp: current === 0 ? last : current - 1,
       End: last,
       Home: 0,
     };
@@ -93,9 +112,14 @@ export class ImageBubbleMenu extends LitElement {
     buttons[target].buttonElement.focus();
   };
 
-  #setAlignment(alignment: ImageAlignment): void {
+  #setAlignment(layout: ImageLayout): void {
     if (!this.editor) return;
 
+    const current: ImageAlignment | null = this.editor.getAttributes('image')['alignment'] ?? null;
+    if (layout === 'break' && !isFloating(current)) return;
+    if (breakLayouts.includes(layout) && isFloating(current)) return;
+
+    const alignment = layout === 'break' ? null : layout;
     this.editor.chain().focus().updateAttributes('image', { alignment }).run();
   }
 
@@ -122,9 +146,33 @@ export class ImageBubbleMenu extends LitElement {
     );
   };
 
+  #renderGroup(label: string, layouts: ImageLayout[], alignment: ImageAlignment | null, disabled = false) {
+    return html`
+      <div class="bubble-menu__group" role="group" aria-label=${label} focusgroup="toolbar inline wrap">
+        ${layouts.map(
+          (layout) => html`
+            <clippy-button
+              .pressed=${isPressed(layout, alignment)}
+              .disabled=${disabled}
+              @click="${() => this.#setAlignment(layout)}"
+              ${layout === 'break' ? ref(this.#focusNode) : nothing}
+              toggle
+              icon-only
+              size="small"
+              purpose="subtle"
+            >
+              <clippy-icon slot="iconStart">${unsafeSVG(alignmentIcons[layout])}</clippy-icon>
+              ${this.#getAlignmentLabel(layout)}
+            </clippy-button>
+          `,
+        )}
+      </div>
+    `;
+  }
+
   #renderToolbar() {
     const attrs = this.editor!.getAttributes('image');
-    const activeAlignment: ImageAlignment = attrs['alignment'] ?? 'start';
+    const alignment: ImageAlignment | null = attrs['alignment'] ?? null;
 
     return html`
       <div
@@ -134,22 +182,8 @@ export class ImageBubbleMenu extends LitElement {
         aria-keyshortcuts=${isMacOS() ? 'Meta+F9' : 'Control+F9'}
         @keydown=${this.#onKeydown}
       >
-        ${imageAlignments.map(
-          (alignment, index) => html`
-            <clippy-button
-              .pressed=${activeAlignment === alignment}
-              @click="${() => this.#setAlignment(alignment)}"
-              ${index === 0 ? ref(this.#focusNode) : nothing}
-              toggle
-              icon-only
-              size="small"
-              purpose="subtle"
-            >
-              <clippy-icon slot="iconStart">${unsafeSVG(alignmentIcons[alignment])}</clippy-icon>
-              ${this.#getAlignmentLabel(alignment)}
-            </clippy-button>
-          `,
-        )}
+        ${this.#renderGroup(msg('Text wrapping'), wrapLayouts, alignment)}
+        ${this.#renderGroup(msg('Alignment'), breakLayouts, alignment, isFloating(alignment))}
         <clippy-button @click=${this.#editImage} icon-only size="small" purpose="subtle">
           <clippy-icon slot="iconStart">${unsafeSVG(EditIcon)}</clippy-icon>
           ${msg('Edit image')}
