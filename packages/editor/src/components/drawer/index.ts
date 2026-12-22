@@ -7,7 +7,7 @@ import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import '@nl-design-system-community/clippy-components/clippy-button';
 import '@nl-design-system-community/clippy-components/clippy-icon';
 import { localizeHost } from '@/localization';
-import { DrawerController } from './DrawerController';
+import { DrawerController, type DrawerMode } from './DrawerController';
 import drawerStyles from './styles';
 
 const tag = 'clippy-sidebar';
@@ -22,7 +22,7 @@ const focusedElementIn = (host: HTMLElement): HTMLElement | null => {
 /**
  * Panel docked at the end side of the screen, with a header, a body and an optional footer.
  * While it is open, the page narrows by its width, and another open drawer on the page closes.
- * It has the dialog role. Its dialog is modal while it is Covering, so the page behind it cannot be reached.
+ * It has the dialog role. It is modal when the page would get too narrow beside it: then it covers the page, which cannot be reached.
  * It knows nothing about what is slotted into it.
  *
  * @tag clippy-sidebar
@@ -75,8 +75,9 @@ export class Drawer extends LitElement {
   @query('dialog')
   private readonly dialog!: HTMLDialogElement | null;
 
+  /** Docked beside the page, or Modal when the page would get too narrow beside it; the drawer sets this itself. */
   @property({ attribute: false })
-  covering = false;
+  mode: DrawerMode = 'docked';
 
   /** Focus the heading with the `label`, shown while nothing is slotted into the header. */
   override focus() {
@@ -118,16 +119,16 @@ export class Drawer extends LitElement {
     this.#showDialog();
   }
 
-  /** Opens the dialog as modal while it is Covering, keeping focus where it is when it was open already. */
+  /** Shows the dialog as modal or not, as the drawer's mode is, keeping focus where it is when it was open already. */
   #showDialog(): void {
     const { dialog } = this;
     if (!dialog || !this.open) return;
     // A modal dialog that moved with the drawer is still open, but no longer modal.
-    const shownAsNeeded = dialog.open && dialog.matches(':modal') === this.covering;
+    const shownAsNeeded = dialog.open && dialog.matches(':modal') === (this.mode === 'modal');
     if (shownAsNeeded) return;
     const focused = focusedElementIn(this);
     dialog.close();
-    if (this.covering) dialog.showModal();
+    if (this.mode === 'modal') dialog.showModal();
     else dialog.show();
     focused?.focus();
   }

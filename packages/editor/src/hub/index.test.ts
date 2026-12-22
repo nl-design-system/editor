@@ -460,7 +460,7 @@ describe('ClippyHub drawer session', () => {
     expect(validationsView.hidden).toBe(false);
   });
 
-  it('closes a Covering drawer when an item in it is picked, and leaves focus on the content instead of the trigger', async () => {
+  it('closes a modal drawer when an item in it is picked, and leaves focus on the content instead of the trigger', async () => {
     target.innerHTML = '<h1>Titel</h1><h2>Kop</h2>';
     const trigger = createTrigger();
     hub = new ClippyHub({ identifier: IDENTIFIER, target });
@@ -479,7 +479,7 @@ describe('ClippyHub drawer session', () => {
         detail: { identifier: IDENTIFIER, mode: 'heading-structure' },
       }),
     );
-    await expect.poll(() => hub?.drawer?.covering).toBe(true);
+    await expect.poll(() => hub?.drawer?.mode).toBe('modal');
     await expect.poll(() => headingButtons().length).toBe(2);
     headingButtons()[1]!.click();
 
