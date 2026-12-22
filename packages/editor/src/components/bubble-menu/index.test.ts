@@ -187,19 +187,9 @@ describe('<clippy-bubble-menu>', () => {
     });
   });
 
-  describe.each([
-    { name: 'with focusgroup', focusgroup: true },
-    { name: 'without focusgroup', focusgroup: false },
-  ])('keyboard, $name', ({ focusgroup }) => {
-    const focusGroup = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'focusGroup');
-
+  describe('keyboard', () => {
     beforeEach(() => {
-      if (!focusgroup) Reflect.deleteProperty(HTMLElement.prototype, 'focusGroup');
       globalThis.dispatchEvent(new CustomEvent(CustomEvents.FOCUS_BUBBLE_MENU));
-    });
-
-    afterEach(() => {
-      if (focusGroup) Object.defineProperty(HTMLElement.prototype, 'focusGroup', focusGroup);
     });
 
     it('makes each group a focusgroup', async () => {
@@ -232,7 +222,7 @@ describe('<clippy-bubble-menu>', () => {
       expect(focusedLabel()).toBe('Tekst onderbreken');
     });
 
-    it.runIf(focusgroup && focusGroup)('makes each group a single Tab stop', async () => {
+    it('makes each group a single Tab stop', async () => {
       await user.keyboard('{ArrowRight}');
       await user.keyboard('{Tab}');
       expect(focusedLabel()).toBe('Links uitlijnen');

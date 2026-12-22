@@ -1,4 +1,3 @@
-import type { ClippyButton } from '@nl-design-system-community/clippy-components/clippy-button';
 import type { Editor } from '@tiptap/core';
 import { localized, msg, str } from '@lit/localize';
 import { safeCustomElement } from '@nl-design-system-community/clippy-components/lib/decorators';
@@ -22,8 +21,6 @@ import { isMacOS } from '@/utils/isMacOS';
 import '@nl-design-system-community/clippy-components/clippy-button';
 import '@nl-design-system-community/clippy-components/clippy-icon';
 import bubbleMenuStyles from './styles';
-
-const supportsFocusgroup = (): boolean => 'focusGroup' in HTMLElement.prototype;
 
 type ImageLayout = 'break' | ImageAlignment;
 
@@ -87,29 +84,10 @@ export class ImageBubbleMenu extends LitElement {
   }
 
   readonly #onKeydown = (event: KeyboardEvent) => {
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      this.editor?.commands.focus();
-      return;
-    }
-
-    if (supportsFocusgroup()) return;
-
-    const group = (this.shadowRoot?.activeElement as HTMLElement | null)?.closest('[role="group"]');
-    const buttons = [...(group?.querySelectorAll('clippy-button') ?? [])];
-    const current = buttons.indexOf(this.shadowRoot?.activeElement as ClippyButton);
-    const last = buttons.length - 1;
-    const targets: Record<string, number> = {
-      ArrowLeft: current === 0 ? last : current - 1,
-      ArrowRight: current === last ? 0 : current + 1,
-      End: last,
-      Home: 0,
-    };
-    const target = targets[event.key];
-    if (current === -1 || target === undefined) return;
+    if (event.key !== 'Escape') return;
 
     event.preventDefault();
-    buttons[target].buttonElement.focus();
+    this.editor?.commands.focus();
   };
 
   #setAlignment(layout: ImageLayout): void {
