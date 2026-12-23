@@ -28,6 +28,8 @@ const siblingMatches = (element: HTMLElement, selector: Selector, direction: Dir
 export class DocumentContext {
   readonly #documentContent: readonly Fragment[];
   readonly #config: Required<ValidatorConfig>;
+  readonly #matches = new Map<Selector, HTMLElement[]>();
+  #positions: Map<HTMLElement, number> | undefined;
 
   constructor(documentContent: readonly Fragment[], config: Required<ValidatorConfig> = defaultConfig) {
     this.#documentContent = documentContent;
@@ -45,14 +47,31 @@ export class DocumentContext {
   }
 
   #documentMatches(element: HTMLElement, selector: Selector, direction: Direction): HTMLElement[] {
-    const elements = matchingElements(this.#documentContent, '*');
-    const position = elements.indexOf(element);
-    if (position === -1) return [];
+    const positions = this.#elementPositions();
+    const position = positions.get(element);
+    if (position === undefined) return [];
 
-    const side = direction === 'before' ? elements.slice(0, position).reverse() : elements.slice(position + 1);
+    const candidates = this.#matchingElements(selector);
+    const side =
+      direction === 'before'
+        ? candidates.filter((candidate) => positions.get(candidate)! < position).reverse()
+        : candidates.filter((candidate) => positions.get(candidate)! > position);
 
-    return side.filter(
-      (candidate) => candidate.matches(selector) && !candidate.contains(element) && !element.contains(candidate),
-    );
+    return side.filter((candidate) => !candidate.contains(element) && !element.contains(candidate));
+  }
+
+  /** Queried once per selector, as the pass does not change the document. */
+  #matchingElements(selector: Selector): HTMLElement[] {
+    let matches = this.#matches.get(selector);
+    if (matches === undefined) {
+      matches = matchingElements(this.#documentContent, selector);
+      this.#matches.set(selector, matches);
+    }
+    return matches;
+  }
+
+  #elementPositions(): Map<HTMLElement, number> {
+    this.#positions ??= new Map(this.#matchingElements('*').map((element, index) => [element, index]));
+    return this.#positions;
   }
 }

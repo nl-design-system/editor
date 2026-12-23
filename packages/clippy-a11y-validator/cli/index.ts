@@ -120,19 +120,23 @@ async function loadConfig(file: string): Promise<ValidatorConfig> {
 }
 
 /**
- * The validator reads the DOM through globals, as it does in a browser. Every document is parsed in this one
- * window, so `instanceof HTMLElement` holds for its elements.
+ * The validator reads the DOM through globals, as it does in a browser. Each document is parsed in a window of
+ * its own, so `instanceof HTMLElement` holds for its elements. A window holds on to every element of a custom
+ * element it has not defined, and so to its document, until it is closed.
  */
-const window = new Window();
-Object.assign(globalThis, {
-  document: window.document,
-  DOMParser: window.DOMParser,
-  Element: window.Element,
-  HTMLElement: window.HTMLElement,
-  Node: window.Node,
-  NodeFilter: window.NodeFilter,
-  XMLSerializer: window.XMLSerializer,
-});
+const openWindow = (): Window => {
+  const window = new Window();
+  Object.assign(globalThis, {
+    document: window.document,
+    DOMParser: window.DOMParser,
+    Element: window.Element,
+    HTMLElement: window.HTMLElement,
+    Node: window.Node,
+    NodeFilter: window.NodeFilter,
+    XMLSerializer: window.XMLSerializer,
+  });
+  return window;
+};
 
 type CorrectionChoice = { html: string; labels: (string | undefined)[]; rule: string; severity: string; title: string };
 
@@ -177,7 +181,12 @@ async function collectViolations(
 ) {
   const byFile: ({ file: string } & Awaited<ReturnType<typeof validateDocument>>)[] = [];
   for (const file of files) {
-    byFile.push({ file, ...(await validateDocument(file, fix, skip, rootSelectors, verbose, config)) });
+    const window = openWindow();
+    try {
+      byFile.push({ file, ...(await validateDocument(file, fix, skip, rootSelectors, verbose, config)) });
+    } finally {
+      await window.happyDOM.close();
+    }
   }
 
   return byFile;
