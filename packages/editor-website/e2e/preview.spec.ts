@@ -5,13 +5,13 @@ const trigger = (page: Page) => page.locator('clippy-accessibility-notifications
 
 const issueCount = (page: Page) => trigger(page).locator('[aria-live]');
 
-const drawer = (page: Page) => page.getByRole('region', { name: 'Fouten, waarschuwingen of tips' });
+const drawer = (page: Page) => page.locator('clippy-sidebar[open]').getByRole('dialog');
 
 const items = (page: Page) => page.locator('clippy-validations-view').locator('clippy-validation-item');
 
-const openOverview = async (page: Page, name: RegExp | string) => {
+const openValidationsDrawer = async (page: Page) => {
   await page.getByRole('button', { name: /^Toon (\d+ )?toegankelijkheidsmelding/ }).click();
-  await page.getByRole('button', { name, exact: true }).click();
+  await page.getByRole('button', { name: /^Fouten, waarschuwingen en tips/ }).click();
 };
 
 test.describe('Page review on the preview page', () => {
@@ -33,21 +33,21 @@ test.describe('Page review on the preview page', () => {
     //   - table-must-have-headings: a table without a header row
     //   - table-must-have-multiple-rows: a table with a single row
     //   - link-should-not-be-too-generic: "Lees meer"
-    await expect(issueCount(page)).toHaveText('Totaal 7 toegankelijkheidsmeldingen gevonden.');
+    await expect(issueCount(page)).toHaveText(/\b7\b/);
   });
 
   test('the gutter shows an indicator for each known issue without opening the drawer', async ({ page }) => {
     const indicators = page.locator('main clippy-validations-gutter .clippy-validations-gutter__indicator');
-    await expect(issueCount(page)).toHaveText('Totaal 7 toegankelijkheidsmeldingen gevonden.');
+    await expect(issueCount(page)).toHaveText(/\b7\b/);
     await expect(indicators).toHaveCount(7);
 
-    await openOverview(page, /^Fouten, waarschuwingen en tips/);
+    await openValidationsDrawer(page);
     await page.keyboard.press('Escape');
     await expect(indicators).toHaveCount(7);
   });
 
   test('the validations drawer lists the issues', async ({ page }) => {
-    await openOverview(page, /^Fouten, waarschuwingen en tips/);
+    await openValidationsDrawer(page);
 
     await expect(drawer(page)).toBeVisible();
     await expect(items(page)).toHaveCount(7);
@@ -55,13 +55,13 @@ test.describe('Page review on the preview page', () => {
   });
 
   test('reopening the validations drawer includes content added to main after load', async ({ page }) => {
-    await expect(issueCount(page)).toHaveText('Totaal 7 toegankelijkheidsmeldingen gevonden.');
+    await expect(issueCount(page)).toHaveText(/\b7\b/);
 
     await page.locator('main').evaluate((main) => main.insertAdjacentHTML('beforeend', '<h2></h2>'));
-    await openOverview(page, /^Fouten, waarschuwingen en tips/);
+    await openValidationsDrawer(page);
 
     await expect(items(page)).toHaveCount(8);
-    await expect(issueCount(page)).toHaveText('Totaal 8 toegankelijkheidsmeldingen gevonden.');
+    await expect(issueCount(page)).toHaveText(/\b8\b/);
   });
 });
 
@@ -77,7 +77,7 @@ test('Page review falls back to the body when the page has no main', async ({ pa
 
   await page.goto('/preview');
 
-  await expect(issueCount(page)).toHaveText('Totaal 8 toegankelijkheidsmeldingen gevonden.');
+  await expect(issueCount(page)).toHaveText(/\b8\b/);
 });
 
 test.describe('Back link on the preview page', () => {

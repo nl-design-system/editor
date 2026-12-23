@@ -64,10 +64,10 @@ describe('<clippy-toolbar>', () => {
     const linkButton = page.getByRole('button', { name: 'Link', exact: true });
     await user.click(linkButton);
     expect(page.getByRole('dialog')).toHaveAttribute('open');
-    const urlInput = page.getByRole('textbox', { name: 'URL', exact: true });
+    const urlInput = page.getByRole('textbox', { name: 'URL (verplicht)', exact: true });
     await user.type(urlInput, 'https://example.com');
 
-    expect(page.getByRole('textbox', { name: 'URL', exact: true })).toHaveValue('https://example.com');
+    expect(page.getByRole('textbox', { name: 'URL (verplicht)', exact: true })).toHaveValue('https://example.com');
     await user.click(page.getByRole('button', { name: 'Link toevoegen' }));
     expect(page.getByRole('dialog')).not.toBeInTheDocument();
   });

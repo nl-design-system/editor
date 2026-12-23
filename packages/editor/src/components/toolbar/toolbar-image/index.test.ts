@@ -52,7 +52,7 @@ describe('<clippy-toolbar-image>', () => {
 
     globalThis.dispatchEvent(new CustomEvent(CustomEvents.OPEN_IMAGE_DIALOG, { detail: { files, position: 0 } }));
 
-    await vi.waitFor(() => expect(page.getByLabelText('Bron')).toHaveValue('https://example.com/kat.png'));
+    await vi.waitFor(() => expect(page.getByLabelText('Bron (verplicht)')).toHaveValue('https://example.com/kat.png'));
     expect(page.getByLabelText('Alt-tekst:')).toHaveValue('');
 
     await user.click(page.getByRole('button', { name: 'Afbeelding invoegen' }));

@@ -1,5 +1,25 @@
 # @nl-design-system-community/editor-react
 
+## 4.0.0
+
+### Major Changes
+
+- 90a9163: De zijbalk is nu een dialoog in plaats van een region. Op een smal scherm bedekt hij de pagina als modale dialoog, zodat je met Tab niet meer op de pagina erachter komt, en sluit hij als je Focus of een onderdeel van het documentoverzicht kiest, zodat de focus naar die inhoud gaat; de optie `focusViolation(violation)` heet nu `focusContent(element)`.
+
+### Patch Changes
+
+- Updated dependencies [90a9163]
+- Updated dependencies [06c29c4]
+- Updated dependencies [141cc97]
+- Updated dependencies [62c2117]
+- Updated dependencies [fcd9f03]
+- Updated dependencies [97c696c]
+- Updated dependencies [b5a44d0]
+- Updated dependencies [e0bc9a2]
+- Updated dependencies [c736bed]
+- Updated dependencies [dbed945]
+  - @nl-design-system-community/editor@5.0.0
+
 ## 3.0.7
 
 ### Patch Changes

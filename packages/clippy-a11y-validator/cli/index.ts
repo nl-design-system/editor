@@ -4,17 +4,21 @@ import {
   getAlternativeCorrections,
   getPrimaryCorrection,
   Validator,
+  type ValidatorConfig,
 } from '@nl-design-system-community/clippy-a11y-validator';
 import { createTwoFilesPatch, FILE_HEADERS_ONLY } from 'diff';
 import { Window } from 'happy-dom';
-import { readdirSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, statSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { extname, join, relative, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { parseArgs, styleText } from 'node:util';
 
 const MANIFEST = join(import.meta.dirname, '..', 'package.json');
 
 const { name: PACKAGE_NAME } = JSON.parse(await readFile(MANIFEST, 'utf8')) as { name: string };
+
+const CONFIG_FILE = 'clippy-a11y-validator.config.ts';
 
 const HTML_EXTENSIONS = ['.htm', '.html'];
 
@@ -37,6 +41,14 @@ Options:
                     document changes. When an issue offers more than one, ask
                     which; without an answer on stdin, it is left as it is.
                     Nothing is written to disk
+  --config <path>   Tune the rules with the settings this module exports
+                    by default. Without it, ${CONFIG_FILE}
+                    in the working directory is used when it exists:
+                    maxHeadingLength  report longer headings (default 60)
+                    topHeadingLevel   level 1 to 6 the outline starts at;
+                                      2 for content below a page's own
+                                      h1 (default 1: a standalone
+                                      document that must start with an h1)
   --root <selector> Use this CSS selector as starting point
                     Repeatable
   --skip <selector> Drop everything matching this CSS selector before validating,
@@ -77,20 +89,54 @@ function fail(message: string): never {
   process.exit(EXIT_CODE.error);
 }
 
+async function loadConfig(file: string): Promise<ValidatorConfig> {
+  const path = resolve(file);
+  if (!existsSync(path)) fail(`Could not read ${path}.`);
+
+  let configModule: { default?: unknown };
+  try {
+    configModule = (await import(/* @vite-ignore */ pathToFileURL(path).href)) as { default?: unknown };
+  } catch (error) {
+    fail(`Could not load ${file}: ${firstLineOf(error)}`);
+  }
+
+  const config = configModule.default;
+  if (typeof config !== 'object' || config === null || Array.isArray(config)) {
+    fail(`${file} expects a default export of an object of settings.`);
+  }
+
+  const { maxHeadingLength, topHeadingLevel, ...unknown } = config as Record<string, unknown>;
+  const [unknownSetting] = Object.keys(unknown);
+
+  if (unknownSetting !== undefined) fail(`${file} has an unknown setting: ${unknownSetting}.`);
+  if (maxHeadingLength !== undefined && !(Number.isInteger(maxHeadingLength) && Number(maxHeadingLength) > 0)) {
+    fail(`maxHeadingLength in ${file} expects a positive whole number.`);
+  }
+  if (topHeadingLevel !== undefined && ![1, 2, 3, 4, 5, 6].includes(topHeadingLevel as number)) {
+    fail(`topHeadingLevel in ${file} expects a whole number from 1 to 6.`);
+  }
+
+  return config as ValidatorConfig;
+}
+
 /**
- * The validator reads the DOM through globals, as it does in a browser. Every document is parsed in this one
- * window, so `instanceof HTMLElement` holds for its elements.
+ * The validator reads the DOM through globals, as it does in a browser. Each document is parsed in a window of
+ * its own, so `instanceof HTMLElement` holds for its elements. A window holds on to every element of a custom
+ * element it has not defined, and so to its document, until it is closed.
  */
-const window = new Window();
-Object.assign(globalThis, {
-  document: window.document,
-  DOMParser: window.DOMParser,
-  Element: window.Element,
-  HTMLElement: window.HTMLElement,
-  Node: window.Node,
-  NodeFilter: window.NodeFilter,
-  XMLSerializer: window.XMLSerializer,
-});
+const openWindow = (): Window => {
+  const window = new Window();
+  Object.assign(globalThis, {
+    document: window.document,
+    DOMParser: window.DOMParser,
+    Element: window.Element,
+    HTMLElement: window.HTMLElement,
+    Node: window.Node,
+    NodeFilter: window.NodeFilter,
+    XMLSerializer: window.XMLSerializer,
+  });
+  return window;
+};
 
 type CorrectionChoice = { html: string; labels: (string | undefined)[]; rule: string; severity: string; title: string };
 
@@ -131,10 +177,16 @@ async function collectViolations(
   skip: readonly string[],
   rootSelectors?: string[],
   verbose?: boolean,
+  config?: ValidatorConfig,
 ) {
   const byFile: ({ file: string } & Awaited<ReturnType<typeof validateDocument>>)[] = [];
   for (const file of files) {
-    byFile.push({ file, ...(await validateDocument(file, fix, skip, rootSelectors, verbose)) });
+    const window = openWindow();
+    try {
+      byFile.push({ file, ...(await validateDocument(file, fix, skip, rootSelectors, verbose, config)) });
+    } finally {
+      await window.happyDOM.close();
+    }
   }
 
   return byFile;
@@ -146,6 +198,7 @@ async function validateDocument(
   skip: readonly string[],
   rootSelectors: string[] = ['body'],
   verbose: boolean = false,
+  config: ValidatorConfig = {},
 ) {
   const fileContent = await readFile(file, 'utf8');
   const document = new DOMParser().parseFromString(fileContent, 'text/html');
@@ -170,7 +223,7 @@ async function validateDocument(
     }
   }
 
-  const validator = new Validator({ validations: Object.values(coreValidations) });
+  const validator = new Validator({ config, validations: Object.values(coreValidations) });
   const roots = Array.from(document.querySelectorAll(rootSelectors.join(', ')));
   const violations = validator.validate(roots);
 
@@ -220,6 +273,7 @@ const { positionals, values } = parseArgs({
   allowPositionals: true,
   options: {
     'allow-warnings': { default: false, type: 'boolean' },
+    config: { type: 'string' },
     diff: { default: false, type: 'boolean' },
     help: { default: false, short: 'h', type: 'boolean' },
     root: { multiple: true, type: 'string' },
@@ -234,6 +288,13 @@ if (values['help']) {
 }
 
 if (positionals.length === 0) fail(`Missing path argument.\n\n${help()}`);
+
+const configFile = values['config'] ?? (existsSync(CONFIG_FILE) ? CONFIG_FILE : undefined);
+
+const config: ValidatorConfig = {
+  topHeadingLevel: 1,
+  ...(configFile === undefined ? {} : await loadConfig(configFile)),
+};
 
 const files = positionals.flatMap((argument) => {
   const path = resolve(argument);
@@ -254,6 +315,7 @@ const results = await collectViolations(
   values['skip'] ?? [],
   values['root'],
   values['verbose'] ?? false,
+  config,
 ).catch((error: unknown) => fail(firstLineOf(error)));
 
 let total = 0;

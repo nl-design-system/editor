@@ -546,6 +546,10 @@
         <source>Alignment</source>
         <target>Uitlijning</target>
       </trans-unit>
+      <trans-unit id="s2976eabb2709bf61">
+        <source>(required)</source>
+        <target>(verplicht)</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

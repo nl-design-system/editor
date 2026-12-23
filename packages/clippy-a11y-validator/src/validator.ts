@@ -1,17 +1,25 @@
 import type { Fragment } from './types/fragment.ts';
 import type { Locale } from './types/messages.ts';
 import type { Validation, Violation } from './types/validation.ts';
-import type { ValidatorConstructorOptions, ValidatorRunOptions } from './types/validator.ts';
+import type { ValidatorConstructorOptions, ValidatorRunOptions, ValidatorConfig } from './types/validator.ts';
+import { defaultConfig } from './config.ts';
 import { runValidations } from './run-validations.ts';
 
 export class Validator {
   readonly #validations = new Map<string, Validation>();
   readonly #locale: Locale;
   readonly #fallbackLocale: Locale;
+  readonly #config: Required<ValidatorConfig>;
 
-  constructor({ fallbackLocale = 'nl', locale = 'nl', validations = [] }: ValidatorConstructorOptions = {}) {
+  constructor({
+    config = {},
+    fallbackLocale = 'nl',
+    locale = 'nl',
+    validations = [],
+  }: ValidatorConstructorOptions = {}) {
     this.#locale = locale;
     this.#fallbackLocale = fallbackLocale;
+    this.#config = { ...defaultConfig, ...config };
     validations.forEach((validation) => this.register(validation));
   }
 
@@ -27,6 +35,7 @@ export class Validator {
 
   validate(documentContent: readonly Fragment[], { severities }: ValidatorRunOptions = {}): Violation[] {
     return runValidations(documentContent, [...this.#validations.values()], {
+      config: this.#config,
       fallbackLocale: this.#fallbackLocale,
       locale: this.#locale,
       ...(severities === undefined ? {} : { severities }),

@@ -11,6 +11,10 @@ export default css`
     border-block-start: var(--basis-border-width-md) solid var(--basis-color-accent-1-border-default);
     padding-block: var(--_clippy-toolbar-wrapper-padding-block);
     padding-inline: var(--basis-space-inline-md);
+    --nl-button-subtle-border-width: var(--nl-button-default-border-width);
+    --nl-button-subtle-pressed-border-color: var(--basis-color-action-1-border-default);
+    --nl-button-subtle-pressed-hover-border-color: var(--basis-color-action-1-border-hover);
+    --nl-button-subtle-pressed-active-border-color: var(--basis-color-action-1-border-active);
   }
 
   .clippy-toolbar__start {

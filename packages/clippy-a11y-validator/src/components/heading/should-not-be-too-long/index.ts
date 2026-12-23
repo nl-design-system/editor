@@ -6,7 +6,7 @@ import { hasHeadingLength } from '../utils.ts';
 import { messages } from './messages.ts';
 
 export const headingShouldNotBeTooLong = defineValidation({
-  condition: hasHeadingLength,
+  condition: (heading, { config }) => hasHeadingLength(heading, config.maxHeadingLength),
   corrections: [
     {
       execute: (heading) => () => changeTagName(heading, 'p'),

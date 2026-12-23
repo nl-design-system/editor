@@ -27,12 +27,28 @@ npx clippy-validate-html <path...> [options]
 
 Each path is an `.html` or `.htm` file, or a directory to search for them.
 
-| Option              | Description                                                                                                                                                                                                      |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--allow-warnings`  | Exit with `0` when no issues of `error` severity are found.                                                                                                                                                      |
-| `--diff`            | Apply the correction of each issue and show how each document changes. When an issue offers several, ask which one to apply; without an answer on stdin, the issue is left as it is. Nothing is written to disk. |
-| `--skip <selector>` | Remove everything matching this CSS selector before validating, e.g. demo markup that is wrong on purpose. Repeat the option for more selectors.                                                                 |
-| `--help`, `-h`      | Show the usage.                                                                                                                                                                                                  |
+| Option              | Description                                                                                                                                                                                                                                                                                                    |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--allow-warnings`  | Exit with `0` when no issues of `error` severity are found.                                                                                                                                                                                                                                                    |
+| `--diff`            | Apply the correction of each issue and show how each document changes. When an issue offers several, ask which one to apply; without an answer on stdin, the issue is left as it is. Nothing is written to disk.                                                                                               |
+| `--config <path>`   | Tune the rules with the [settings](#validating-content) this TypeScript or JavaScript module exports by default. Without it, `clippy-a11y-validator.config.ts` in the working directory is used when it exists. Unlike the library, the command line defaults to `topHeadingLevel` `1`: a standalone document. |
+| `--skip <selector>` | Remove everything matching this CSS selector before validating, e.g. demo markup that is wrong on purpose. Repeat the option for more selectors.                                                                                                                                                               |
+| `--help`, `-h`      | Show the usage.                                                                                                                                                                                                                                                                                                |
+
+For content below a page's own `<h1>`, with longer headings:
+
+```ts
+// clippy-a11y-validator.config.ts
+import type { ValidatorConfig } from '@nl-design-system-community/clippy-a11y-validator';
+
+export default {
+  maxHeadingLength: 90,
+  topHeadingLevel: 2,
+} satisfies ValidatorConfig;
+```
+
+The configuration is a module the command line imports, so it runs as code: only use one you trust. Node.js strips
+the types of a `.ts` file, so use only TypeScript syntax that can be erased, such as types and `satisfies`, not `enum`.
 
 Every issue is printed with its severity, rule, title and the offending markup:
 
@@ -80,6 +96,20 @@ Pass `severities` to run only some of the validations:
 validator.validate([content], { severities: ['error', 'warning'] });
 ```
 
+Pass `config` to tune the rules to your content:
+
+```ts
+const validator = new Validator({
+  config: { maxHeadingLength: 90 },
+  validations: Object.values(coreValidations),
+});
+```
+
+| Setting            | Description                                                                                                                                                                  |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `maxHeadingLength` | Headings with more characters are reported by `HEADING_SHOULD_NOT_BE_TOO_LONG`. Defaults to 60.                                                                              |
+| `topHeadingLevel`  | The level the outline starts at, `1` to `6`: `2` (the default) for content below the page's own `<h1>`, `1` for a standalone document, which must then start with an `<h1>`. |
+
 ### Violations
 
 Each violation has:
@@ -122,10 +152,10 @@ const abbreviationMustHaveTitle = defineValidation({
 const unregister = validator.register(abbreviationMustHaveTitle);
 ```
 
-`condition` returns `true` when the element is fine. A `document` scoped validation also receives a context to look at
-the elements before and after it. Add `corrections` for the fixes the validator can apply, primary first, and `payload`
-to fill placeholders such as `{text}` in the messages. A correction always receives the context, so a fix can depend
-on the document even when the issue lies in the element itself.
+`condition` returns `true` when the element is fine. It also receives a context with the `config`; for a `document`
+scoped validation, the context can also look at the elements before and after it. Add `corrections` for the fixes the
+validator can apply, primary first, and `payload` to fill placeholders such as `{text}` in the messages. A correction
+always receives the context, so a fix can depend on the document even when the issue lies in the element itself.
 
 `corrections` can also be a function of the element and the context, for fixes whose number or wording depends on the
 document, such as one correction per heading level the element can move to.

@@ -1,6 +1,7 @@
 import { execFile } from 'node:child_process';
-import { readdirSync, readFileSync } from 'node:fs';
-import { relative } from 'node:path';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { build } from 'vite';
@@ -16,9 +17,9 @@ const CLI_CONFIG = fileURLToPath(new URL('../vite.cli.config.ts', import.meta.ur
 type Result = { code: number; stderr: string; stdout: string };
 
 /** Runs the CLI with `input` as every key pressed on stdin. */
-const runWithInput = async (input: string, ...args: string[]): Promise<Result> => {
+const execute = async (args: string[], { cwd, input = '' }: { cwd?: string; input?: string } = {}): Promise<Result> => {
   try {
-    const running = promisify(execFile)(process.execPath, [CLI, ...args]);
+    const running = promisify(execFile)(process.execPath, [CLI, ...args], { cwd });
     running.child.stdin?.end(input);
     const { stderr, stdout } = await running;
     return { code: 0, stderr, stdout };
@@ -28,10 +29,19 @@ const runWithInput = async (input: string, ...args: string[]): Promise<Result> =
   }
 };
 
+const runWithInput = (input: string, ...args: string[]): Promise<Result> => execute(args, { input });
+
+/** Writes `source` as clippy-a11y-validator.config.ts in a directory of its own. */
+const writeConfig = (source: string): string => {
+  const path = join(mkdtempSync(join(tmpdir(), 'clippy-a11y-validator-')), 'clippy-a11y-validator.config.ts');
+  writeFileSync(path, source);
+  return path;
+};
+
 const ENTER = '\r';
 const DOWN = '\u001B[B';
 
-const run = (...args: string[]): Promise<Result> => runWithInput('', ...args);
+const run = (...args: string[]): Promise<Result> => execute(args);
 
 // Both entry points are built, so the tests never run against a stale bin or a stale library.
 beforeAll(async () => {
@@ -85,6 +95,16 @@ describe('validate-html', () => {
       'TABLE_MUST_HAVE_MULTIPLE_ROWS',
       'UNORDERED_LIST_ITEM_SHOULD_NOT_BE_EMPTY',
     ]);
+  });
+
+  it('expects a standalone document that starts with an h1, unless topHeadingLevel says otherwise', async () => {
+    const [standalone, embedded] = await Promise.all([
+      run(FIXTURE, '--skip', 'h1'),
+      run(FIXTURE, '--skip', 'h1', '--config', writeConfig('export default { topHeadingLevel: 2 };')),
+    ]);
+
+    expect(standalone.stdout).toContain('info: HEADING_MUST_START_AT_LEVEL_ONE');
+    expect(embedded.stdout).not.toContain('HEADING_MUST_START_AT_LEVEL_ONE');
   });
 
   it('leaves the well-formed heading outline of the fixture alone', async () => {
@@ -201,6 +221,20 @@ describe('validate-html', () => {
     expect(stdout).toContain('48 issue(s) found in 2 document(s).');
   });
 
+  it('frees each document once validated, even one with a custom element that is never defined', async () => {
+    const directory = mkdtempSync(join(tmpdir(), 'clippy-validate-html-'));
+    const page = `<main><h1>Titel</h1><my-element>${'<p>Een alinea met gewone tekst.</p>'.repeat(3000)}</my-element></main>`;
+    for (let index = 0; index < 100; index++) writeFileSync(join(directory, `${index}.html`), page);
+
+    try {
+      const { stdout } = await promisify(execFile)(process.execPath, ['--max-old-space-size=128', CLI, directory]);
+
+      expect(stdout).toContain('0 issue(s) found in 100 document(s).');
+    } finally {
+      rmSync(directory, { force: true, recursive: true });
+    }
+  }, 60_000);
+
   it('drops the elements matching --skip before validating', async () => {
     const { code, stdout } = await run(FIXTURE, '--skip', 'article');
 
@@ -215,7 +249,8 @@ describe('validate-html', () => {
   });
 
   it('validates only within the elements matching --root', async () => {
-    const { stdout } = await run(FIXTURE, '--root', 'section:first-of-type');
+    const config = writeConfig('export default { topHeadingLevel: 2 };');
+    const { stdout } = await run(FIXTURE, '--root', 'section:first-of-type', '--config', config);
 
     expect(stdout).toContain('1 issue(s) found in 1 document(s).');
     expect(stdout).toContain('warning: PARAGRAPH_SHOULD_NOT_BE_ENTIRELY_BOLD');
@@ -223,9 +258,83 @@ describe('validate-html', () => {
   });
 
   it('validates within every --root it is given', async () => {
-    const { stdout } = await run(FIXTURE, '--root', 'section:first-of-type', '--root', 'section:last-of-type');
+    const { stdout } = await run(
+      FIXTURE,
+      '--root',
+      'section:first-of-type',
+      '--root',
+      'section:last-of-type',
+      '--config',
+      writeConfig('export default { topHeadingLevel: 2 };'),
+    );
 
     expect(stdout).toContain('20 issue(s) found in 1 document(s).');
+  });
+
+  it('tunes the rules with --config', async () => {
+    const [standard, tuned] = await Promise.all([
+      run(FIXTURE, '--skip', 'section'),
+      run(
+        FIXTURE,
+        '--skip',
+        'section',
+        '--config',
+        writeConfig(
+          "import type { ValidatorConfig } from '@nl-design-system-community/clippy-a11y-validator';\n" +
+            'export default { maxHeadingLength: 10 } satisfies ValidatorConfig;',
+        ),
+      ),
+    ]);
+
+    expect(standard.stdout).not.toContain('HEADING_SHOULD_NOT_BE_TOO_LONG');
+    expect(tuned.stdout).toContain('info: HEADING_SHOULD_NOT_BE_TOO_LONG');
+    expect(tuned.stdout).toContain('<h1>Paspoort aanvragen</h1>');
+  });
+
+  it('tunes the rules with clippy-a11y-validator.config.ts in the working directory', async () => {
+    const config = writeConfig('export default { maxHeadingLength: 10 };');
+    const { stdout } = await execute([FIXTURE, '--skip', 'section'], { cwd: join(config, '..') });
+
+    expect(stdout).toContain('info: HEADING_SHOULD_NOT_BE_TOO_LONG');
+  });
+
+  it('refuses a --config that does not exist', async () => {
+    const { code, stderr } = await run(FIXTURE, '--config', join(FIXTURE_DIRECTORY, 'missing.config.ts'));
+
+    expect(stderr).toBe(`Could not read ${join(FIXTURE_DIRECTORY, 'missing.config.ts')}.\n`);
+    expect(code).toBe(2);
+  });
+
+  it('refuses a --config that does not load', async () => {
+    const config = writeConfig('export default {');
+    const { code, stderr } = await run(FIXTURE, '--config', config);
+
+    expect(stderr).toContain(`Could not load ${config}: `);
+    expect(code).toBe(2);
+  });
+
+  it.each([
+    ['export const maxHeadingLength = 10;', 'expects a default export of an object of settings.'],
+    ['export default [10];', 'expects a default export of an object of settings.'],
+    ['export default { maxLength: 10 };', 'has an unknown setting: maxLength.'],
+  ])('refuses the config %s', async (source, message) => {
+    const config = writeConfig(source);
+    const { code, stderr } = await run(FIXTURE, '--config', config);
+
+    expect(stderr).toBe(`${config} ${message}\n`);
+    expect(code).toBe(2);
+  });
+
+  it.each([
+    ['export default { maxHeadingLength: "lang" };', 'maxHeadingLength', 'expects a positive whole number.'],
+    ['export default { topHeadingLevel: 7 };', 'topHeadingLevel', 'expects a whole number from 1 to 6.'],
+    ['export default { topHeadingLevel: 2.5 };', 'topHeadingLevel', 'expects a whole number from 1 to 6.'],
+  ])('refuses the config %s', async (source, setting, message) => {
+    const config = writeConfig(source);
+    const { code, stderr } = await run(FIXTURE, '--config', config);
+
+    expect(stderr).toBe(`${setting} in ${config} ${message}\n`);
+    expect(code).toBe(2);
   });
 
   it('exits with 0 when every issue found has info severity', async () => {

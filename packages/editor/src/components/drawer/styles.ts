@@ -27,10 +27,29 @@ export default css`
     padding-inline: 0;
     padding-block: 0;
     overflow: hidden;
+    position: absolute;
+    inset: 0;
+    color: inherit;
 
-    &:not([hidden]) {
+    &[open] {
       display: flex;
       flex-direction: column;
+    }
+  }
+
+  /* In the top layer, a modal drawer takes the place of its host instead of the centred box of a dialog. */
+  .clippy-drawer:modal {
+    position: fixed;
+    inset-block-start: var(--clippy-drawer-offset-block-start, 0);
+    inset-block-end: 0;
+    inset-inline: 0;
+    block-size: auto;
+    inline-size: auto;
+    max-block-size: none;
+    max-inline-size: none;
+
+    &::backdrop {
+      background: none;
     }
   }
 
@@ -67,6 +86,7 @@ export default css`
     scrollbar-width: thin;
     scrollbar-color: var(--basis-color-action-1-border-default) var(--basis-color-action-1-bg-default);
     padding-inline: var(--basis-space-inline-xl);
+    padding-block-start: var(--basis-space-block-sm);
     padding-block-end: var(--basis-space-block-xl);
   }
 
