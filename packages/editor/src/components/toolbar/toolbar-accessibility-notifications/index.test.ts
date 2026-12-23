@@ -80,4 +80,20 @@ describe('<clippy-accessibility-notifications>', () => {
 
     await vi.waitFor(() => expect(panel()).toBeNull());
   });
+
+  it('closes the menu when Tab moves focus past the last item, but not between items', async () => {
+    document.body.insertAdjacentHTML('beforeend', '<button>Erna</button>');
+    await userEvent.click(trigger());
+    await expect.element(page.getByRole('button', { name: 'Taalwisselingen' })).toBeVisible();
+
+    await userEvent.tab();
+    await userEvent.tab();
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(document.querySelector(tag)!.shadowRoot!.activeElement?.textContent).toContain('Taalwisselingen');
+
+    await userEvent.tab();
+    await expect.element(page.getByRole('button', { name: 'Erna' })).toHaveFocus();
+    await vi.waitFor(() => expect(panel()).toBeNull());
+  });
 });
