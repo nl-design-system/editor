@@ -522,6 +522,10 @@
         <source>Show <x id="0" equiv-text="${size}"/> accessibility notifications</source>
         <target>Toon <x id="0" equiv-text="${size}"/> toegankelijkheidsmeldingen</target>
       </trans-unit>
+      <trans-unit id="s2976eabb2709bf61">
+        <source>(required)</source>
+        <target>(verplicht)</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -215,7 +215,7 @@ export class ToolbarLink extends LitElement {
 
             <div class="utrecht-form-field utrecht-form-field--text">
               <div class="utrecht-form-field__label">
-                <label class="utrecht-form-label" for="clippy-link-url">${msg('URL')}</label>
+                <label class="utrecht-form-label" for="clippy-link-url">${msg('URL')} ${msg('(required)')}</label>
               </div>
               <div class="utrecht-form-field__input">
                 <input

@@ -291,7 +291,7 @@ export class ToolbarImageUpload extends LitElement {
 
             <div class="utrecht-form-field utrecht-form-field--text">
               <div class="utrecht-form-field__label">
-                <label class="utrecht-form-label" for="clippy-image-src">${msg('Source')}</label>
+                <label class="utrecht-form-label" for="clippy-image-src">${msg('Source')} ${msg('(required)')}</label>
               </div>
               <div class="utrecht-form-field__input toolbar-image__source-row">
                 <input

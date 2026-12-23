@@ -24,6 +24,7 @@
 's1f7dddc454d49c86': `Fouten, waarschuwingen of tips`,
 's21768e86d19b6e2f': `Tekststijl`,
 's21905715d95b4173': `Focus`,
+'s2976eabb2709bf61': `(verplicht)`,
 's29a1a2dd90ffd24b': `Validatiemeldingen`,
 's2dd973ed898d0cf5': `Horizontale lijn`,
 's30b26d80216b4307': `(documenttaal)`,
