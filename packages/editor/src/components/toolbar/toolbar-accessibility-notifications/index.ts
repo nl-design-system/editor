@@ -103,14 +103,20 @@ export class AccessibilityNotifications extends LitElement {
     if (event.key === 'Escape') this._expanded = false;
   };
 
+  readonly #handleFocusout = ({ relatedTarget }: FocusEvent) => {
+    if (relatedTarget instanceof Node && !relatedTarget.contains(this)) this._expanded = false;
+  };
+
   override connectedCallback() {
     super.connectedCallback();
     localizeHost(this);
     this.addEventListener('keydown', this.#handleKeydown);
+    this.addEventListener('focusout', this.#handleFocusout);
   }
 
   override disconnectedCallback() {
     this.removeEventListener('keydown', this.#handleKeydown);
+    this.removeEventListener('focusout', this.#handleFocusout);
     super.disconnectedCallback();
   }
 
