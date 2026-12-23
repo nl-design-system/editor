@@ -1,6 +1,6 @@
 import type { ByLocale, ValidationMessagesByLocale, ResolvedMessages } from './messages.ts';
 import type { ElementFor, Selector } from './selector.ts';
-import type { ValidatorSettings } from './validator.ts';
+import type { ValidatorConfig } from './validator.ts';
 
 export type ValidationSeverity = 'error' | 'info' | 'warning';
 
@@ -14,7 +14,7 @@ export type FocusViolationFunction = () => void;
 
 /** What an `element` scoped condition receives besides the element. */
 export type ElementValidationContext = {
-  settings: Required<ValidatorSettings>;
+  config: Required<ValidatorConfig>;
 };
 
 export type ValidationContext = ElementValidationContext & {

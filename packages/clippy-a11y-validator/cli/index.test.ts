@@ -266,8 +266,8 @@ describe('validate-html', () => {
         'section',
         '--config',
         writeConfig(
-          "import type { ValidatorSettings } from '@nl-design-system-community/clippy-a11y-validator';\n" +
-            'export default { maxHeadingLength: 10 } satisfies ValidatorSettings;',
+          "import type { ValidatorConfig } from '@nl-design-system-community/clippy-a11y-validator';\n" +
+            'export default { maxHeadingLength: 10 } satisfies ValidatorConfig;',
         ),
       ),
     ]);

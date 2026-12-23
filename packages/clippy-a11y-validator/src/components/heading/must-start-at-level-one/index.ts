@@ -15,7 +15,7 @@ import { messages } from './messages.ts';
  */
 export const headingMustStartAtLevelOne = defineValidation({
   condition: (heading, context) =>
-    context.settings.topHeadingLevel !== 1 || precedingHeading(context) !== null || heading.tagName === 'H1',
+    context.config.topHeadingLevel !== 1 || precedingHeading(context) !== null || heading.tagName === 'H1',
   corrections: [
     {
       execute: (heading) => () => changeTagName(heading, 'h1'),

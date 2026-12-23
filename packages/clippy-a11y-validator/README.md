@@ -39,12 +39,12 @@ For content below a page's own `<h1>`, with longer headings:
 
 ```ts
 // clippy-a11y-validator.config.ts
-import type { ValidatorSettings } from '@nl-design-system-community/clippy-a11y-validator';
+import type { ValidatorConfig } from '@nl-design-system-community/clippy-a11y-validator';
 
 export default {
   maxHeadingLength: 90,
   topHeadingLevel: 2,
-} satisfies ValidatorSettings;
+} satisfies ValidatorConfig;
 ```
 
 The configuration is a module the command line imports, so it runs as code: only use one you trust. Node.js strips
@@ -96,11 +96,11 @@ Pass `severities` to run only some of the validations:
 validator.validate([content], { severities: ['error', 'warning'] });
 ```
 
-Pass `settings` to tune the rules to your content:
+Pass `config` to tune the rules to your content:
 
 ```ts
 const validator = new Validator({
-  settings: { maxHeadingLength: 90 },
+  config: { maxHeadingLength: 90 },
   validations: Object.values(coreValidations),
 });
 ```
@@ -152,7 +152,7 @@ const abbreviationMustHaveTitle = defineValidation({
 const unregister = validator.register(abbreviationMustHaveTitle);
 ```
 
-`condition` returns `true` when the element is fine. It also receives a context with the `settings`; for a `document`
+`condition` returns `true` when the element is fine. It also receives a context with the `config`; for a `document`
 scoped validation, the context can also look at the elements before and after it. Add `corrections` for the fixes the
 validator can apply, primary first, and `payload` to fill placeholders such as `{text}` in the messages. A correction
 always receives the context, so a fix can depend on the document even when the issue lies in the element itself.

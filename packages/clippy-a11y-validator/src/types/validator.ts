@@ -7,7 +7,7 @@ export type LocaleOptions = {
 };
 
 /** Values the rules read when they run, so a host can tune them to its content. */
-export type ValidatorSettings = {
+export type ValidatorConfig = {
   /** Headings with more characters are reported by `HEADING_SHOULD_NOT_BE_TOO_LONG`. Defaults to 60. */
   maxHeadingLength?: number;
   /**
@@ -19,7 +19,7 @@ export type ValidatorSettings = {
 };
 
 export type ValidatorConstructorOptions = LocaleOptions & {
-  settings?: ValidatorSettings;
+  config?: ValidatorConfig;
   validations?: readonly Validation[];
 };
 

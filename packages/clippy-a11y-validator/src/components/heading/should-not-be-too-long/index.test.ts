@@ -54,7 +54,7 @@ describe('headingShouldNotBeTooLong', () => {
   });
 
   describe('with the maxHeadingLength setting', () => {
-    const longer = new Validator({ settings: { maxHeadingLength: 90 }, validations: [headingShouldNotBeTooLong] });
+    const longer = new Validator({ config: { maxHeadingLength: 90 }, validations: [headingShouldNotBeTooLong] });
 
     it('accepts a heading up to the maximum', () => {
       fragment.innerHTML = `<h2>${'a'.repeat(90)}</h2>`;

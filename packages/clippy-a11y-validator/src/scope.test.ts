@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../cli/fixtures/document.html?raw';
 import { coreValidations } from './components/index.ts';
-import { defaultSettings } from './settings.ts';
+import { defaultConfig } from './config.ts';
 
 const fixtureDocument = new DOMParser().parseFromString(fixture, 'text/html');
 
@@ -15,7 +15,7 @@ describe('element scope', () => {
       const elements = [...fixtureDocument.body.querySelectorAll<HTMLElement>(validation.selector)];
 
       expect(elements.length).toBeGreaterThan(0);
-      const context = { settings: defaultSettings };
+      const context = { config: defaultConfig };
 
       expect(elements.map((element) => validation.condition(element.cloneNode(true) as HTMLElement, context))).toEqual(
         elements.map((element) => validation.condition(element, context)),

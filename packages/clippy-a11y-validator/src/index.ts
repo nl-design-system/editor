@@ -24,7 +24,7 @@ export type {
   LocaleOptions,
   ValidatorConstructorOptions,
   ValidatorRunOptions,
-  ValidatorSettings,
+  ValidatorConfig,
 } from './types/validator.ts';
 export type {
   ByLocale,

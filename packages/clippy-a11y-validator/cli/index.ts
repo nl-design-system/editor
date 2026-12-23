@@ -4,7 +4,7 @@ import {
   getAlternativeCorrections,
   getPrimaryCorrection,
   Validator,
-  type ValidatorSettings,
+  type ValidatorConfig,
 } from '@nl-design-system-community/clippy-a11y-validator';
 import { createTwoFilesPatch, FILE_HEADERS_ONLY } from 'diff';
 import { Window } from 'happy-dom';
@@ -89,23 +89,23 @@ function fail(message: string): never {
   process.exit(EXIT_CODE.error);
 }
 
-async function loadSettings(file: string): Promise<ValidatorSettings> {
+async function loadConfig(file: string): Promise<ValidatorConfig> {
   const path = resolve(file);
   if (!existsSync(path)) fail(`Could not read ${path}.`);
 
-  let config: { default?: unknown };
+  let configModule: { default?: unknown };
   try {
-    config = (await import(/* @vite-ignore */ pathToFileURL(path).href)) as { default?: unknown };
+    configModule = (await import(/* @vite-ignore */ pathToFileURL(path).href)) as { default?: unknown };
   } catch (error) {
     fail(`Could not load ${file}: ${firstLineOf(error)}`);
   }
 
-  const settings = config.default;
-  if (typeof settings !== 'object' || settings === null || Array.isArray(settings)) {
+  const config = configModule.default;
+  if (typeof config !== 'object' || config === null || Array.isArray(config)) {
     fail(`${file} expects a default export of an object of settings.`);
   }
 
-  const { maxHeadingLength, topHeadingLevel, ...unknown } = settings as Record<string, unknown>;
+  const { maxHeadingLength, topHeadingLevel, ...unknown } = config as Record<string, unknown>;
   const [unknownSetting] = Object.keys(unknown);
 
   if (unknownSetting !== undefined) fail(`${file} has an unknown setting: ${unknownSetting}.`);
@@ -116,7 +116,7 @@ async function loadSettings(file: string): Promise<ValidatorSettings> {
     fail(`topHeadingLevel in ${file} expects a whole number from 1 to 6.`);
   }
 
-  return settings as ValidatorSettings;
+  return config as ValidatorConfig;
 }
 
 /**
@@ -173,11 +173,11 @@ async function collectViolations(
   skip: readonly string[],
   rootSelectors?: string[],
   verbose?: boolean,
-  settings?: ValidatorSettings,
+  config?: ValidatorConfig,
 ) {
   const byFile: ({ file: string } & Awaited<ReturnType<typeof validateDocument>>)[] = [];
   for (const file of files) {
-    byFile.push({ file, ...(await validateDocument(file, fix, skip, rootSelectors, verbose, settings)) });
+    byFile.push({ file, ...(await validateDocument(file, fix, skip, rootSelectors, verbose, config)) });
   }
 
   return byFile;
@@ -189,7 +189,7 @@ async function validateDocument(
   skip: readonly string[],
   rootSelectors: string[] = ['body'],
   verbose: boolean = false,
-  settings: ValidatorSettings = {},
+  config: ValidatorConfig = {},
 ) {
   const fileContent = await readFile(file, 'utf8');
   const document = new DOMParser().parseFromString(fileContent, 'text/html');
@@ -214,7 +214,7 @@ async function validateDocument(
     }
   }
 
-  const validator = new Validator({ settings, validations: Object.values(coreValidations) });
+  const validator = new Validator({ config, validations: Object.values(coreValidations) });
   const roots = Array.from(document.querySelectorAll(rootSelectors.join(', ')));
   const violations = validator.validate(roots);
 
@@ -282,9 +282,9 @@ if (positionals.length === 0) fail(`Missing path argument.\n\n${help()}`);
 
 const configFile = values['config'] ?? (existsSync(CONFIG_FILE) ? CONFIG_FILE : undefined);
 
-const settings: ValidatorSettings = {
+const config: ValidatorConfig = {
   topHeadingLevel: 1,
-  ...(configFile === undefined ? {} : await loadSettings(configFile)),
+  ...(configFile === undefined ? {} : await loadConfig(configFile)),
 };
 
 const files = positionals.flatMap((argument) => {
@@ -306,7 +306,7 @@ const results = await collectViolations(
   values['skip'] ?? [],
   values['root'],
   values['verbose'] ?? false,
-  settings,
+  config,
 ).catch((error: unknown) => fail(firstLineOf(error)));
 
 let total = 0;

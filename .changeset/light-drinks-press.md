@@ -2,7 +2,7 @@
 "@nl-design-system-community/clippy-a11y-validator": minor
 ---
 
-Add validator settings to tune the rules to your content, e.g. `new Validator({ settings: { maxHeadingLength: 90 } })`:
+Add validator settings to tune the rules to your content, e.g. `new Validator({ config: { maxHeadingLength: 90 } })`:
 
 - `maxHeadingLength` sets the maximum length for `HEADING_SHOULD_NOT_BE_TOO_LONG`, 60 by default.
 - `topHeadingLevel` is the level the outline starts at, `1` to `6`, `2` by default for content below the page's own

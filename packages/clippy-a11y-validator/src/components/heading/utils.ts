@@ -3,14 +3,14 @@ import type {
   ValidationCondition,
   ValidationContext,
 } from '../../types/validation.ts';
+import { defaultConfig } from '../../config.ts';
 import { selectors } from '../../consts/selectors.ts';
-import { defaultSettings } from '../../settings.ts';
 import { changeTagName, trimmedText } from '../../utils/dom.ts';
 
 /** The deepest level the HTML heading elements offer, so a correction never proposes an `h7`. */
 const MAX_HEADING_LEVEL = 6;
 
-export const hasHeadingLength = (element: Element, maxLength: number = defaultSettings.maxHeadingLength): boolean =>
+export const hasHeadingLength = (element: Element, maxLength: number = defaultConfig.maxHeadingLength): boolean =>
   trimmedText(element).length <= maxLength;
 
 export const headingLevel = (element: Element): number => Number.parseInt(element.tagName.slice(1), 10);
