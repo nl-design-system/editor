@@ -7,7 +7,7 @@ import { messages } from './messages.ts';
 
 export const paragraphShouldNotResembleList = defineValidation({
   condition: not(resemblesListItem),
-  corrections: [
+  corrections: (paragraph) => [
     {
       execute:
         (paragraph, { subsequentSiblingMatches }) =>
@@ -18,6 +18,9 @@ export const paragraphShouldNotResembleList = defineValidation({
             subsequentSiblingMatches(paragraph.localName),
           ),
       label: { en: 'Convert to list', nl: 'Omzetten naar lijst' },
+      solutionId: isOrderedListItem(paragraph)
+        ? '77ec1d80-1931-40f3-bf4a-502cdffb98c6'
+        : 'e7347d49-e751-4f82-9105-0f8ef77e3bba',
     },
   ],
   documentationId: 'af5a0a05-bf3a-4218-b0de-f635f00a1456',
