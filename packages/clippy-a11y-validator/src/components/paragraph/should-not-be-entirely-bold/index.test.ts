@@ -24,6 +24,14 @@ describe('paragraphShouldNotBeEntirelyBold', () => {
     expect(validate(`<h1>Titel</h1><p><b class="nl-paragraph__lead">${LONG}</b></p><p>${LONG}</p>`)).toHaveLength(0);
   });
 
+  it('accepts an entirely bold lead after a paragraph in the heading group', () => {
+    expect(
+      validate(
+        `<hgroup><h1>Titel</h1><p><span>Community</span></p></hgroup><p><b class="nl-paragraph__lead">${LONG}</b></p>`,
+      ),
+    ).toHaveLength(0);
+  });
+
   it('flags an entirely bold paragraph after the first', () => {
     expect(validate(`<p><b>${LONG}</b></p><p><b>${LONG}</b></p>`)).toHaveLength(1);
   });
