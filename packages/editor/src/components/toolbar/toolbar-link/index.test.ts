@@ -60,7 +60,7 @@ describe('<clippy-toolbar-link>', () => {
     });
 
     it('URL input accepts typed value', async () => {
-      const urlInput = page.getByRole('textbox', { name: 'URL', exact: true });
+      const urlInput = page.getByRole('textbox', { name: 'URL (verplicht)', exact: true });
       await user.type(urlInput, 'https://example.com');
       expect(urlInput).toHaveValue('https://example.com');
     });
@@ -110,7 +110,7 @@ describe('<clippy-toolbar-link>', () => {
     });
 
     it('closes after submitting a valid URL', async () => {
-      await user.type(page.getByRole('textbox', { name: 'URL', exact: true }), 'https://example.com');
+      await user.type(page.getByRole('textbox', { name: 'URL (verplicht)', exact: true }), 'https://example.com');
       await user.click(page.getByRole('button', { name: 'Link toevoegen' }));
       await vi.waitFor(() => {
         expect(page.getByLabelText('Link invoegen/bewerken')).not.toHaveAttribute('open');
@@ -138,7 +138,7 @@ describe('<clippy-toolbar-link>', () => {
     });
 
     it('populates URL from active link', () => {
-      expect(page.getByRole('textbox', { name: 'URL', exact: true })).toHaveValue('https://example.com');
+      expect(page.getByRole('textbox', { name: 'URL (verplicht)', exact: true })).toHaveValue('https://example.com');
     });
 
     it('renders link text preview with link content', () => {
