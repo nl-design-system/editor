@@ -41,4 +41,9 @@ export default css`
       background: var(--basis-color-accent-1-border-subtle);
     }
   }
+
+  clippy-toggletip {
+    --clippy-toggletip-font-size: var(--basis-text-font-size-md);
+    --clippy-toggletip-line-height: var(--basis-text-line-height-md);
+  }
 `;

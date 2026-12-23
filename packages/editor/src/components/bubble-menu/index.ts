@@ -20,6 +20,7 @@ import { CustomEvents } from '@/events';
 import { isMacOS } from '@/utils/isMacOS';
 import '@nl-design-system-community/clippy-components/clippy-button';
 import '@nl-design-system-community/clippy-components/clippy-icon';
+import '@nl-design-system-community/clippy-components/clippy-toggletip';
 import bubbleMenuStyles from './styles';
 
 type ImageLayout = 'break' | ImageAlignment;
@@ -129,19 +130,22 @@ export class ImageBubbleMenu extends LitElement {
       <div class="bubble-menu__group" role="group" aria-label=${label} focusgroup="toolbar inline wrap">
         ${layouts.map(
           (layout) => html`
-            <clippy-button
-              .pressed=${isPressed(layout, alignment)}
-              .disabled=${disabled}
-              @click="${() => this.#setAlignment(layout)}"
-              ${layout === 'break' ? ref(this.#focusNode) : nothing}
-              toggle
-              icon-only
-              size="small"
-              purpose="subtle"
-            >
-              <clippy-icon slot="iconStart">${unsafeSVG(alignmentIcons[layout])}</clippy-icon>
-              ${this.#getAlignmentLabel(layout)}
-            </clippy-button>
+            <clippy-toggletip>
+              <clippy-button
+                .pressed=${isPressed(layout, alignment)}
+                .disabled=${disabled}
+                @click="${() => this.#setAlignment(layout)}"
+                ${layout === 'break' ? ref(this.#focusNode) : nothing}
+                toggle
+                icon-only
+                size="small"
+                purpose="subtle"
+              >
+                <clippy-icon slot="iconStart">${unsafeSVG(alignmentIcons[layout])}</clippy-icon>
+                ${this.#getAlignmentLabel(layout)}
+              </clippy-button>
+              <span slot="content">${this.#getAlignmentLabel(layout)}</span>
+            </clippy-toggletip>
           `,
         )}
       </div>
@@ -162,10 +166,13 @@ export class ImageBubbleMenu extends LitElement {
       >
         ${this.#renderGroup(msg('Text wrapping'), wrapLayouts, alignment)}
         ${this.#renderGroup(msg('Alignment'), breakLayouts, alignment, isFloating(alignment))}
-        <clippy-button @click=${this.#editImage} icon-only size="small" purpose="subtle">
-          <clippy-icon slot="iconStart">${unsafeSVG(EditIcon)}</clippy-icon>
-          ${msg('Edit image')}
-        </clippy-button>
+        <clippy-toggletip>
+          <clippy-button @click=${this.#editImage} icon-only size="small" purpose="subtle">
+            <clippy-icon slot="iconStart">${unsafeSVG(EditIcon)}</clippy-icon>
+            ${msg('Edit image')}
+          </clippy-button>
+          <span slot="content">${msg('Edit image')}</span>
+        </clippy-toggletip>
       </div>
     `;
   }

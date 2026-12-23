@@ -201,6 +201,18 @@ describe('<clippy-bubble-menu>', () => {
     expect(button.matches(':focus-visible')).toBe(true);
   });
 
+  it('shows the name of a hovered button in a tooltip', async () => {
+    await user.hover(toolbar().getByRole('button', { name: 'Afbeelding bewerken' }));
+
+    await waitFor(() => expect(page.getByRole('tooltip')).toBeVisible());
+    const content = page
+      .getByRole('tooltip')
+      .element()
+      .querySelector<HTMLSlotElement>('slot[name="content"]')!
+      .assignedElements();
+    expect(content.map((element) => element.textContent?.trim())).toEqual(['Afbeelding bewerken']);
+  });
+
   describe('keyboard', () => {
     beforeEach(() => {
       globalThis.dispatchEvent(new CustomEvent(CustomEvents.FOCUS_BUBBLE_MENU));
