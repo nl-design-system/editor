@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process';
-import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -220,6 +220,20 @@ describe('validate-html', () => {
 
     expect(stdout).toContain('48 issue(s) found in 2 document(s).');
   });
+
+  it('frees each document once validated, even one with a custom element that is never defined', async () => {
+    const directory = mkdtempSync(join(tmpdir(), 'clippy-validate-html-'));
+    const page = `<main><h1>Titel</h1><my-element>${'<p>Een alinea met gewone tekst.</p>'.repeat(3000)}</my-element></main>`;
+    for (let index = 0; index < 100; index++) writeFileSync(join(directory, `${index}.html`), page);
+
+    try {
+      const { stdout } = await promisify(execFile)(process.execPath, ['--max-old-space-size=128', CLI, directory]);
+
+      expect(stdout).toContain('0 issue(s) found in 100 document(s).');
+    } finally {
+      rmSync(directory, { force: true, recursive: true });
+    }
+  }, 60_000);
 
   it('drops the elements matching --skip before validating', async () => {
     const { code, stdout } = await run(FIXTURE, '--skip', 'article');
