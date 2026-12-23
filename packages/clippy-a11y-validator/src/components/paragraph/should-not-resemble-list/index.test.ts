@@ -24,6 +24,24 @@ describe('paragraphShouldNotResembleList', () => {
     expect(violation?.corrections?.map(({ label }) => label)).toEqual(['Omzetten naar lijst']);
   });
 
+  it('points its correction at the bulleted list solution for bullets', () => {
+    const [violation] = validate('<p>- een<br>- twee</p>');
+
+    expect(violation?.corrections?.map(({ solutionId }) => solutionId)).toEqual([
+      'e7347d49-e751-4f82-9105-0f8ef77e3bba',
+    ]);
+    expect(violation?.messages.solutions?.[0]).toContain('Verander de regels in een opsomming.');
+  });
+
+  it('points its correction at the numbered list solution for numbers', () => {
+    const [violation] = validate('<p>1. een<br>2. twee</p>');
+
+    expect(violation?.corrections?.map(({ solutionId }) => solutionId)).toEqual([
+      '77ec1d80-1931-40f3-bf4a-502cdffb98c6',
+    ]);
+    expect(violation?.messages.solutions?.[0]).toContain('Verander de regels in een genummerde lijst.');
+  });
+
   it('flags each bullet paragraph that is continued by the next one', () => {
     expect(validate('<p>- een</p><p>- twee</p><p>- drie</p>')).toHaveLength(2);
   });
