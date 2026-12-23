@@ -201,12 +201,16 @@ export class ToolbarLink extends LitElement {
                         <label class="utrecht-form-label">${msg('Preview')}</label>
                       </div>
                       <div class="toolbar-link__preview" aria-label=${msg('Link text example')}>
-                        <a class="nl-link" href=${this.url} title=${this.linkTitle} target=${this.target}
-                          >${this.text}</a
+                        <a
+                          class="nl-link"
+                          href=${this.url}
+                          title=${this.linkTitle}
+                          target="_blank"
+                          aria-label=${`${this.text} ${msg('(opens in a new tab)')}`}
+                          >${this.text}<clippy-icon class="toolbar-link__preview-icon"
+                            >${unsafeSVG(ExternalLinkIcon)}</clippy-icon
+                          ></a
                         >
-                        <a class="nl-link" href=${this.url} target="_blank">
-                          <clippy-icon class="toolbar-link__preview-icon">${unsafeSVG(ExternalLinkIcon)}</clippy-icon>
-                        </a>
                       </div>
                     </div>
                   `
