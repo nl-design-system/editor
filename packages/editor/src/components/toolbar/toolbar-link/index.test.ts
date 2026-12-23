@@ -147,6 +147,15 @@ describe('<clippy-toolbar-link>', () => {
       expect(textPreview).toHaveTextContent('world');
     });
 
+    it('renders the preview as a single named link that opens in a new tab', () => {
+      const links = page.getByLabelText('Voorbeeld linktekst').getByRole('link');
+      expect(links.elements()).toHaveLength(1);
+      expect(links).toHaveAccessibleName('world (opent in een nieuw tabblad)');
+      expect(links).toHaveAttribute('href', 'https://example.com');
+      expect(links).toHaveAttribute('target', '_blank');
+      expect(links.element().querySelector('clippy-icon')).not.toBeNull();
+    });
+
     it('shows "Bijwerken" submit button', () => {
       expect(page.getByRole('button', { name: 'Bijwerken' })).toBeInTheDocument();
     });

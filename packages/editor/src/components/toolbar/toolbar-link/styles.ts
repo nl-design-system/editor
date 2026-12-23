@@ -4,7 +4,6 @@ export const linkDialogStyles = css`
   .toolbar-link__preview {
     display: inline-flex;
     align-items: center;
-    gap: var(--basis-space-inline-lg);
     padding-inline: var(--basis-space-inline-lg);
     padding-block: var(--basis-space-block-md);
     border: 2px solid var(--basis-color-accent-1-border-default);
@@ -19,8 +18,8 @@ export const linkDialogStyles = css`
   }
 
   .toolbar-link__preview-icon {
-    flex-shrink: 0;
-    color: var(--basis-color-default-border-default);
+    margin-inline-start: var(--basis-space-inline-sm);
+    vertical-align: middle;
   }
 
   .toolbar-link__actions {
