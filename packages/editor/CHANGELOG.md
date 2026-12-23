@@ -1,5 +1,23 @@
 # @nl-design-system-community/editor
 
+## 5.0.0
+
+### Major Changes
+
+- 90a9163: De zijbalk is nu een dialoog in plaats van een region. Op een smal scherm bedekt hij de pagina als modale dialoog, zodat je met Tab niet meer op de pagina erachter komt, en sluit hij als je Focus of een onderdeel van het documentoverzicht kiest, zodat de focus naar die inhoud gaat; de optie `focusViolation(violation)` heet nu `focusContent(element)`.
+
+### Patch Changes
+
+- 06c29c4: De knop voor toegankelijkheidsmeldingen staat nu op één lijn met de andere knoppen in de werkbalk.
+- 141cc97: De naam van de knop "Toon toegankelijkheidsmeldingen" bevat nu het aantal meldingen, zodat gebruikers van een schermlezer ook op de knop zelf horen dat er meldingen zijn.
+- 62c2117: De focusrand van de tabs in "Documentoverzicht" ("Kopstructuur", "Links", "Taalwijzigingen") wordt niet meer afgesneden door de tablijst, maar valt nu volledig binnen de tab.
+- fcd9f03: Show a border with sufficient contrast around pressed toolbar buttons and validation filters in the dark colour scheme, and show their full focus outline at the top of the drawer.
+- 97c696c: Het menu voor tekstuitlijning in de werkbalk heeft ook in het donkere kleurschema genoeg contrast en staat nu netjes onder de knop.
+- b5a44d0: Fix the text color of the keyboard shortcuts dialog, so its tables stay readable in dark mode.
+- e0bc9a2: The keyboard shortcuts dialog now fits narrow screens and 400% zoom: it no longer runs off the right edge, and the shortcut tables wrap their text.
+- c736bed: Knoppen in de werkbalk met alleen een icoon tonen bij hover en focus een toggletip met hun naam en, waar die er is, de sneltoets. De inhoud van de toggletip wordt ook als beschrijving van de knop voorgelezen.
+- dbed945: Je kunt het formaat van een afbeelding nu met het toetsenbord aanpassen: de velden "Breedte (px)" en "Hoogte (px)" in het venster "Afbeelding bewerken" veranderen de afbeelding direct in de editor.
+
 ## 4.1.0
 
 ### Minor Changes

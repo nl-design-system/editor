@@ -1,5 +1,22 @@
 # @nl-design-system-community/drupal-ckeditor-plugin
 
+## 0.7.8
+
+### Patch Changes
+
+- Updated dependencies [90a9163]
+- Updated dependencies [06c29c4]
+- Updated dependencies [141cc97]
+- Updated dependencies [62c2117]
+- Updated dependencies [fcd9f03]
+- Updated dependencies [97c696c]
+- Updated dependencies [b5a44d0]
+- Updated dependencies [e0bc9a2]
+- Updated dependencies [c736bed]
+- Updated dependencies [dbed945]
+  - @nl-design-system-community/editor@5.0.0
+  - @nl-design-system-community/ckeditor-plugin@0.5.8
+
 ## 0.7.7
 
 ### Patch Changes
