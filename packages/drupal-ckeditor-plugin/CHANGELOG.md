@@ -1,5 +1,12 @@
 # @nl-design-system-community/drupal-ckeditor-plugin
 
+## 0.7.11
+
+### Patch Changes
+
+- @nl-design-system-community/editor@5.1.2
+  - @nl-design-system-community/ckeditor-plugin@0.5.11
+
 ## 0.7.10
 
 ### Patch Changes

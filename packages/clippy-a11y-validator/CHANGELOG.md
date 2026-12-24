@@ -1,5 +1,11 @@
 # @nl-design-system-community/clippy-a11y-validator
 
+## 1.3.2
+
+### Patch Changes
+
+- 1c853e5: Paragraph should not be entirely bold now allows a bold lead as the first paragraph after every heading, not only at the start of the document.
+
 ## 1.3.1
 
 ### Patch Changes
