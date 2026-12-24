@@ -209,6 +209,19 @@ describe('<clippy-sidebar>', () => {
       await expect.poll(() => isModal(drawer)).toBe(true);
     });
 
+    it('returns focus to the element that opened it when Escape is pressed on slotted content', async () => {
+      const drawer = createDrawer('<button>Inhoud</button>');
+      document.body.append(drawer);
+      pageButton.focus();
+      drawer.open = true;
+      await drawer.updateComplete;
+      drawer.querySelector('button')!.focus();
+
+      await userEvent.keyboard('{Escape}');
+
+      expect(document.activeElement).toBe(pageButton);
+    });
+
     it('leaves the page reachable as soon as it closes while it is modal', async () => {
       const drawer = await openModalDrawer();
 

@@ -390,4 +390,29 @@ test.describe('Accessibility notifications', () => {
     await expect(validationsDrawer(page)).toBeHidden();
     await expect(page.locator('#clippy-editor-localhost').getByRole('textbox')).toBeFocused();
   });
+
+  test('closing the drawer returns focus to the gutter button that opened it', async ({ page }) => {
+    const toggle = page.locator('#clippy-editor-localhost clippy-validations-gutter').getByRole('button').nth(1);
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await expect(validationsDrawer(page)).toBeVisible();
+
+    await validationsDrawer(page).getByRole('button', { name: 'Sluiten' }).click();
+
+    await expect(validationsDrawer(page)).toBeHidden();
+    await expect(toggle).toBeFocused();
+  });
+
+  test('Escape on a message returns focus to the gutter button that opened the drawer', async ({ page }) => {
+    const toggle = page.locator('#clippy-editor-localhost clippy-validations-gutter').getByRole('button').nth(1);
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await expect(validationsDrawer(page)).toBeVisible();
+
+    await focusButton(page).getByRole('button').focus();
+    await page.keyboard.press('Escape');
+
+    await expect(validationsDrawer(page)).toBeHidden();
+    await expect(toggle).toBeFocused();
+  });
 });
