@@ -9,7 +9,7 @@ let list: ValidationsList;
 const show = async (...titles: string[]) => {
   list.violationsMap = new Map(
     titles.map((title) => {
-      const corrections = [{ execute: () => {}, label: `Herstel ${title}` }];
+      const corrections = [{ execute: () => {}, label: `Herstel ${title}`, result: `${title} hersteld` }];
       return [document.createRange(), violation({ corrections, messages: { title } })];
     }),
   );
@@ -51,7 +51,7 @@ describe('<clippy-validations-list> after a correction', () => {
     await correct('A');
     await show();
 
-    await expect.poll(() => list.shadowRoot!.activeElement?.tagName).toBe('P');
+    await expect.poll(() => list.shadowRoot!.activeElement?.textContent).toContain('A hersteld.');
   });
 
   it('leaves focus where the user moved it in the meantime', async () => {
@@ -70,5 +70,18 @@ describe('<clippy-validations-list> after a correction', () => {
     await show('B', 'C');
 
     expect(corrected.isConnected).toBe(false);
+  });
+
+  it('starts the name of the next card with the result, until focus leaves it', async () => {
+    const result = () =>
+      list.shadowRoot!.querySelector('clippy-validation-item')?.shadowRoot?.querySelector('[role="group"] > [hidden]')
+        ?.textContent;
+    await correct('A');
+    await show('B', 'C');
+    await expect.poll(focusedCard).toBe('B');
+    expect(result()).toBe('A hersteld.');
+
+    await correct('C');
+    await expect.poll(result).toBe('');
   });
 });

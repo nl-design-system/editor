@@ -59,6 +59,8 @@ export type FocusValidationItemInDrawerEvent = CustomEvent<FocusValidationItemIn
 
 export interface CorrectValidationIssueDetail {
   identifier?: string;
+  /** What to announce once the correction is applied. Absent when it is not finished right away. */
+  result?: string;
 }
 
 export type CorrectValidationIssueEvent = CustomEvent<CorrectValidationIssueDetail>;

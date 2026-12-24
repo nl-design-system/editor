@@ -416,7 +416,7 @@ test.describe('Accessibility notifications', () => {
     await expect(toggle).toBeFocused();
   });
 
-  test('a correction keeps the drawer open and focuses the next message', async ({ page }) => {
+  test('a correction keeps the drawer open, announces the result and focuses the next message', async ({ page }) => {
     await openValidationsDrawer(page);
     const firstItem = page.locator('clippy-sidebar[open] clippy-validation-item').first();
     const corrected = (await firstItem.getByRole('heading').textContent())!;
@@ -425,5 +425,6 @@ test.describe('Accessibility notifications', () => {
 
     await expect(firstItem.getByRole('heading')).not.toHaveText(corrected);
     await expect(firstItem.getByRole('group')).toBeFocused();
+    await expect(firstItem.locator('#validation-item-result')).not.toBeEmpty();
   });
 });
