@@ -39,7 +39,7 @@ declare global {
   }
 }
 
-const ariaDescribedBy = 'validation-item-header';
+const headingId = 'validation-item-header';
 const solutionId = 'validation-item-solution';
 
 /**
@@ -260,7 +260,7 @@ export class ValidationItem extends LitElement {
           href="${this.href}"
           target="_blank"
           rel="noreferrer"
-          aria-describedby=${ariaDescribedBy}
+          aria-describedby=${headingId}
         >
           ${msg('Extensive explanation')}
           <span class="sr-only">${msg('(opens in a new tab)')}</span>
@@ -280,7 +280,7 @@ export class ValidationItem extends LitElement {
           class="nl-button nl-button--subtle clippy-validation-item__solution-toggle"
           aria-expanded=${String(this.solutionExpanded)}
           aria-controls=${solutionId}
-          aria-describedby=${ariaDescribedBy}
+          aria-describedby=${headingId}
           @click=${this.#toggleSolution}
         >
           <clippy-icon class="nl-button__icon-start">${unsafeSVG(ChevronDownIcon)}</clippy-icon>
@@ -370,6 +370,8 @@ export class ValidationItem extends LitElement {
       <div
         ${ref(this.#listItemRef)}
         class="clippy-validation-item clippy-validation-item--${this.severity}"
+        role="group"
+        aria-labelledby=${headingId}
         tabindex="-1"
       >
         <div class="clippy-validation-item__title">
@@ -379,7 +381,7 @@ export class ValidationItem extends LitElement {
           >
             ${unsafeSVG(this.#getAlertIcon())}
           </span>
-          <h4 class="nl-heading nl-heading--level-4" id=${ariaDescribedBy} ${ref(this.#headingRef)}>
+          <h4 class="nl-heading nl-heading--level-4" id=${headingId} ${ref(this.#headingRef)}>
             <span class="sr-only">${this.#getSeverityPrefix()} </span>${this.heading}
           </h4>
         </div>

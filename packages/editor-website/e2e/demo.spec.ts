@@ -415,4 +415,15 @@ test.describe('Accessibility notifications', () => {
     await expect(validationsDrawer(page)).toBeHidden();
     await expect(toggle).toBeFocused();
   });
+
+  test('a correction keeps the drawer open and focuses the next message', async ({ page }) => {
+    await openValidationsDrawer(page);
+    const firstItem = page.locator('clippy-sidebar[open] clippy-validation-item').first();
+    const corrected = (await firstItem.getByRole('heading').textContent())!;
+
+    await firstItem.locator('clippy-button[purpose="primary"]').first().click();
+
+    await expect(firstItem.getByRole('heading')).not.toHaveText(corrected);
+    await expect(firstItem.getByRole('group')).toBeFocused();
+  });
 });
