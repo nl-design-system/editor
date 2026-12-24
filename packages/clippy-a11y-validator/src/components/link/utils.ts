@@ -8,6 +8,7 @@ const hasAriaLabel: ValidationCondition = (link) => !isEmptyOrWhitespace(link.ge
 
 const hasAriaLabelledby: ValidationCondition = (link) => {
   const root = link.getRootNode();
+  // aria-labelledby is an ID reference list: one or more IDs separated by whitespace.
   return (link.getAttribute('aria-labelledby') ?? '')
     .split(/\s+/)
     .filter(Boolean)
