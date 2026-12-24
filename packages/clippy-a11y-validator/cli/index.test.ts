@@ -99,8 +99,8 @@ describe('validate-html', () => {
 
   it('expects a standalone document that starts with an h1, unless topHeadingLevel says otherwise', async () => {
     const [standalone, embedded] = await Promise.all([
-      run(FIXTURE, '--skip', 'h1'),
-      run(FIXTURE, '--skip', 'h1', '--config', writeConfig('export default { topHeadingLevel: 2 };')),
+      run(FIXTURE, '--ignore', 'h1'),
+      run(FIXTURE, '--ignore', 'h1', '--config', writeConfig('export default { topHeadingLevel: 2 };')),
     ]);
 
     expect(standalone.stdout).toContain('info: HEADING_MUST_START_AT_LEVEL_ONE');
@@ -235,15 +235,15 @@ describe('validate-html', () => {
     }
   }, 60_000);
 
-  it('leaves the elements matching --skip out of the validation', async () => {
-    const { code, stdout } = await run(FIXTURE, '--skip', 'article');
+  it('leaves the elements matching --ignore out of the validation', async () => {
+    const { code, stdout } = await run(FIXTURE, '--ignore', 'article');
 
     expect(stdout).toContain('0 issue(s) found in 1 document(s).');
     expect(code).toBe(0);
   });
 
-  it('skips only what the selector matches', async () => {
-    const { stdout } = await run(FIXTURE, '--skip', 'section');
+  it('ignores only what the selector matches', async () => {
+    const { stdout } = await run(FIXTURE, '--ignore', 'section');
 
     expect(stdout).toContain('4 issue(s) found in 1 document(s).');
   });
@@ -280,10 +280,10 @@ describe('validate-html', () => {
 
   it('tunes the rules with --config', async () => {
     const [standard, tuned] = await Promise.all([
-      run(FIXTURE, '--skip', 'section'),
+      run(FIXTURE, '--ignore', 'section'),
       run(
         FIXTURE,
-        '--skip',
+        '--ignore',
         'section',
         '--config',
         writeConfig(
@@ -300,7 +300,7 @@ describe('validate-html', () => {
 
   it('tunes the rules with clippy-a11y-validator.config.ts in the working directory', async () => {
     const config = writeConfig('export default { maxHeadingLength: 10 };');
-    const { stdout } = await execute([FIXTURE, '--skip', 'section'], { cwd: join(config, '..') });
+    const { stdout } = await execute([FIXTURE, '--ignore', 'section'], { cwd: join(config, '..') });
 
     expect(stdout).toContain('info: HEADING_SHOULD_NOT_BE_TOO_LONG');
   });
@@ -346,7 +346,7 @@ describe('validate-html', () => {
   });
 
   it('exits with 0 when every issue found has info severity', async () => {
-    const { code, stdout } = await run(FIXTURE, '--skip', 'section');
+    const { code, stdout } = await run(FIXTURE, '--ignore', 'section');
 
     expect(stdout).toContain('info: PARAGRAPH_SHOULD_NOT_BE_EMPTY');
     expect(stdout).not.toMatch(/^(error|warning):/m);
@@ -355,8 +355,8 @@ describe('validate-html', () => {
 
   it('exits with 1 on warnings, unless --allow-warnings is given', async () => {
     const [strict, allowed] = await Promise.all([
-      run(FIXTURE, '--skip', 'section:last-of-type'),
-      run(FIXTURE, '--skip', 'section:last-of-type', '--allow-warnings'),
+      run(FIXTURE, '--ignore', 'section:last-of-type'),
+      run(FIXTURE, '--ignore', 'section:last-of-type', '--allow-warnings'),
     ]);
 
     expect(strict.stdout).toContain('warning: PARAGRAPH_SHOULD_NOT_BE_ENTIRELY_BOLD');
@@ -372,8 +372,8 @@ describe('validate-html', () => {
     expect(code).toBe(1);
   });
 
-  it('refuses a --skip that is not a valid CSS selector', async () => {
-    const { code, stderr } = await run(FIXTURE, '--skip', '[[nonsense');
+  it('refuses an --ignore that is not a valid CSS selector', async () => {
+    const { code, stderr } = await run(FIXTURE, '--ignore', '[[nonsense');
 
     expect(stderr).toContain('[[nonsense is not a valid CSS selector.');
     expect(stderr).not.toContain('at UtilityScript');

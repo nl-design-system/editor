@@ -44,8 +44,7 @@ Options:
   --config <path>   Tune the rules with the settings this module exports
                     by default. Without it, ${CONFIG_FILE}
                     in the working directory is used when it exists:
-                    ignores           a CSS selector to leave out, like
-                                      --skip
+                    ignores           selector to leave out, like --ignore
                     maxHeadingLength  report longer headings (default 60)
                     topHeadingLevel   level 1 to 6 the outline starts at;
                                       2 for content below a page's own
@@ -53,7 +52,8 @@ Options:
                                       document that must start with an h1)
   --root <selector> Use this CSS selector as starting point
                     Repeatable
-  --skip <selector> Leave everything matching this CSS selector out of the
+  --ignore <selector>
+                    Leave everything matching this CSS selector out of the
                     validation, on top of elements with data-clippy-ignore,
                     for demo or example markup that is wrong on purpose.
                     Repeatable
@@ -67,7 +67,7 @@ Exit codes:
   2                 The arguments are unusable
 
 Example:
-  clippy-validate-html dist --skip [slot=value]
+  clippy-validate-html dist --ignore [slot=value]
   `.trim();
 }
 
@@ -178,7 +178,7 @@ async function chooseCorrection({ html, labels, rule, severity, title }: Correct
 async function collectViolations(
   files: readonly string[],
   fix: boolean,
-  skip: readonly string[],
+  ignore: readonly string[],
   rootSelectors?: string[],
   verbose?: boolean,
   config?: ValidatorConfig,
@@ -187,7 +187,7 @@ async function collectViolations(
   for (const file of files) {
     const window = openWindow();
     try {
-      byFile.push({ file, ...(await validateDocument(file, fix, skip, rootSelectors, verbose, config)) });
+      byFile.push({ file, ...(await validateDocument(file, fix, ignore, rootSelectors, verbose, config)) });
     } finally {
       await window.happyDOM.close();
     }
@@ -199,7 +199,7 @@ async function collectViolations(
 async function validateDocument(
   file: string,
   fix: boolean,
-  skip: readonly string[],
+  ignore: readonly string[],
   rootSelectors: string[] = ['body'],
   verbose: boolean = false,
   config: ValidatorConfig = {},
@@ -211,7 +211,7 @@ async function validateDocument(
     console.log(`Validate ${file}`);
   }
 
-  const ignores = [config.ignores ?? '', ...skip].filter((selector) => selector !== '');
+  const ignores = [config.ignores ?? '', ...ignore].filter((selector) => selector !== '');
 
   for (const selector of [...ignores, ...rootSelectors]) {
     try {
@@ -277,8 +277,8 @@ const { positionals, values } = parseArgs({
     config: { type: 'string' },
     diff: { default: false, type: 'boolean' },
     help: { default: false, short: 'h', type: 'boolean' },
+    ignore: { multiple: true, type: 'string' },
     root: { multiple: true, type: 'string' },
-    skip: { multiple: true, type: 'string' },
     verbose: { default: false, short: 'v', type: 'boolean' },
   },
 });
@@ -313,7 +313,7 @@ if (files.length === 0) fail(`No HTML files found in ${positionals.join(', ')}.`
 const results = await collectViolations(
   files,
   values['diff'],
-  values['skip'] ?? [],
+  values['ignore'] ?? [],
   values['root'],
   values['verbose'] ?? false,
   config,
