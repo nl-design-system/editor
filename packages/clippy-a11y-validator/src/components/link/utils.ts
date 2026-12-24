@@ -7,12 +7,15 @@ import { hasAltText } from '../image/utils.ts';
 const hasAriaLabel: ValidationCondition = (link) => !isEmptyOrWhitespace(link.getAttribute('aria-label') ?? '');
 
 const hasAriaLabelledby: ValidationCondition = (link) => {
-  const root = link.getRootNode() as Document | DocumentFragment;
+  const root = link.getRootNode();
   return (link.getAttribute('aria-labelledby') ?? '')
     .split(/\s+/)
     .filter(Boolean)
     .some((id) => {
-      const label = root.getElementById(id);
+      const label =
+        root instanceof Document || root instanceof DocumentFragment
+          ? root.getElementById(id)
+          : (root as Element).querySelector<HTMLElement>(`#${CSS.escape(id)}`);
       return label !== null && hasTextContent(label);
     });
 };

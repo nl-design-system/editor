@@ -82,6 +82,16 @@ describe('linkShouldNotBeEmpty', () => {
     expect(validate(`<p>${markup}</p>`)).toHaveLength(expected);
   });
 
+  it('accepts a link named by aria-labelledby inside a detached element', () => {
+    fragment.remove();
+
+    expect(
+      validate(
+        '<p><span id="linkedin-label">LinkedIn</span><a href="/linkedin" aria-labelledby="linkedin-label"></a></p>',
+      ),
+    ).toHaveLength(0);
+  });
+
   it('removes the link when corrected', () => {
     const [violation] = validate('<p>Zie <a href="/paspoort"></a>hier</p>');
     violation?.corrections?.[0]?.execute();
