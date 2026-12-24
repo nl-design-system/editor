@@ -94,9 +94,18 @@ export const isEntirelyBold: ValidationCondition = (element) => isEntirelyFormat
 
 export const isEntirelyItalic: ValidationCondition = (element) => isEntirelyFormattedWith(element, selectors.ITALIC);
 
-/** A paragraph in an `hgroup` is part of its heading, such as a subtitle, so it does not count. */
-export const isFirstParagraph: DocumentValidationCondition = (_paragraph, { precedingMatches }) =>
-  precedingMatches(selectors.PARAGRAPH).every((paragraph) => paragraph.closest('hgroup') !== null);
+/** A paragraph in an `hgroup` is part of its heading, such as a subtitle. */
+const isPartOfHeading = (element: Element): boolean =>
+  element.matches(selectors.PARAGRAPH) && element.closest('hgroup') !== null;
+
+const precedingHeadingOrParagraph = ({ precedingMatches }: ValidationContext): HTMLElement | undefined =>
+  precedingMatches(`${selectors.HEADING}, ${selectors.PARAGRAPH}`).find((element) => !isPartOfHeading(element));
+
+/** True when no other paragraph comes between the paragraph and the preceding heading, or the start of the document. */
+export const isFirstParagraphOfSection: DocumentValidationCondition = (_paragraph, context) => {
+  const previous = precedingHeadingOrParagraph(context);
+  return previous === undefined || previous.matches(selectors.HEADING);
+};
 
 const isLineBreak = (node: Node): boolean => node instanceof Element && node.tagName === 'BR';
 

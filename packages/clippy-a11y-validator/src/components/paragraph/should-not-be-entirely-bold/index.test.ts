@@ -32,6 +32,16 @@ describe('paragraphShouldNotBeEntirelyBold', () => {
     ).toHaveLength(0);
   });
 
+  it('accepts an entirely bold first paragraph after every heading', () => {
+    expect(
+      validate(`<h1>Titel</h1><p><b>${LONG}</b></p><p>${LONG}</p><h2>Sectie</h2><p><b>${LONG}</b></p><p>${LONG}</p>`),
+    ).toHaveLength(0);
+  });
+
+  it('flags an entirely bold paragraph after the first paragraph of a section', () => {
+    expect(validate(`<h1>Titel</h1><p>${LONG}</p><h2>Sectie</h2><p>${LONG}</p><p><b>${LONG}</b></p>`)).toHaveLength(1);
+  });
+
   it('flags an entirely bold paragraph after the first', () => {
     expect(validate(`<p><b>${LONG}</b></p><p><b>${LONG}</b></p>`)).toHaveLength(1);
   });

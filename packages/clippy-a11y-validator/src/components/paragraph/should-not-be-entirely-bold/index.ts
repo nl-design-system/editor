@@ -4,14 +4,14 @@ import { not, or } from '../../../utils/combinators.ts';
 import { unwrapElement } from '../../../utils/dom.ts';
 import { paragraphValidationRules } from '../constants.ts';
 import { resemblesHeading } from '../should-not-resemble-heading/index.ts';
-import { convertToHeadingCorrections, isEntirelyBold, isFirstParagraph } from '../utils.ts';
+import { convertToHeadingCorrections, isEntirelyBold, isFirstParagraphOfSection } from '../utils.ts';
 import { messages } from './messages.ts';
 
 const isNotEntirelyBold = not(isEntirelyBold);
 
 /** A bold paragraph that reads as a heading is left to `PARAGRAPH_SHOULD_NOT_RESEMBLE_HEADING`. */
 export const paragraphShouldNotBeEntirelyBold = defineValidation({
-  condition: or(isNotEntirelyBold, resemblesHeading, isFirstParagraph),
+  condition: or(isNotEntirelyBold, resemblesHeading, isFirstParagraphOfSection),
   corrections: (_paragraph, context) => [
     {
       execute: (paragraph) => () => paragraph.querySelectorAll(selectors.BOLD).forEach(unwrapElement),
