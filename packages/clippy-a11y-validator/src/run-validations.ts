@@ -71,9 +71,9 @@ const validateElement = (
 };
 
 /** Whether `element` lies inside an element whose `data-clippy-ignore` lists `rule`. */
-const ignoresRule = (element: Element, rule: string): boolean => {
-  for (let current: Element | null = element; current !== null; current = current.parentElement) {
-    if (current.getAttribute('data-clippy-ignore')?.split(/\s+/).includes(rule)) return true;
+const ignoresRule = (element: HTMLElement, rule: string): boolean => {
+  for (let current: HTMLElement | null = element; current !== null; current = current.parentElement) {
+    if (current.dataset['clippyIgnore']?.split(/\s+/).includes(rule)) return true;
   }
   return false;
 };
