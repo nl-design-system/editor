@@ -32,10 +32,11 @@ export const headingLevelOptions = (
   return levels.sort((a, b) => Math.abs(a - currentLevel) - Math.abs(b - currentLevel));
 };
 
-export const changeHeadingLevelCorrections = (levels: number[]): ElementValidationCorrectionList =>
+export const changeHeadingLevelCorrections = (levels: number[], solutionId?: string): ElementValidationCorrectionList =>
   levels.map((level) => ({
     execute: (heading) => () => changeTagName(heading, `h${level}`),
     label: { en: `Change to heading level ${level}`, nl: `Omzetten naar kopniveau ${level}` },
+    solutionId,
   }));
 
 export const containsEmphasis: ValidationCondition = (element) =>
