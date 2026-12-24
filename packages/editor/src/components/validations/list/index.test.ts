@@ -63,4 +63,12 @@ describe('<clippy-validations-list> after a correction', () => {
 
     expect(document.activeElement).toBe(outside);
   });
+
+  it('replaces the corrected item, so a screen reader does not stay on its button', async () => {
+    const corrected = list.shadowRoot!.querySelector('clippy-validation-item')!;
+    await correct('A');
+    await show('B', 'C');
+
+    expect(corrected.isConnected).toBe(false);
+  });
 });
