@@ -70,6 +70,14 @@ const validateElement = (
   };
 };
 
+/** Whether `element` lies inside an element whose `data-clippy-ignore` lists `rule`. */
+const ignoresRule = (element: Element, rule: string): boolean => {
+  for (let current: Element | null = element; current !== null; current = current.parentElement) {
+    if (current.getAttribute('data-clippy-ignore')?.split(/\s+/).includes(rule)) return true;
+  }
+  return false;
+};
+
 /** One validation against one element, as a violation — or `undefined` when the element passes. */
 const toViolation = (
   validation: Validation,
@@ -106,7 +114,7 @@ export const runValidations = (
 
   return matchingElements(documentContent, '*', config.ignores).flatMap((element) =>
     applicable
-      .filter(({ selector }) => element.matches(selector))
+      .filter(({ rule, selector }) => element.matches(selector) && !ignoresRule(element, rule))
       .flatMap((validation) => toViolation(validation, element, documentContext, options) ?? []),
   );
 };

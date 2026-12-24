@@ -54,7 +54,7 @@ Options:
                     Repeatable
   --ignore <selector>
                     Leave everything matching this CSS selector out of the
-                    validation, on top of elements with data-clippy-ignore,
+                    validation, on top of data-clippy-ignore="true",
                     for demo or example markup that is wrong on purpose.
                     Repeatable
   --help, -h        Show this help

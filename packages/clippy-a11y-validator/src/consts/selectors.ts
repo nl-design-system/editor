@@ -5,7 +5,7 @@ export const selectors = {
   DESCRIPTION_TERM: 'dt',
   HEADING: 'h1, h2, h3, h4, h5, h6',
   HEADING_ONE: 'h1',
-  IGNORE: '[data-clippy-ignore]',
+  IGNORE: '[data-clippy-ignore~="true"]',
   IMAGE: 'img',
   ITALIC: 'em, i',
   LINK: 'a',

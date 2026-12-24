@@ -8,7 +8,7 @@ export type LocaleOptions = {
 
 /** Values the rules read when they run, so a host can tune them to its content. */
 export type ValidatorConfig = {
-  /** A selector for elements that are left out of validation, on top of the elements marked with `data-clippy-ignore`. */
+  /** A selector for elements that are left out of validation, on top of the elements marked with `data-clippy-ignore="true"`. */
   ignores?: string;
   /** Headings with more characters are reported by `HEADING_SHOULD_NOT_BE_TOO_LONG`. Defaults to 60. */
   maxHeadingLength?: number;
