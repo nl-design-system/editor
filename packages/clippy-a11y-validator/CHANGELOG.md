@@ -1,5 +1,11 @@
 # @nl-design-system-community/clippy-a11y-validator
 
+## 1.3.1
+
+### Patch Changes
+
+- 9bf4202: Link should not be empty no longer flags a link named by `aria-label` or `aria-labelledby`, such as an icon link.
+
 ## 1.3.0
 
 ### Minor Changes
