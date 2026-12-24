@@ -235,7 +235,7 @@ describe('validate-html', () => {
     }
   }, 60_000);
 
-  it('drops the elements matching --skip before validating', async () => {
+  it('leaves the elements matching --skip out of the validation', async () => {
     const { code, stdout } = await run(FIXTURE, '--skip', 'article');
 
     expect(stdout).toContain('0 issue(s) found in 1 document(s).');
@@ -246,6 +246,13 @@ describe('validate-html', () => {
     const { stdout } = await run(FIXTURE, '--skip', 'section');
 
     expect(stdout).toContain('4 issue(s) found in 1 document(s).');
+  });
+
+  it('leaves the elements matching ignores in the config out of the validation', async () => {
+    const { code, stdout } = await run(FIXTURE, '--config', writeConfig("export default { ignores: 'article' };"));
+
+    expect(stdout).toContain('0 issue(s) found in 1 document(s).');
+    expect(code).toBe(0);
   });
 
   it('validates only within the elements matching --root', async () => {
@@ -326,6 +333,7 @@ describe('validate-html', () => {
   });
 
   it.each([
+    ['export default { ignores: [".demo"] };', 'ignores', 'expects a CSS selector.'],
     ['export default { maxHeadingLength: "lang" };', 'maxHeadingLength', 'expects a positive whole number.'],
     ['export default { topHeadingLevel: 7 };', 'topHeadingLevel', 'expects a whole number from 1 to 6.'],
     ['export default { topHeadingLevel: 2.5 };', 'topHeadingLevel', 'expects a whole number from 1 to 6.'],
@@ -369,6 +377,13 @@ describe('validate-html', () => {
 
     expect(stderr).toContain('[[nonsense is not a valid CSS selector.');
     expect(stderr).not.toContain('at UtilityScript');
+    expect(code).toBe(2);
+  });
+
+  it('refuses ignores in the config that is not a valid CSS selector', async () => {
+    const { code, stderr } = await run(FIXTURE, '--config', writeConfig("export default { ignores: '[[nonsense' };"));
+
+    expect(stderr).toBe('[[nonsense is not a valid CSS selector.\n');
     expect(code).toBe(2);
   });
 

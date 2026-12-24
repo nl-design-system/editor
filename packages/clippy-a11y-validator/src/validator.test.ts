@@ -43,6 +43,14 @@ describe('Validator', () => {
     expect(validator.validate([fragment])).toEqual([]);
   });
 
+  it('ignores elements matching config.ignores on top of data-clippy-ignore, also for document rules', () => {
+    const validator = new Validator({ config: { ignores: '.demo' }, validations: Object.values(coreValidations) });
+    fragment.innerHTML =
+      '<h1>Pagina</h1><div class="demo"><h1>Voorbeeld</h1><p></p></div><div data-clippy-ignore><p></p></div>';
+
+    expect(validator.validate([fragment])).toEqual([]);
+  });
+
   it('reports violations in document order', () => {
     const validator = new Validator({
       validations: [coreValidations[HEADING_MUST_NOT_BE_EMPTY], coreValidations[PARAGRAPH_SHOULD_NOT_BE_EMPTY]],
@@ -121,7 +129,10 @@ describe('Validator', () => {
     new Validator({ validations: [spy] }).validate([fragment]);
 
     expect(received).toEqual([
-      [fragment.querySelector('h1'), { config: { maxHeadingLength: 60, topHeadingLevel: 2 } }],
+      [
+        fragment.querySelector('h1'),
+        { config: { ignores: '[data-clippy-ignore]', maxHeadingLength: 60, topHeadingLevel: 2 } },
+      ],
     ]);
   });
 

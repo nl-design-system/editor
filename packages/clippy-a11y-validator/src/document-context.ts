@@ -3,12 +3,15 @@ import type { Selector } from './types/selector.ts';
 import type { ValidationContext } from './types/validation.ts';
 import type { ValidatorConfig } from './types/validator.ts';
 import { defaultConfig } from './config.ts';
-import { selectors } from './consts/selectors.ts';
 
-export const matchingElements = (documentContent: readonly Fragment[], selector: Selector): HTMLElement[] =>
+export const matchingElements = (
+  documentContent: readonly Fragment[],
+  selector: Selector,
+  ignores: Selector,
+): HTMLElement[] =>
   documentContent.flatMap((fragment) =>
     [...fragment.querySelectorAll(selector)].filter(
-      (element): element is HTMLElement => element instanceof HTMLElement && !element.closest(selectors.IGNORE),
+      (element): element is HTMLElement => element instanceof HTMLElement && !element.closest(ignores),
     ),
   );
 
@@ -67,7 +70,7 @@ export class DocumentContext {
   #matchingElements(selector: Selector): HTMLElement[] {
     let matches = this.#matches.get(selector);
     if (matches === undefined) {
-      matches = matchingElements(this.#documentContent, selector);
+      matches = matchingElements(this.#documentContent, selector, this.#config.ignores);
       this.#matches.set(selector, matches);
     }
     return matches;

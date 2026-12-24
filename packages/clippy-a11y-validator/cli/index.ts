@@ -44,6 +44,8 @@ Options:
   --config <path>   Tune the rules with the settings this module exports
                     by default. Without it, ${CONFIG_FILE}
                     in the working directory is used when it exists:
+                    ignores           a CSS selector to leave out, like
+                                      --skip
                     maxHeadingLength  report longer headings (default 60)
                     topHeadingLevel   level 1 to 6 the outline starts at;
                                       2 for content below a page's own
@@ -51,7 +53,8 @@ Options:
                                       document that must start with an h1)
   --root <selector> Use this CSS selector as starting point
                     Repeatable
-  --skip <selector> Drop everything matching this CSS selector before validating,
+  --skip <selector> Leave everything matching this CSS selector out of the
+                    validation, on top of elements with data-clippy-ignore,
                     for demo or example markup that is wrong on purpose.
                     Repeatable
   --help, -h        Show this help
@@ -105,10 +108,11 @@ async function loadConfig(file: string): Promise<ValidatorConfig> {
     fail(`${file} expects a default export of an object of settings.`);
   }
 
-  const { maxHeadingLength, topHeadingLevel, ...unknown } = config as Record<string, unknown>;
+  const { ignores, maxHeadingLength, topHeadingLevel, ...unknown } = config as Record<string, unknown>;
   const [unknownSetting] = Object.keys(unknown);
 
   if (unknownSetting !== undefined) fail(`${file} has an unknown setting: ${unknownSetting}.`);
+  if (ignores !== undefined && typeof ignores !== 'string') fail(`ignores in ${file} expects a CSS selector.`);
   if (maxHeadingLength !== undefined && !(Number.isInteger(maxHeadingLength) && Number(maxHeadingLength) > 0)) {
     fail(`maxHeadingLength in ${file} expects a positive whole number.`);
   }
@@ -207,15 +211,9 @@ async function validateDocument(
     console.log(`Validate ${file}`);
   }
 
-  for (const selector of skip) {
-    try {
-      document.querySelectorAll(selector).forEach((element) => element.remove());
-    } catch {
-      throw new Error(`${selector} is not a valid CSS selector.`);
-    }
-  }
+  const ignores = [config.ignores ?? '', ...skip].filter((selector) => selector !== '');
 
-  for (const selector of rootSelectors) {
+  for (const selector of [...ignores, ...rootSelectors]) {
     try {
       document.querySelector(selector);
     } catch {
@@ -223,7 +221,10 @@ async function validateDocument(
     }
   }
 
-  const validator = new Validator({ config, validations: Object.values(coreValidations) });
+  const validator = new Validator({
+    config: { ...config, ignores: ignores.join(', ') },
+    validations: Object.values(coreValidations),
+  });
   const roots = Array.from(document.querySelectorAll(rootSelectors.join(', ')));
   const violations = validator.validate(roots);
 

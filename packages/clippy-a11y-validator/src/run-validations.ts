@@ -104,7 +104,7 @@ export const runValidations = (
   const applicable = validations.filter(({ severity }) => severities === undefined || severities.includes(severity));
   const documentContext = new DocumentContext(documentContent, config);
 
-  return matchingElements(documentContent, '*').flatMap((element) =>
+  return matchingElements(documentContent, '*', config.ignores).flatMap((element) =>
     applicable
       .filter(({ selector }) => element.matches(selector))
       .flatMap((validation) => toViolation(validation, element, documentContext, options) ?? []),
