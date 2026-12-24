@@ -522,6 +522,30 @@
         <source>Show <x id="0" equiv-text="${size}"/> accessibility notifications</source>
         <target>Toon <x id="0" equiv-text="${size}"/> toegankelijkheidsmeldingen</target>
       </trans-unit>
+      <trans-unit id="s5ade0290813d314f">
+        <source>Wrap text, image on the right</source>
+        <target>Tekst laten omlopen, afbeelding rechts</target>
+      </trans-unit>
+      <trans-unit id="sd81a907957b24942">
+        <source>Wrap text, image on the left</source>
+        <target>Tekst laten omlopen, afbeelding links</target>
+      </trans-unit>
+      <trans-unit id="s6da0239cc02de2fd">
+        <source>Image selected. Press <x id="0" equiv-text="${shortcut}"/> for the image options.</source>
+        <target>Afbeelding geselecteerd. Druk op <x id="0" equiv-text="${shortcut}"/> voor de afbeeldingsopties.</target>
+      </trans-unit>
+      <trans-unit id="s3a137600ab6b66f6">
+        <source>Text wrapping</source>
+        <target>Tekstomloop</target>
+      </trans-unit>
+      <trans-unit id="sf0a15fe5de5a118f">
+        <source>Break text</source>
+        <target>Tekst onderbreken</target>
+      </trans-unit>
+      <trans-unit id="sdf9bc5d9b7f3e3de">
+        <source>Alignment</source>
+        <target>Uitlijning</target>
+      </trans-unit>
       <trans-unit id="s2976eabb2709bf61">
         <source>(required)</source>
         <target>(verplicht)</target>

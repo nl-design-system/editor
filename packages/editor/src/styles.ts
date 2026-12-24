@@ -47,6 +47,37 @@ export default css`
     outline: none;
   }
 
+  [data-resize-container][data-alignment] img {
+    float: none !important;
+    margin: 0 !important;
+  }
+
+  [data-resize-container][data-alignment='center'],
+  [data-resize-container][data-alignment='end'] {
+    display: flex !important;
+    inline-size: fit-content;
+  }
+
+  [data-resize-container][data-alignment='center'] {
+    margin-inline: auto;
+  }
+
+  [data-resize-container][data-alignment='end'] {
+    margin-inline-start: auto;
+  }
+
+  [data-resize-container][data-alignment='float-start'] {
+    float: inline-start;
+    margin-block-end: var(--basis-space-block-md);
+    margin-inline-end: var(--basis-space-inline-lg);
+  }
+
+  [data-resize-container][data-alignment='float-end'] {
+    float: inline-end;
+    margin-block-end: var(--basis-space-block-md);
+    margin-inline-start: var(--basis-space-inline-lg);
+  }
+
   [data-resizer] {
     background-color: transparent;
   }
