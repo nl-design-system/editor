@@ -59,6 +59,7 @@ export type FocusValidationItemInDrawerEvent = CustomEvent<FocusValidationItemIn
 
 export interface CorrectValidationIssueDetail {
   identifier?: string;
+  result?: string;
 }
 
 export type CorrectValidationIssueEvent = CustomEvent<CorrectValidationIssueDetail>;

@@ -416,7 +416,9 @@ test.describe('Accessibility notifications', () => {
     await expect(toggle).toBeFocused();
   });
 
-  test('a correction keeps the drawer open and focuses the next message', async ({ page }) => {
+  test('a correction keeps the drawer open and focuses its result, and closing that focuses the next message', async ({
+    page,
+  }) => {
     await openValidationsDrawer(page);
     const firstItem = page.locator('clippy-sidebar[open] clippy-validation-item').first();
     const corrected = (await firstItem.getByRole('heading').textContent())!;
@@ -424,6 +426,11 @@ test.describe('Accessibility notifications', () => {
     await firstItem.locator('clippy-button[purpose="primary"]').first().click();
 
     await expect(firstItem.getByRole('heading')).not.toHaveText(corrected);
+    const result = page.locator('clippy-sidebar[open] clippy-correction-result');
+    await expect(result.getByRole('group')).toBeFocused();
+
+    await result.getByRole('button').click();
+    await expect(result).toBeHidden();
     await expect(firstItem.getByRole('group')).toBeFocused();
   });
 });

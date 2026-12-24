@@ -122,6 +122,7 @@
 'sd4de7e5f58aa9a72': `Huidig venster`,
 'sd4f05efa968b90ff': str`Totaal ${0} toegankelijkheidsmeldingen gevonden.`,
 'sd6048d71ae60e1d2': `Doorhalen`,
+'sd644ab5009ef7d10': `Melding sluiten`,
 'sd6eb63a90ca07de1': `Lijst van taalwisselingen`,
 'sd79022be2c5470fc': `Werkbalk tekstbewerker`,
 'sd81a907957b24942': `Tekst laten omlopen, afbeelding links`,

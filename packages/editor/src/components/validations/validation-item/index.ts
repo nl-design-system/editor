@@ -147,7 +147,7 @@ export class ValidationItem extends LitElement {
       new CustomEvent<CorrectValidationIssueDetail>(CustomEvents.CORRECT_VALIDATION_ISSUE, {
         bubbles: true,
         composed: true,
-        detail: { identifier: this.identifier },
+        detail: { identifier: this.identifier, result: correction.result },
       }),
     );
     correction.execute();

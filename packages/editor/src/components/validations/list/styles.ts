@@ -8,5 +8,9 @@ export default css`
     margin-block: 0;
     padding-block: 0;
     padding-inline: 0;
+
+    &[hidden] {
+      display: none;
+    }
   }
 `;
