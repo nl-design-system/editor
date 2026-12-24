@@ -20,7 +20,6 @@ import { initializeLocale } from '@/localization';
 import { setDarkColorScheme, THEME_CLASSES, watchHostColorScheme } from '@/utils/colorScheme';
 import { debounce } from '@/utils/debounce';
 import { focusAndScrollIntoView } from '@/utils/focusAndScrollIntoView';
-import { ignores } from '@/utils/ignores';
 import { waitForMedia } from '@/utils/waitForMedia';
 import { runValidation, VALIDATION_TIMEOUT } from '@/validations';
 
@@ -180,10 +179,14 @@ export class ClippyHub {
       return;
     }
 
-    runValidation(this.#target, this.#validations, (reported) => {
-      const kept = new Map([...reported].filter(([, { element }]) => !ignores(element, this.#ignores)));
-      this.#violationsMap = this.#adaptViolations(kept);
-    });
+    runValidation(
+      this.#target,
+      this.#validations,
+      (reported) => {
+        this.#violationsMap = this.#adaptViolations(reported);
+      },
+      this.#ignores,
+    );
     this.#render();
   }
 

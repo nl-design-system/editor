@@ -79,6 +79,17 @@ describe('ClippyHub', () => {
     expect(hub.drawer!.querySelector('clippy-content-views')!.ignores).toBe('[data-clippy-ignore], .cms-ui');
   });
 
+  it('leaves an ignored element out of the rules about the whole document', async () => {
+    target.innerHTML = '<div class="cms-ui"><h1>Beheer</h1></div><h1>Titel</h1><p></p>';
+    const trigger = createTrigger();
+
+    hub = new ClippyHub({ identifier: IDENTIFIER, ignores: '.cms-ui', target });
+    hub.connect({ trigger });
+    await hub.validate();
+
+    expect(rulesIn(trigger.violationsMap)).toEqual([coreValidationRules.PARAGRAPH_SHOULD_NOT_BE_EMPTY]);
+  });
+
   it('leaves elements marked with data-clippy-ignore out by default', async () => {
     target.innerHTML = '<h1>Titel</h1><p></p><div data-clippy-ignore><p></p></div>';
     const trigger = createTrigger();

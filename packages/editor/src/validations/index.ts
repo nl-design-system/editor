@@ -44,7 +44,8 @@ const toEditorViolation = (violation: CoreViolation): Violation => {
 };
 
 /**
- * Validates `dom` with the validator package and hands the violations to `callback`.
+ * Validates `dom` with the validator package and hands the violations to `callback`. Elements matching
+ * `ignores` are left out, on top of those marked with `data-clippy-ignore`.
  *
  * A violation without a range is dropped: every consumer addresses a violation by its range.
  */
@@ -52,11 +53,13 @@ export const runValidation = (
   dom: HTMLElement,
   validations: readonly Validation[] | undefined,
   callback: (violations: ViolationsMap) => void,
+  ignores?: string,
 ): void => {
   const violations: ViolationsMap = new Map();
 
   try {
     const validator = new Validator({
+      ...(ignores === undefined ? {} : { config: { ignores } }),
       locale: getDocumentLang(),
       validations: validations ?? Object.values(coreValidations),
     });
