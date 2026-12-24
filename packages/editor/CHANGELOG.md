@@ -1,5 +1,19 @@
 # @nl-design-system-community/editor
 
+## 5.1.0
+
+### Minor Changes
+
+- 65ed25f: Fix and extend the image bubble menu. Images can wrap with text on the left or right, or break the text aligned left, centred or right; the alignment buttons are disabled while text wraps, and the active options are shown as pressed. Each group in the menu is a single Tab stop with arrow-key navigation, Escape returns to the image, and selecting an image announces the shortcut (Control+F9, Command+F9 on macOS) that moves focus to the menu.
+
+### Patch Changes
+
+- 0db61ed: Het voorbeeld in het venster "Link invoegen/bewerken" bestaat nu uit één link met een icoon. De aparte link met alleen een icoon en zonder toegankelijke naam is vervallen. De toegankelijke naam van de link vermeldt dat deze in een nieuw tabblad opent.
+- 1a4a56d: De verplichte velden "URL" in het venster "Link invoegen/bewerken" en "Bron" in het venster "Afbeelding invoegen" hebben nu "(verplicht)" in hun zichtbare label.
+- Updated dependencies [af077ea]
+- Updated dependencies [fb93f21]
+  - @nl-design-system-community/clippy-a11y-validator@1.3.0
+
 ## 5.0.0
 
 ### Major Changes
