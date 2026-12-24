@@ -14,6 +14,7 @@ export const descriptionTermMustHaveDescription = defineValidation({
           term.textContent = '...';
         }),
       label: { en: 'Add placeholder terms', nl: 'Tijdelijke termen toevoegen' },
+      result: { en: 'Placeholder terms added', nl: 'Tijdelijke termen toegevoegd' },
     },
   ],
   documentationId: '71b05efc-a912-4978-a483-f882abf8f7ab',

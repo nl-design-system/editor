@@ -204,6 +204,23 @@ describe('Validator', () => {
     expect(violation?.corrections?.[0]?.label).toBe('Edit');
   });
 
+  it('resolves the correction result into the active locale, filled in from the payload', () => {
+    const spy: Validation = {
+      condition: () => false,
+      corrections: [{ execute: () => () => {}, result: { en: 'Changed to {target}', nl: 'Omgezet naar {target}' } }],
+      messages: { nl: { title: 'x' } },
+      payload: () => ({ target: '<h2>' }),
+      rule: 'SPY',
+      scope: 'element',
+      selector: 'p',
+      severity: 'info',
+    };
+
+    const [violation] = new Validator({ locale: 'en', validations: [spy] }).validate([fragment]);
+
+    expect(violation?.corrections?.[0]?.result).toBe('Changed to <h2>');
+  });
+
   it('falls back to the fallback locale for a correction label', () => {
     const spy: Validation = {
       condition: () => false,

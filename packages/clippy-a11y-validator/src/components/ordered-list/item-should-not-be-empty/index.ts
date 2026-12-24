@@ -10,6 +10,7 @@ export const orderedListItemShouldNotBeEmpty = defineValidation({
     {
       execute: (item) => () => item.remove(),
       label: { en: 'Remove empty list item', nl: 'Leeg lijst-item verwijderen' },
+      result: { en: 'Empty list item removed', nl: 'Leeg lijst-item verwijderd' },
     },
   ],
   documentationId: 'd7c09976-3560-4e91-adcb-f2f97221cf65',

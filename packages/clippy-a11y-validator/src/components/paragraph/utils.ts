@@ -156,4 +156,5 @@ export const convertToHeadingCorrections = (context: ValidationContext): Element
   headingLevelOptions(context).map((level) => ({
     execute: (paragraph) => () => replaceWithHeading(paragraph, level),
     label: { en: `Convert to heading level ${level}`, nl: `Omzetten naar kopniveau ${level}` },
+    result: { en: `Paragraph converted to heading level ${level}`, nl: `Alinea omgezet naar kopniveau ${level}` },
   }));

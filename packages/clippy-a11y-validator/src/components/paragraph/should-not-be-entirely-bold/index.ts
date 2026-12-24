@@ -16,6 +16,7 @@ export const paragraphShouldNotBeEntirelyBold = defineValidation({
     {
       execute: (paragraph) => () => paragraph.querySelectorAll(selectors.BOLD).forEach(unwrapElement),
       label: { en: 'Remove bold', nl: 'Dikgedrukt verwijderen' },
+      result: { en: 'Bold removed', nl: 'Dikgedrukt verwijderd' },
     },
     ...convertToHeadingCorrections(context),
   ],
