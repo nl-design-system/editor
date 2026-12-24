@@ -1,4 +1,4 @@
-import type { Validation } from '@nl-design-system-community/clippy-a11y-validator';
+import { selectors, type Validation } from '@nl-design-system-community/clippy-a11y-validator';
 import type { Drawer } from '@/components/drawer';
 import type { ValidationsView } from '@/components/validations/view';
 import type { ViolationsMap } from '@/types/validation';
@@ -45,7 +45,7 @@ export interface ClippyHubOptions {
   createDrawer?: boolean;
   /**
    * A selector for elements inside `target` that are left out of validation and the Content views,
-   * on top of the elements marked with `data-clippy-ignore`.
+   * on top of the elements marked with `data-clippy-ignore="true"`.
    */
   ignores?: string;
   adaptViolations?: (violationsMap: ViolationsMap) => ViolationsMap;
@@ -57,7 +57,7 @@ export interface ClippyHubOptions {
   validations?: readonly Validation[];
 }
 
-const DEFAULT_IGNORES = '[data-clippy-ignore]';
+const DEFAULT_IGNORES = selectors.IGNORE;
 
 const identifiers = new Set<string>();
 

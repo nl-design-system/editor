@@ -45,7 +45,7 @@ const toEditorViolation = (violation: CoreViolation): Violation => {
 
 /**
  * Validates `dom` with the validator package and hands the violations to `callback`. Elements matching
- * `ignores` are left out, on top of those marked with `data-clippy-ignore`.
+ * `ignores` are left out, on top of those marked with `data-clippy-ignore="true"`.
  *
  * A violation without a range is dropped: every consumer addresses a violation by its range.
  */

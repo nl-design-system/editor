@@ -96,7 +96,7 @@ describe('PageReview', () => {
     review = createPageReview({ reviewIgnores: '.cms-ui' });
 
     await expect.poll(violationCount).toBe(1);
-    expect(contentViews()?.ignores).toBe('[data-clippy-ignore], .cms-ui');
+    expect(contentViews()?.ignores).toBe('[data-clippy-ignore~="true"], .cms-ui');
   });
 
   it('falls back to the main content region when the Review root selector matches nothing', async () => {
