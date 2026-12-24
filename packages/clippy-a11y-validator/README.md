@@ -160,6 +160,9 @@ always receives the context, so a fix can depend on the document even when the i
 `corrections` can also be a function of the element and the context, for fixes whose number or wording depends on the
 document, such as one correction per heading level the element can move to.
 
+A correction can name a `label` for the control that runs it, such as "Remove empty heading", and a `result` to announce
+once it is applied, such as "Empty heading removed". Leave `result` out for a fix that only opens a dialog.
+
 ## Rules
 
 Each rule lives in its own folder under [`src/components`](src/components), grouped by element, e.g.

@@ -11,6 +11,7 @@ export const paragraphShouldNotContainUnderlinedText = defineValidation({
     {
       execute: (underline) => () => unwrapElement(underline),
       label: { en: 'Remove underline', nl: 'Onderstreping verwijderen' },
+      result: { en: 'Underline removed', nl: 'Onderstreping verwijderd' },
     },
   ],
   documentationId: 'fe56a126-ed5b-406f-8240-fedd5b25d7cd',

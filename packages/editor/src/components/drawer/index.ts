@@ -90,6 +90,7 @@ export class Drawer extends LitElement {
   }
 
   readonly #close = () => {
+    this.focus();
     this.open = false;
     this.dispatchEvent(new Event('close', { bubbles: true, composed: true }));
   };

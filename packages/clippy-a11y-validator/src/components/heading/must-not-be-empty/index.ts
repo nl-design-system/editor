@@ -10,6 +10,7 @@ export const headingMustNotBeEmpty = defineValidation({
     {
       execute: (heading) => () => heading.remove(),
       label: { en: 'Remove empty heading', nl: 'Lege kop verwijderen' },
+      result: { en: 'Empty heading removed', nl: 'Lege kop verwijderd' },
     },
   ],
   documentationId: 'c4ef9fcd-016e-4f8f-aea7-6f7e5bcd6fe2',

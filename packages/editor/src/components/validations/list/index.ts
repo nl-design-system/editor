@@ -2,13 +2,15 @@ import type { ValidationSeverity } from '@nl-design-system-community/clippy-a11y
 import { localized, msg, str } from '@lit/localize';
 import paragraphStyle from '@nl-design-system-candidate/paragraph-css/paragraph.css?inline';
 import { safeCustomElement } from '@nl-design-system-community/clippy-components/lib/decorators';
-import { html, LitElement, unsafeCSS } from 'lit';
+import srOnly from '@nl-design-system-community/clippy-components/lib/sr-only';
+import { html, LitElement, nothing, unsafeCSS, type PropertyValues } from 'lit';
 import { property } from 'lit/decorators.js';
 import '@/components/validations/validation-item';
+import { keyed } from 'lit/directives/keyed.js';
 import { map } from 'lit/directives/map.js';
 import type { ValidationItem } from '@/components/validations/validation-item';
 import type { ViolationsMap } from '@/types/validation';
-import { CustomEvents, type FocusValidationItemInListEvent } from '@/events';
+import { CustomEvents, type CorrectValidationIssueEvent, type FocusValidationItemInListEvent } from '@/events';
 import { rangesEqual } from '@/utils/ranges';
 import listStyles from './styles';
 
@@ -25,7 +27,8 @@ declare global {
  * `<clippy-validation-item>` elements, optionally filtered by severity or a
  * focused validation group. Listens to the global
  * `CustomEvents.FOCUS_VALIDATION_ITEM_IN_LIST` event to scroll and focus the
- * matching item.
+ * matching item. Once a correction is applied and the violations are updated, it
+ * moves focus to the next item, whose name then starts with the result.
  *
  * @tag clippy-validations-list
  *
@@ -37,7 +40,7 @@ declare global {
 @localized()
 @safeCustomElement(tag)
 export class ValidationsList extends LitElement {
-  static override readonly styles = [listStyles, unsafeCSS(paragraphStyle)];
+  static override readonly styles = [listStyles, unsafeCSS(paragraphStyle), srOnly];
 
   /** The violations to list, pushed by the Drawer. */
   @property({ attribute: false })
@@ -57,24 +60,68 @@ export class ValidationsList extends LitElement {
    */
   @property({ attribute: false }) focusedValidationGroup: Range[] | null = null;
 
+  /** The correction whose effect the next violations show. */
+  #correction?: { index: number; result?: string };
+
+  #result?: string;
+
+  #listKey = 0;
+
   override connectedCallback() {
     super.connectedCallback();
+    this.addEventListener(CustomEvents.CORRECT_VALIDATION_ISSUE, this.#rememberCorrection);
     globalThis.addEventListener(CustomEvents.FOCUS_VALIDATION_ITEM_IN_LIST, this.#handleFocusValidationItem);
   }
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    this.removeEventListener(CustomEvents.CORRECT_VALIDATION_ISSUE, this.#rememberCorrection);
     globalThis.removeEventListener(CustomEvents.FOCUS_VALIDATION_ITEM_IN_LIST, this.#handleFocusValidationItem);
+  }
+
+  get #items(): ValidationItem[] {
+    return [...(this.shadowRoot?.querySelectorAll('clippy-validation-item') ?? [])];
+  }
+
+  readonly #rememberCorrection = (event: Event) => {
+    const item = event.composedPath()[0] as ValidationItem;
+    const { result } = (event as CorrectValidationIssueEvent).detail;
+    this.#correction = { index: this.#items.indexOf(item), result };
+  };
+
+  override willUpdate(changed: PropertyValues<this>) {
+    if (!changed.has('violationsMap')) return;
+    this.#result = this.#correction?.result;
+    if (!this.#correction) return;
+    // The next item takes the place of the corrected one.
+    const nextIndex = this.#correction.index;
+    this.#correction = undefined;
+    // Focus has left the list when the correction opened a dialog, or when the user moved on.
+    if (!this.matches(':focus-within')) return;
+    // Renders new items, as a screen reader stays on a button that is reused for the next message.
+    this.#listKey++;
+    this.updateComplete.then(() => this.#focusItemAt(nextIndex)).catch(console.error);
+  }
+
+  /** Focuses the item at `index`, the last item when there are fewer, or the message that there are none. */
+  async #focusItemAt(index: number): Promise<void> {
+    const item = this.#items[index] ?? this.#items.at(-1);
+    if (!item) {
+      this.shadowRoot?.querySelector<HTMLElement>('.clippy-validations-list__empty')?.focus();
+      return;
+    }
+    item.correctionResult = this.#result;
+    await item.updateComplete;
+    item.focus();
   }
 
   readonly #handleFocusValidationItem = (event: Event) => {
     const { range } = (event as FocusValidationItemInListEvent).detail;
 
-    const items = this.shadowRoot?.querySelectorAll('clippy-validation-item');
-    const match = [...(items ?? [])].find((el) => (el as ValidationItem).range === range);
-    if (match instanceof HTMLElement) {
+    const match = this.#items.find((item) => item.range === range);
+    if (match) {
       match.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      (match as ValidationItem).focus();
+      match.focus();
     }
   };
 
@@ -88,29 +135,34 @@ export class ValidationsList extends LitElement {
 
     if (entries.length === 0) {
       const emptyMessage = msg(str`No validation issues found`);
-      return html`<p class="nl-paragraph">${emptyMessage}</p>`;
+      return html`<p class="nl-paragraph clippy-validations-list__empty" tabindex="-1">
+        ${this.#result ? html`<span class="sr-only">${this.#result}. </span>` : nothing}${emptyMessage}
+      </p>`;
     }
 
-    return html`
-      <ul class="clippy-validations-list" role="list">
-        ${map(entries, ([, { corrections, messages, range, severity }]) => {
-          const { explanation, href, solutions, title: heading } = messages;
-          return html`
-            <li class="clippy-validations-list__item">
-              <clippy-validation-item
-                .identifier=${this.identifier}
-                .range=${range}
-                .severity=${severity}
-                .heading=${heading}
-                .explanation=${explanation}
-                .solutions=${solutions}
-                .href=${href}
-                .corrections=${corrections}
-              ></clippy-validation-item>
-            </li>
-          `;
-        })}
-      </ul>
-    `;
+    return html`${keyed(
+      this.#listKey,
+      html`
+        <ul class="clippy-validations-list" role="list">
+          ${map(entries, ([, { corrections, messages, range, severity }]) => {
+            const { explanation, href, solutions, title: heading } = messages;
+            return html`
+              <li class="clippy-validations-list__item">
+                <clippy-validation-item
+                  .identifier=${this.identifier}
+                  .range=${range}
+                  .severity=${severity}
+                  .heading=${heading}
+                  .explanation=${explanation}
+                  .solutions=${solutions}
+                  .href=${href}
+                  .corrections=${corrections}
+                ></clippy-validation-item>
+              </li>
+            `;
+          })}
+        </ul>
+      `,
+    )}`;
   }
 }

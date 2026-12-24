@@ -20,6 +20,7 @@ export const headingMustStartAtLevelOne = defineValidation({
     {
       execute: (heading) => () => changeTagName(heading, 'h1'),
       label: { en: 'Change to heading level 1', nl: 'Omzetten naar kopniveau 1' },
+      result: { en: 'Heading changed to heading level 1', nl: 'Kop omgezet naar kopniveau 1' },
     },
   ],
   messages,
