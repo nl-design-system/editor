@@ -1,5 +1,11 @@
 # @nl-design-system-community/editor-react
 
+## 4.0.2
+
+### Patch Changes
+
+- @nl-design-system-community/editor@5.1.1
+
 ## 4.0.1
 
 ### Patch Changes
