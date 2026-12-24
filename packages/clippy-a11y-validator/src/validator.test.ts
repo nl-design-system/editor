@@ -36,6 +36,13 @@ describe('Validator', () => {
     ]);
   });
 
+  it('ignores elements inside data-clippy-ignore, also for document rules', () => {
+    const validator = new Validator({ validations: Object.values(coreValidations) });
+    fragment.innerHTML = '<h1>Pagina</h1><div data-clippy-ignore><h1>Voorbeeld</h1><p></p></div>';
+
+    expect(validator.validate([fragment])).toEqual([]);
+  });
+
   it('reports violations in document order', () => {
     const validator = new Validator({
       validations: [coreValidations[HEADING_MUST_NOT_BE_EMPTY], coreValidations[PARAGRAPH_SHOULD_NOT_BE_EMPTY]],

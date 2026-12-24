@@ -1,0 +1,5 @@
+---
+"@nl-design-system-community/clippy-a11y-validator": minor
+---
+
+Elements with a `data-clippy-ignore` attribute, and everything inside them, are left out of the validation, e.g. example markup that is wrong on purpose.

@@ -3,10 +3,13 @@ import type { Selector } from './types/selector.ts';
 import type { ValidationContext } from './types/validation.ts';
 import type { ValidatorConfig } from './types/validator.ts';
 import { defaultConfig } from './config.ts';
+import { selectors } from './consts/selectors.ts';
 
 export const matchingElements = (documentContent: readonly Fragment[], selector: Selector): HTMLElement[] =>
   documentContent.flatMap((fragment) =>
-    [...fragment.querySelectorAll(selector)].filter((element) => element instanceof HTMLElement),
+    [...fragment.querySelectorAll(selector)].filter(
+      (element): element is HTMLElement => element instanceof HTMLElement && !element.closest(selectors.IGNORE),
+    ),
   );
 
 type Direction = 'after' | 'before';

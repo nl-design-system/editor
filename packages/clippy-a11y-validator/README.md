@@ -90,6 +90,15 @@ for (const { element, messages, rule, severity } of violations) {
 `validate()` takes the parts of the page to check: elements or document fragments. They are checked in place, not
 copied, so every violation points at the live element.
 
+Add `data-clippy-ignore` to an element to leave it and everything inside it out of the validation, e.g. example markup
+that is wrong on purpose:
+
+```html
+<div data-clippy-ignore>
+  <h1>Example page</h1>
+</div>
+```
+
 Pass `severities` to run only some of the validations:
 
 ```ts
