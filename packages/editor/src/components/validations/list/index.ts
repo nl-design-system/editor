@@ -5,6 +5,7 @@ import { safeCustomElement } from '@nl-design-system-community/clippy-components
 import { html, LitElement, unsafeCSS, type PropertyValues } from 'lit';
 import { property } from 'lit/decorators.js';
 import '@/components/validations/validation-item';
+import { keyed } from 'lit/directives/keyed.js';
 import { map } from 'lit/directives/map.js';
 import type { ValidationItem } from '@/components/validations/validation-item';
 import type { ViolationsMap } from '@/types/validation';
@@ -61,6 +62,8 @@ export class ValidationsList extends LitElement {
   /** The index of the corrected item, until the next violations show the effect. */
   #correctedIndex?: number;
 
+  #listKey = 0;
+
   override connectedCallback() {
     super.connectedCallback();
     this.addEventListener(CustomEvents.CORRECT_VALIDATION_ISSUE, this.#rememberCorrection);
@@ -89,6 +92,8 @@ export class ValidationsList extends LitElement {
     this.#correctedIndex = undefined;
     // Focus has left the list when the correction opened a dialog, or when the user moved on.
     if (!this.matches(':focus-within')) return;
+    // Renders new items, as a screen reader stays on a button that is reused for the next message.
+    this.#listKey++;
     this.updateComplete.then(() => this.#focusItemAt(nextIndex)).catch(console.error);
   }
 
@@ -126,26 +131,29 @@ export class ValidationsList extends LitElement {
       return html`<p class="nl-paragraph clippy-validations-list__empty" tabindex="-1">${emptyMessage}</p>`;
     }
 
-    return html`
-      <ul class="clippy-validations-list" role="list">
-        ${map(entries, ([, { corrections, messages, range, severity }]) => {
-          const { explanation, href, solutions, title: heading } = messages;
-          return html`
-            <li class="clippy-validations-list__item">
-              <clippy-validation-item
-                .identifier=${this.identifier}
-                .range=${range}
-                .severity=${severity}
-                .heading=${heading}
-                .explanation=${explanation}
-                .solutions=${solutions}
-                .href=${href}
-                .corrections=${corrections}
-              ></clippy-validation-item>
-            </li>
-          `;
-        })}
-      </ul>
-    `;
+    return html`${keyed(
+      this.#listKey,
+      html`
+        <ul class="clippy-validations-list" role="list">
+          ${map(entries, ([, { corrections, messages, range, severity }]) => {
+            const { explanation, href, solutions, title: heading } = messages;
+            return html`
+              <li class="clippy-validations-list__item">
+                <clippy-validation-item
+                  .identifier=${this.identifier}
+                  .range=${range}
+                  .severity=${severity}
+                  .heading=${heading}
+                  .explanation=${explanation}
+                  .solutions=${solutions}
+                  .href=${href}
+                  .corrections=${corrections}
+                ></clippy-validation-item>
+              </li>
+            `;
+          })}
+        </ul>
+      `,
+    )}`;
   }
 }
