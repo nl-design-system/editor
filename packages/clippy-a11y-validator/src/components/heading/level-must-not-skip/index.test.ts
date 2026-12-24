@@ -47,6 +47,15 @@ describe('headingLevelMustNotSkip', () => {
     expect(violation?.corrections?.map(({ label }) => label)).toEqual(['Omzetten naar kopniveau 2']);
   });
 
+  it('names the result of its corrections', () => {
+    const [violation] = validate('<h2>Kosten</h2><h4>Kop</h4>');
+
+    expect(violation?.corrections?.map(({ result }) => result)).toEqual([
+      'Kop omgezet naar kopniveau 3',
+      'Kop omgezet naar kopniveau 2',
+    ]);
+  });
+
   it('labels its corrections in English', () => {
     const [violation] = new Validator({ locale: 'en', validations: [headingLevelMustNotSkip] }).validate([
       Object.assign(document.createElement('div'), { innerHTML: '<h2>Kosten</h2><h4>Kop</h4>' }),

@@ -18,6 +18,7 @@ export const paragraphShouldNotResembleList = defineValidation({
             subsequentSiblingMatches(paragraph.localName),
           ),
       label: { en: 'Convert to list', nl: 'Omzetten naar lijst' },
+      result: { en: 'Paragraph converted to list', nl: 'Alinea omgezet naar lijst' },
     },
   ],
   documentationId: 'af5a0a05-bf3a-4218-b0de-f635f00a1456',

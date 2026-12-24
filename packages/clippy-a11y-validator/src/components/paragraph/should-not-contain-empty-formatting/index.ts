@@ -10,6 +10,7 @@ export const paragraphShouldNotContainEmptyFormatting = defineValidation({
     {
       execute: (paragraph) => () => paragraph.remove(),
       label: { en: 'Remove empty paragraph', nl: 'Lege alinea verwijderen' },
+      result: { en: 'Empty paragraph removed', nl: 'Lege alinea verwijderd' },
     },
   ],
   documentationId: '3f813e8f-216d-4ffa-b928-9f2af13f8ef5',

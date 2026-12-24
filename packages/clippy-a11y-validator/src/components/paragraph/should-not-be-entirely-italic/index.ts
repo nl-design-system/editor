@@ -12,6 +12,7 @@ export const paragraphShouldNotBeEntirelyItalic = defineValidation({
     {
       execute: (paragraph) => () => paragraph.querySelectorAll(selectors.ITALIC).forEach(unwrapElement),
       label: { en: 'Remove italic', nl: 'Schuingedrukt verwijderen' },
+      result: { en: 'Italic removed', nl: 'Schuingedrukt verwijderd' },
     },
     {
       execute: (paragraph) => () => {
@@ -21,6 +22,7 @@ export const paragraphShouldNotBeEntirelyItalic = defineValidation({
         blockquote.append(paragraph);
       },
       label: { en: 'Convert to blockquote', nl: 'Omzetten naar citaat' },
+      result: { en: 'Paragraph converted to blockquote', nl: 'Alinea omgezet naar citaat' },
     },
   ],
   documentationId: 'aeb01c78-8633-47bc-8fff-7aa1eec10130',

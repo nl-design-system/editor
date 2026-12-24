@@ -13,6 +13,7 @@ export const headingShouldNotContainBoldOrItalic = defineValidation({
       execute: (heading) => () =>
         heading.querySelectorAll(`${selectors.BOLD}, ${selectors.ITALIC}`).forEach(unwrapElement),
       label: { en: 'Remove formatting', nl: 'Opmaak verwijderen' },
+      result: { en: 'Formatting removed from heading', nl: 'Opmaak van kop verwijderd' },
     },
   ],
   documentationId: 'e012b43e-e5bc-415e-b520-40ee857b7c9d',

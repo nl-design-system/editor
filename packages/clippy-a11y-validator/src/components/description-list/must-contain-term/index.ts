@@ -19,6 +19,7 @@ export const descriptionListMustContainTerm = defineValidation({
         if (empty) empty.textContent = '...';
       },
       label: { en: 'Add placeholder term', nl: 'Tijdelijke term toevoegen' },
+      result: { en: 'Placeholder term added', nl: 'Tijdelijke term toegevoegd' },
     },
   ],
   documentationId: '5ee9f34a-f0ae-43cf-a99f-08d69ebae5b6',
