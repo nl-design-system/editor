@@ -57,6 +57,31 @@ describe('linkShouldNotBeEmpty', () => {
     expect(validate(`<p><a href="/paspoort">${content}</a></p>`)).toHaveLength(expected);
   });
 
+  /** name, link markup, expected violations — ARIA names a link that has no text of its own. */
+  const ariaNames: [string, string, number][] = [
+    [
+      'accepts an icon link named by aria-label',
+      '<a href="/linkedin" aria-label="LinkedIn"><svg role="presentation"></svg></a>',
+      0,
+    ],
+    ['flags a link whose aria-label is only whitespace', '<a href="/linkedin" aria-label="  "></a>', 1],
+    [
+      'accepts a link named by aria-labelledby',
+      '<span id="linkedin-label">LinkedIn</span><a href="/linkedin" aria-labelledby="linkedin-label"></a>',
+      0,
+    ],
+    [
+      'flags a link whose aria-labelledby points to an empty element',
+      '<span id="linkedin-label"></span><a href="/linkedin" aria-labelledby="linkedin-label"></a>',
+      1,
+    ],
+    ['flags a link whose aria-labelledby points to nothing', '<a href="/linkedin" aria-labelledby="missing"></a>', 1],
+  ];
+
+  it.each(ariaNames)('%s', (_name, markup, expected) => {
+    expect(validate(`<p>${markup}</p>`)).toHaveLength(expected);
+  });
+
   it('removes the link when corrected', () => {
     const [violation] = validate('<p>Zie <a href="/paspoort"></a>hier</p>');
     violation?.corrections?.[0]?.execute();
