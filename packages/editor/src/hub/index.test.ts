@@ -76,11 +76,22 @@ describe('ClippyHub', () => {
     await hub.validate();
 
     expect(rulesIn(trigger.violationsMap)).toEqual([coreValidationRules.PARAGRAPH_SHOULD_NOT_BE_EMPTY]);
-    expect(hub.drawer!.querySelector('clippy-content-views')!.ignores).toBe('[data-clippy-ignore], .cms-ui');
+    expect(hub.drawer!.querySelector('clippy-content-views')!.ignores).toBe('[data-clippy-ignore~="true"], .cms-ui');
   });
 
-  it('leaves elements marked with data-clippy-ignore out by default', async () => {
-    target.innerHTML = '<h1>Titel</h1><p></p><div data-clippy-ignore><p></p></div>';
+  it('leaves an ignored element out of the rules about the whole document', async () => {
+    target.innerHTML = '<div class="cms-ui"><h1>Beheer</h1></div><h1>Titel</h1><p></p>';
+    const trigger = createTrigger();
+
+    hub = new ClippyHub({ identifier: IDENTIFIER, ignores: '.cms-ui', target });
+    hub.connect({ trigger });
+    await hub.validate();
+
+    expect(rulesIn(trigger.violationsMap)).toEqual([coreValidationRules.PARAGRAPH_SHOULD_NOT_BE_EMPTY]);
+  });
+
+  it('leaves elements marked with data-clippy-ignore="true" out by default', async () => {
+    target.innerHTML = '<h1>Titel</h1><p></p><div data-clippy-ignore="true"><p></p></div>';
     const trigger = createTrigger();
 
     hub = new ClippyHub({ identifier: IDENTIFIER, target });
@@ -88,7 +99,7 @@ describe('ClippyHub', () => {
     await hub.validate();
 
     expect(rulesIn(trigger.violationsMap)).toEqual([coreValidationRules.PARAGRAPH_SHOULD_NOT_BE_EMPTY]);
-    expect(hub.drawer!.querySelector('clippy-content-views')!.ignores).toBe('[data-clippy-ignore]');
+    expect(hub.drawer!.querySelector('clippy-content-views')!.ignores).toBe('[data-clippy-ignore~="true"]');
   });
 
   it('feeds a connected validations list the violations and identifier', async () => {

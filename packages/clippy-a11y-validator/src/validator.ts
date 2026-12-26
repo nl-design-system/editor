@@ -19,7 +19,11 @@ export class Validator {
   }: ValidatorConstructorOptions = {}) {
     this.#locale = locale;
     this.#fallbackLocale = fallbackLocale;
-    this.#config = { ...defaultConfig, ...config };
+    this.#config = {
+      ...defaultConfig,
+      ...config,
+      ignores: config.ignores ? `${defaultConfig.ignores}, ${config.ignores}` : defaultConfig.ignores,
+    };
     validations.forEach((validation) => this.register(validation));
   }
 

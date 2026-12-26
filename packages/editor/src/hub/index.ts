@@ -1,4 +1,4 @@
-import type { Validation } from '@nl-design-system-community/clippy-a11y-validator';
+import { selectors, type Validation } from '@nl-design-system-community/clippy-a11y-validator';
 import type { Drawer } from '@/components/drawer';
 import type { ValidationsView } from '@/components/validations/view';
 import type { ViolationsMap } from '@/types/validation';
@@ -20,7 +20,6 @@ import { initializeLocale } from '@/localization';
 import { setDarkColorScheme, THEME_CLASSES, watchHostColorScheme } from '@/utils/colorScheme';
 import { debounce } from '@/utils/debounce';
 import { focusAndScrollIntoView } from '@/utils/focusAndScrollIntoView';
-import { ignores } from '@/utils/ignores';
 import { waitForMedia } from '@/utils/waitForMedia';
 import { runValidation, VALIDATION_TIMEOUT } from '@/validations';
 
@@ -46,7 +45,7 @@ export interface ClippyHubOptions {
   createDrawer?: boolean;
   /**
    * A selector for elements inside `target` that are left out of validation and the Content views,
-   * on top of the elements marked with `data-clippy-ignore`.
+   * on top of the elements marked with `data-clippy-ignore="true"`.
    */
   ignores?: string;
   adaptViolations?: (violationsMap: ViolationsMap) => ViolationsMap;
@@ -58,7 +57,7 @@ export interface ClippyHubOptions {
   validations?: readonly Validation[];
 }
 
-const DEFAULT_IGNORES = '[data-clippy-ignore]';
+const DEFAULT_IGNORES = selectors.IGNORE;
 
 const identifiers = new Set<string>();
 
@@ -180,10 +179,14 @@ export class ClippyHub {
       return;
     }
 
-    runValidation(this.#target, this.#validations, (reported) => {
-      const kept = new Map([...reported].filter(([, { element }]) => !ignores(element, this.#ignores)));
-      this.#violationsMap = this.#adaptViolations(kept);
-    });
+    runValidation(
+      this.#target,
+      this.#validations,
+      (reported) => {
+        this.#violationsMap = this.#adaptViolations(reported);
+      },
+      this.#ignores,
+    );
     this.#render();
   }
 

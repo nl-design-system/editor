@@ -2,11 +2,11 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect as base, type Page } from '@playwright/test';
 
 export const expect = base.extend({
-  /** Whether axe finds WCAG 2.2 AA violations on the page, outside `data-clippy-ignore` and editor content. */
+  /** Whether axe finds WCAG 2.2 AA violations on the page, outside `data-clippy-ignore="true"` and editor content. */
   async toHaveAutoDetectableA11yIssues(page: Page) {
     const { violations } = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-      .exclude('[data-clippy-ignore]')
+      .exclude('[data-clippy-ignore~="true"]')
       // Editor content holds intentional mistakes on the demo pages, and editors drop data-clippy-ignore from it
       .exclude('[slot=value]')
       .exclude({ fromShadowDom: ['clippy-editor', '.tiptap > *'] })

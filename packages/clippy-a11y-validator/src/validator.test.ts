@@ -36,6 +36,40 @@ describe('Validator', () => {
     ]);
   });
 
+  it('ignores elements inside data-clippy-ignore="true", also for document rules', () => {
+    const validator = new Validator({ validations: Object.values(coreValidations) });
+    fragment.innerHTML = '<h1>Pagina</h1><div data-clippy-ignore="true"><h1>Voorbeeld</h1><p></p></div>';
+
+    expect(validator.validate([fragment])).toEqual([]);
+  });
+
+  it('validates elements inside a data-clippy-ignore without a value', () => {
+    const validator = new Validator({ validations: [coreValidations[PARAGRAPH_SHOULD_NOT_BE_EMPTY]] });
+    fragment.innerHTML = '<div data-clippy-ignore><p></p></div>';
+
+    expect(validator.validate([fragment]).map(({ rule }) => rule)).toEqual([PARAGRAPH_SHOULD_NOT_BE_EMPTY]);
+  });
+
+  it('ignores only the rules data-clippy-ignore lists, inside the element', () => {
+    const validator = new Validator({
+      validations: [coreValidations[HEADING_MUST_NOT_BE_EMPTY], coreValidations[PARAGRAPH_SHOULD_NOT_BE_EMPTY]],
+    });
+    fragment.innerHTML = `<div data-clippy-ignore="${PARAGRAPH_SHOULD_NOT_BE_EMPTY} OTHER_RULE"><h2></h2><p></p></div><p></p>`;
+
+    expect(validator.validate([fragment]).map(({ element, rule }) => [element.parentElement, rule])).toEqual([
+      [fragment.firstElementChild, HEADING_MUST_NOT_BE_EMPTY],
+      [fragment, PARAGRAPH_SHOULD_NOT_BE_EMPTY],
+    ]);
+  });
+
+  it('ignores elements matching config.ignores on top of data-clippy-ignore, also for document rules', () => {
+    const validator = new Validator({ config: { ignores: '.demo' }, validations: Object.values(coreValidations) });
+    fragment.innerHTML =
+      '<h1>Pagina</h1><div class="demo"><h1>Voorbeeld</h1><p></p></div><div data-clippy-ignore="true"><p></p></div>';
+
+    expect(validator.validate([fragment])).toEqual([]);
+  });
+
   it('reports violations in document order', () => {
     const validator = new Validator({
       validations: [coreValidations[HEADING_MUST_NOT_BE_EMPTY], coreValidations[PARAGRAPH_SHOULD_NOT_BE_EMPTY]],
@@ -114,7 +148,10 @@ describe('Validator', () => {
     new Validator({ validations: [spy] }).validate([fragment]);
 
     expect(received).toEqual([
-      [fragment.querySelector('h1'), { config: { maxHeadingLength: 60, topHeadingLevel: 2 } }],
+      [
+        fragment.querySelector('h1'),
+        { config: { ignores: '[data-clippy-ignore~="true"]', maxHeadingLength: 60, topHeadingLevel: 2 } },
+      ],
     ]);
   });
 

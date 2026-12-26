@@ -85,11 +85,12 @@ const t = useTranslations('en');
           </tr>
           <tr class="utrecht-table__row">
             <td class="utrecht-table__cell">
-              <code>--skip &lt;selector&gt;</code>
+              <code>--ignore &lt;selector&gt;</code>
             </td>
             <td class="utrecht-table__cell">
-              Remove everything matching this CSS selector before validating, e.g. demo markup that is wrong on purpose.
-              Repeat the option for more selectors.
+              Leave everything matching this CSS selector out of the validation, on top of elements with
+              <code>data-clippy-ignore</code>, e.g. demo markup that is wrong on purpose. Repeat the option for more
+              selectors.
             </td>
           </tr>
           <tr class="utrecht-table__row">
