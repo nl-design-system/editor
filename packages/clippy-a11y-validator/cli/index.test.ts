@@ -298,6 +298,16 @@ describe('validate-html', () => {
     expect(stdout).toContain('info: HEADING_SHOULD_NOT_BE_TOO_LONG');
   });
 
+  it('accepts a bold lead that matches the selector from --config', async () => {
+    const config = writeConfig('export default { leadParagraphSelector: ".lead" };');
+    const page = join(config, '..', 'lead.html');
+    writeFileSync(page, '<h1>Titel</h1><p class="lead"><b>Kort en krachtig.</b></p>');
+    const [standard, tuned] = await Promise.all([run(page), run(page, '--config', config)]);
+
+    expect(standard.stdout).toContain('info: PARAGRAPH_SHOULD_NOT_RESEMBLE_HEADING');
+    expect(tuned.stdout).not.toContain('PARAGRAPH_SHOULD_NOT_RESEMBLE_HEADING');
+  });
+
   it('refuses a --config that does not exist', async () => {
     const { code, stderr } = await run(FIXTURE, '--config', join(FIXTURE_DIRECTORY, 'missing.config.ts'));
 
@@ -326,6 +336,9 @@ describe('validate-html', () => {
   });
 
   it.each([
+    ['export default { leadParagraphSelector: 1 };', 'leadParagraphSelector', 'expects a CSS selector.'],
+    ['export default { leadParagraphSelector: "" };', 'leadParagraphSelector', 'expects a CSS selector.'],
+    ['export default { leadParagraphSelector: "[[nonsense" };', 'leadParagraphSelector', 'expects a CSS selector.'],
     ['export default { maxHeadingLength: "lang" };', 'maxHeadingLength', 'expects a positive whole number.'],
     ['export default { topHeadingLevel: 7 };', 'topHeadingLevel', 'expects a whole number from 1 to 6.'],
     ['export default { topHeadingLevel: 2.5 };', 'topHeadingLevel', 'expects a whole number from 1 to 6.'],

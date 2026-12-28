@@ -94,6 +94,26 @@ describe('paragraphShouldNotBeEntirelyBold', () => {
     expect(validator.validate([fragment])).toHaveLength(0);
   });
 
+  it('accepts an entirely bold paragraph with the lead class', () => {
+    expect(validate(`<h1>Titel</h1><p class="nl-paragraph nl-paragraph--lead"><b>${LONG}</b></p>`)).toHaveLength(0);
+  });
+
+  it('flags an entirely bold paragraph after a lead', () => {
+    expect(
+      validate(`<h1>Titel</h1><p class="nl-paragraph--lead"><b>${LONG}</b></p><p><b>${LONG}</b></p>`),
+    ).toHaveLength(1);
+  });
+
+  it('recognises a lead by the leadParagraphSelector setting', () => {
+    const custom = new Validator({
+      config: { leadParagraphSelector: '.lead' },
+      validations: [paragraphShouldNotBeEntirelyBold],
+    });
+    fragment.innerHTML = `${INTRO}<p class="lead"><b>${LONG}</b></p><p class="nl-paragraph--lead"><b>${LONG}</b></p>`;
+
+    expect(custom.validate([fragment]).map(({ element }) => element.className)).toEqual(['nl-paragraph--lead']);
+  });
+
   describe('leaves the heading-like paragraphs to paragraphShouldNotResembleHeading', () => {
     it('accepts a short paragraph that is entirely bold', () => {
       expect(validate('<p><strong>Wat neemt u mee?</strong></p>')).toHaveLength(0);

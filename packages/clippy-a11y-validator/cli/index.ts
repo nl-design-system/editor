@@ -44,11 +44,14 @@ Options:
   --config <path>   Tune the rules with the settings this module exports
                     by default. Without it, ${CONFIG_FILE}
                     in the working directory is used when it exists:
-                    maxHeadingLength  report longer headings (default 60)
-                    topHeadingLevel   level 1 to 6 the outline starts at;
-                                      2 for content below a page's own
-                                      h1 (default 1: a standalone
-                                      document that must start with an h1)
+                    leadParagraphSelector  selector of a lead paragraph, which
+                                           may be bold (default
+                                           .nl-paragraph--lead)
+                    maxHeadingLength       report longer headings (default 60)
+                    topHeadingLevel        level 1 to 6 the outline starts at;
+                                           2 for content below a page's own
+                                           h1 (default 1: a standalone
+                                           document that must start with an h1)
   --root <selector> Use this CSS selector as starting point
                     Repeatable
   --skip <selector> Drop everything matching this CSS selector before validating,
@@ -89,6 +92,17 @@ function fail(message: string): never {
   process.exit(EXIT_CODE.error);
 }
 
+const isSelector = (value: unknown): boolean => {
+  if (typeof value !== 'string') return false;
+
+  try {
+    new Window().document.querySelector(value);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 async function loadConfig(file: string): Promise<ValidatorConfig> {
   const path = resolve(file);
   if (!existsSync(path)) fail(`Could not read ${path}.`);
@@ -105,10 +119,13 @@ async function loadConfig(file: string): Promise<ValidatorConfig> {
     fail(`${file} expects a default export of an object of settings.`);
   }
 
-  const { maxHeadingLength, topHeadingLevel, ...unknown } = config as Record<string, unknown>;
+  const { leadParagraphSelector, maxHeadingLength, topHeadingLevel, ...unknown } = config as Record<string, unknown>;
   const [unknownSetting] = Object.keys(unknown);
 
   if (unknownSetting !== undefined) fail(`${file} has an unknown setting: ${unknownSetting}.`);
+  if (leadParagraphSelector !== undefined && !isSelector(leadParagraphSelector)) {
+    fail(`leadParagraphSelector in ${file} expects a CSS selector.`);
+  }
   if (maxHeadingLength !== undefined && !(Number.isInteger(maxHeadingLength) && Number(maxHeadingLength) > 0)) {
     fail(`maxHeadingLength in ${file} expects a positive whole number.`);
   }
