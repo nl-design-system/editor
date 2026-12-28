@@ -97,6 +97,21 @@ export const validationGroups: ValidationGroup[] = [
       {
         example: {
           en: `
+          <h2>Parking permit</h2>
+          <p>Last updated on 1 December 2026.</p>
+          <p class="nl-paragraph nl-paragraph--lead">You can apply for a parking permit online.</p>
+        `,
+          nl: `
+          <h2>Parkeervergunning</h2>
+          <p>Laatst bijgewerkt op 1 december 2026.</p>
+          <p class="nl-paragraph nl-paragraph--lead">Je vraagt een parkeervergunning online aan.</p>
+        `,
+        },
+        rule: 'PARAGRAPH_LEAD_SHOULD_FOLLOW_HEADING',
+      },
+      {
+        example: {
+          en: `
           <p>Hi,</p>
           <p>&nbsp;</p>
           <p>Kind regards,</p>

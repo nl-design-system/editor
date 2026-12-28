@@ -5,9 +5,10 @@ import type {
   ValidationContext,
 } from '../../types/validation.ts';
 import { selectors } from '../../consts/selectors.ts';
+import { hasInformativeContentBetween } from '../../utils/content.ts';
 import { changeTagName, textLines, unwrapElement, visibleTextNodes } from '../../utils/dom.ts';
 import { isEmptyOrWhitespace } from '../../utils/text.ts';
-import { headingLevelOptions } from '../heading/utils.ts';
+import { headingLevelOptions, precedingHeading } from '../heading/utils.ts';
 import { orderedListRegex } from '../ordered-list/index.ts';
 import { unorderedListRegex } from '../unordered-list/index.ts';
 
@@ -96,6 +97,12 @@ export const isEntirelyItalic: ValidationCondition = (element) => isEntirelyForm
 
 export const isLeadParagraph: DocumentValidationCondition = (paragraph, { config }) =>
   paragraph.matches(config.leadParagraphSelector);
+
+/** True when no informative content comes between the preceding heading and the paragraph, or no heading precedes it. */
+export const hasNoContentAfterPrecedingHeading: DocumentValidationCondition = (paragraph, context) => {
+  const heading = precedingHeading(context);
+  return heading === null || !hasInformativeContentBetween(heading, paragraph);
+};
 
 /** A paragraph in an `hgroup` is part of its heading, such as a subtitle. */
 const isPartOfHeading = (element: Element): boolean =>
