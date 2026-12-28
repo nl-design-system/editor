@@ -94,6 +94,9 @@ export const isEntirelyBold: ValidationCondition = (element) => isEntirelyFormat
 
 export const isEntirelyItalic: ValidationCondition = (element) => isEntirelyFormattedWith(element, selectors.ITALIC);
 
+export const isLeadParagraph: DocumentValidationCondition = (paragraph, { config }) =>
+  paragraph.matches(config.leadParagraphSelector);
+
 /** A paragraph in an `hgroup` is part of its heading, such as a subtitle. */
 const isPartOfHeading = (element: Element): boolean =>
   element.matches(selectors.PARAGRAPH) && element.closest('hgroup') !== null;

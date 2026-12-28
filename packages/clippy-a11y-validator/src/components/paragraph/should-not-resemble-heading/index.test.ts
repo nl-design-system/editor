@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { initializeRuleTest } from '../../../test-helpers/initialize-rule-test.ts';
+import { Validator } from '../../../validator.ts';
 import { paragraphShouldNotResembleHeading } from './index.ts';
 
 const { fragment, validate, validator } = initializeRuleTest([paragraphShouldNotResembleHeading]);
@@ -102,5 +103,26 @@ describe('paragraphShouldNotResembleHeading', () => {
     violation?.corrections?.[0]?.execute();
 
     expect(fragment.querySelector('strong')).toBeNull();
+  });
+
+  it('accepts a short bold paragraph with the lead class', () => {
+    const lead = '<p class="nl-paragraph nl-paragraph--lead"><b>Kort en krachtig.</b></p>';
+
+    expect(validate(`<h1>Titel</h1>${lead}<p>Inleiding.</p>${lead}`)).toHaveLength(0);
+  });
+
+  it('flags a short bold paragraph without the lead class', () => {
+    expect(validate('<h2>Kosten</h2><p><b>Wat neemt u mee?</b></p>')).toHaveLength(1);
+  });
+
+  it('recognises a lead by the leadParagraphSelector setting', () => {
+    const custom = new Validator({
+      config: { leadParagraphSelector: '.lead' },
+      validations: [paragraphShouldNotResembleHeading],
+    });
+    fragment.innerHTML =
+      '<p class="lead"><b>Kort en krachtig.</b></p><p class="nl-paragraph--lead"><b>Wat neemt u mee?</b></p>';
+
+    expect(custom.validate([fragment]).map(({ element }) => element.className)).toEqual(['nl-paragraph--lead']);
   });
 });

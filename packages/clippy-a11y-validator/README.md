@@ -105,10 +105,11 @@ const validator = new Validator({
 });
 ```
 
-| Setting            | Description                                                                                                                                                                  |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `maxHeadingLength` | Headings with more characters are reported by `HEADING_SHOULD_NOT_BE_TOO_LONG`. Defaults to 60.                                                                              |
-| `topHeadingLevel`  | The level the outline starts at, `1` to `6`: `2` (the default) for content below the page's own `<h1>`, `1` for a standalone document, which must then start with an `<h1>`. |
+| Setting                 | Description                                                                                                                                                                  |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `leadParagraphSelector` | A CSS selector for the paragraphs that are a lead. A lead may be entirely bold, whatever its length or position. Defaults to `.nl-paragraph--lead`.                          |
+| `maxHeadingLength`      | Headings with more characters are reported by `HEADING_SHOULD_NOT_BE_TOO_LONG`. Defaults to 60.                                                                              |
+| `topHeadingLevel`       | The level the outline starts at, `1` to `6`: `2` (the default) for content below the page's own `<h1>`, `1` for a standalone document, which must then start with an `<h1>`. |
 
 ### Violations
 

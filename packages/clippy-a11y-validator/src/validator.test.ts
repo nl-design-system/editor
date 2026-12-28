@@ -114,7 +114,10 @@ describe('Validator', () => {
     new Validator({ validations: [spy] }).validate([fragment]);
 
     expect(received).toEqual([
-      [fragment.querySelector('h1'), { config: { maxHeadingLength: 60, topHeadingLevel: 2 } }],
+      [
+        fragment.querySelector('h1'),
+        { config: { leadParagraphSelector: '.nl-paragraph--lead', maxHeadingLength: 60, topHeadingLevel: 2 } },
+      ],
     ]);
   });
 
