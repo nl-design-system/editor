@@ -15,7 +15,7 @@
     "access": "public",
     "provenance": true
   },
-  "version": "1.3.2",
+  "version": "1.3.3",
   "description": "Accessibility validator provided by NL Design System",
   "type": "module",
   "exports": {

@@ -1,5 +1,16 @@
 # @nl-design-system-community/editor
 
+## 5.2.0
+
+### Minor Changes
+
+- a42fb13: Paginacontrole en de Clippy hub accepteren de optie `config`, waarmee je de validatieregels afstemt op je eigen content, bijvoorbeeld `PageReview.mount({ config: { maxHeadingLength: 90, topHeadingLevel: 1 } })`. `runValidation` accepteert dezelfde instellingen als vierde argument.
+
+### Patch Changes
+
+- Updated dependencies [0ed7aaf]
+  - @nl-design-system-community/clippy-a11y-validator@1.3.3
+
 ## 5.1.2
 
 ### Patch Changes
