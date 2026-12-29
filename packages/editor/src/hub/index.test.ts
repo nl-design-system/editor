@@ -114,6 +114,17 @@ describe('ClippyHub', () => {
     expect(rulesIn(trigger.violationsMap)).toEqual([coreValidationRules.PARAGRAPH_SHOULD_NOT_BE_EMPTY]);
   });
 
+  it('validates with the config of the host', async () => {
+    target.innerHTML = '<h2>Titel</h2>';
+    const trigger = createTrigger();
+
+    hub = new ClippyHub({ config: { maxHeadingLength: 3 }, identifier: IDENTIFIER, target });
+    hub.connect({ trigger });
+    await hub.validate();
+
+    expect(rulesIn(trigger.violationsMap)).toEqual([coreValidationRules.HEADING_SHOULD_NOT_BE_TOO_LONG]);
+  });
+
   it('lets the host adapt the violations before they reach the views', async () => {
     target.innerHTML = '<h1>Titel</h1><p></p>';
     const trigger = createTrigger();

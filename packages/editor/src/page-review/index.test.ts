@@ -99,6 +99,14 @@ describe('PageReview', () => {
     expect(contentViews()?.ignores).toBe('[data-clippy-ignore], .cms-ui');
   });
 
+  it('validates with the given config', async () => {
+    document.body.innerHTML = '<main><h2>Titel</h2></main>';
+
+    review = createPageReview({ config: { topHeadingLevel: 1 } });
+
+    await expect.poll(violationCount).toBe(1);
+  });
+
   it('falls back to the main content region when the Review root selector matches nothing', async () => {
     document.body.innerHTML = '<div role="main"><h1>Titel</h1><h2></h2></div><p></p>';
 
