@@ -1,5 +1,6 @@
 import type { Validation } from '../../types/validation.ts';
 import { paragraphValidationRules } from './constants.ts';
+import { paragraphLeadShouldFollowHeading } from './lead-should-follow-heading/index.ts';
 import { paragraphShouldNotBeEmpty } from './should-not-be-empty/index.ts';
 import { paragraphShouldNotBeEntirelyBold } from './should-not-be-entirely-bold/index.ts';
 import { paragraphShouldNotBeEntirelyItalic } from './should-not-be-entirely-italic/index.ts';
@@ -14,6 +15,7 @@ export { paragraphValidationRules };
 export type ParagraphValidationRule = keyof typeof paragraphValidationRules;
 
 export const paragraphValidations = {
+  [paragraphValidationRules.PARAGRAPH_LEAD_SHOULD_FOLLOW_HEADING]: paragraphLeadShouldFollowHeading,
   [paragraphValidationRules.PARAGRAPH_SHOULD_NOT_BE_EMPTY]: paragraphShouldNotBeEmpty,
   [paragraphValidationRules.PARAGRAPH_SHOULD_NOT_BE_ENTIRELY_BOLD]: paragraphShouldNotBeEntirelyBold,
   [paragraphValidationRules.PARAGRAPH_SHOULD_NOT_BE_ENTIRELY_ITALIC]: paragraphShouldNotBeEntirelyItalic,
