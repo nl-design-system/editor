@@ -4,6 +4,7 @@ import {
   getPrimaryCorrection,
   type Validation,
   Validator,
+  type ValidatorConfig,
   type Violation as CoreViolation,
 } from '@nl-design-system-community/clippy-a11y-validator';
 import type { Violation, ViolationsMap } from '@/types/validation';
@@ -52,11 +53,13 @@ export const runValidation = (
   dom: HTMLElement,
   validations: readonly Validation[] | undefined,
   callback: (violations: ViolationsMap) => void,
+  config?: ValidatorConfig,
 ): void => {
   const violations: ViolationsMap = new Map();
 
   try {
     const validator = new Validator({
+      config,
       locale: getDocumentLang(),
       validations: validations ?? Object.values(coreValidations),
     });

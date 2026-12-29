@@ -1,4 +1,4 @@
-import type { Validation } from '@nl-design-system-community/clippy-a11y-validator';
+import type { Validation, ValidatorConfig } from '@nl-design-system-community/clippy-a11y-validator';
 import type { Drawer } from '@/components/drawer';
 import type { ValidationsView } from '@/components/validations/view';
 import type { ViolationsMap } from '@/types/validation';
@@ -42,6 +42,8 @@ export interface ClippyHubOptions {
   target: HTMLElement;
   /** The element whose surrounding color scheme the Drawer follows. Defaults to `target`. */
   colorSchemeElement?: HTMLElement;
+  /** Settings for the validation rules. Settings left out keep the validator's defaults. */
+  config?: ValidatorConfig;
   /** Whether the hub docks a Drawer in `<body>`. Defaults to `true`. */
   createDrawer?: boolean;
   /**
@@ -80,6 +82,7 @@ export class ClippyHub {
   readonly drawer: Drawer | null = null;
   readonly #validationsView: ValidationsView | null = null;
   readonly #contentViews: ContentViews | null = null;
+  readonly #config: ValidatorConfig | undefined;
   #unwatchColorScheme?: () => void;
   readonly #adaptViolations: (violationsMap: ViolationsMap) => ViolationsMap;
   readonly #focusContent: (element: HTMLElement) => void;
@@ -96,6 +99,7 @@ export class ClippyHub {
   constructor({
     adaptViolations = (violationsMap) => violationsMap,
     colorSchemeElement,
+    config,
     createDrawer = true,
     focusContent = focusAndScrollIntoView,
     identifier,
@@ -110,6 +114,7 @@ export class ClippyHub {
     }
     identifiers.add(identifier);
     this.#adaptViolations = adaptViolations;
+    this.#config = config;
     this.#focusContent = focusContent;
     this.#identifier = identifier;
     this.#ignores = ignores ? `${DEFAULT_IGNORES}, ${ignores}` : DEFAULT_IGNORES;
@@ -180,10 +185,15 @@ export class ClippyHub {
       return;
     }
 
-    runValidation(this.#target, this.#validations, (reported) => {
-      const kept = new Map([...reported].filter(([, { element }]) => !ignores(element, this.#ignores)));
-      this.#violationsMap = this.#adaptViolations(kept);
-    });
+    runValidation(
+      this.#target,
+      this.#validations,
+      (reported) => {
+        const kept = new Map([...reported].filter(([, { element }]) => !ignores(element, this.#ignores)));
+        this.#violationsMap = this.#adaptViolations(kept);
+      },
+      this.#config,
+    );
     this.#render();
   }
 

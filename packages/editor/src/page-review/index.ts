@@ -1,3 +1,4 @@
+import type { ValidatorConfig } from '@nl-design-system-community/clippy-a11y-validator';
 import type { ViolationsMap } from '@/types/validation';
 import '@/components/validations/gutter';
 import {
@@ -16,6 +17,8 @@ const DEFAULT_REVIEW_ROOT = 'main, [role=main]';
 export type { FloatingPosition };
 
 export interface PageReviewOptions {
+  /** Settings for the validation rules, such as `maxHeadingLength` and `topHeadingLevel`. */
+  config?: ValidatorConfig;
   /** Where the trigger goes. Without one, the trigger floats over the page. */
   mount?: HTMLElement;
   /** The screen corner of a floating trigger. Defaults to `bottom-right`. */
@@ -49,6 +52,7 @@ export class PageReview extends ClippyHub {
   }
 
   private constructor({
+    config,
     floatingPosition = DEFAULT_FLOATING_POSITION,
     gutter = 'always',
     mount,
@@ -56,7 +60,13 @@ export class PageReview extends ClippyHub {
     reviewRoot,
   }: PageReviewOptions) {
     const target = resolveReviewRoot(reviewRoot);
-    super({ adaptViolations: withoutCorrections, identifier: IDENTIFIER, ignores: reviewIgnores || undefined, target });
+    super({
+      adaptViolations: withoutCorrections,
+      config,
+      identifier: IDENTIFIER,
+      ignores: reviewIgnores || undefined,
+      target,
+    });
     this.#reviewRoot = target;
 
     if (mount) {

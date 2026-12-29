@@ -3,6 +3,7 @@ import {
   coreValidations,
   defineValidation,
   type Validation,
+  type ValidatorConfig,
   validationSeverity,
 } from '@nl-design-system-community/clippy-a11y-validator';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -80,6 +81,25 @@ describe('runValidation', () => {
     const map = validate('<h1>Titel</h1><p>tekst</p>');
 
     expect(rulesIn(map)).not.toContain('HEADING_MUST_START_AT_LEVEL_ONE');
+  });
+
+  it('passes the config to the rules', () => {
+    dom.innerHTML = `<h2>${'a'.repeat(61)}</h2>`;
+    const rulesWith = (config?: ValidatorConfig) => {
+      let rules: string[] = [];
+      runValidation(
+        dom,
+        [coreValidations.HEADING_SHOULD_NOT_BE_TOO_LONG],
+        (reported) => {
+          rules = rulesIn(reported);
+        },
+        config,
+      );
+      return rules;
+    };
+
+    expect(rulesWith()).toEqual([coreValidationRules.HEADING_SHOULD_NOT_BE_TOO_LONG]);
+    expect(rulesWith({ maxHeadingLength: 90 })).toEqual([]);
   });
 
   it('validates nothing when given an empty set', () => {
