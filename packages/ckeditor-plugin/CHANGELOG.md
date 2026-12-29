@@ -1,5 +1,12 @@
 # @nl-design-system-community/ckeditor-plugin
 
+## 0.5.12
+
+### Patch Changes
+
+- Updated dependencies [a42fb13]
+  - @nl-design-system-community/editor@5.2.0
+
 ## 0.5.11
 
 ### Patch Changes

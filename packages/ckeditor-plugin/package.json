@@ -9,7 +9,7 @@
     "expertteam-digitale-toegankelijkheid",
     "nl-design-system"
   ],
-  "version": "0.5.11",
+  "version": "0.5.12",
   "publishConfig": {
     "access": "public",
     "provenance": true
