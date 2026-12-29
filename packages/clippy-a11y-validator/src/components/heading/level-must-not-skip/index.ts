@@ -11,7 +11,10 @@ export const headingLevelMustNotSkip = defineValidation({
     return preceding === null || headingLevel(heading) <= headingLevel(preceding) + 1;
   },
   corrections: (heading, context) =>
-    changeHeadingLevelCorrections(headingLevelOptions(context, { currentLevel: headingLevel(heading) })),
+    changeHeadingLevelCorrections(
+      headingLevelOptions(context, { currentLevel: headingLevel(heading) }),
+      'b54d2300-40dc-40e0-a1b9-2b05ce2be165',
+    ),
   documentationId: '2bd2f0a4-fa95-4ce5-8e16-1dfd7d959193',
   messages,
   payload: (heading, context) => ({
