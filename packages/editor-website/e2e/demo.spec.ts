@@ -390,4 +390,47 @@ test.describe('Accessibility notifications', () => {
     await expect(validationsDrawer(page)).toBeHidden();
     await expect(page.locator('#clippy-editor-localhost').getByRole('textbox')).toBeFocused();
   });
+
+  test('closing the drawer returns focus to the gutter button that opened it', async ({ page }) => {
+    const toggle = page.locator('#clippy-editor-localhost clippy-validations-gutter').getByRole('button').nth(1);
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await expect(validationsDrawer(page)).toBeVisible();
+
+    await validationsDrawer(page).getByRole('button', { name: 'Sluiten' }).click();
+
+    await expect(validationsDrawer(page)).toBeHidden();
+    await expect(toggle).toBeFocused();
+  });
+
+  test('Escape on a message returns focus to the gutter button that opened the drawer', async ({ page }) => {
+    const toggle = page.locator('#clippy-editor-localhost clippy-validations-gutter').getByRole('button').nth(1);
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await expect(validationsDrawer(page)).toBeVisible();
+
+    await focusButton(page).getByRole('button').focus();
+    await page.keyboard.press('Escape');
+
+    await expect(validationsDrawer(page)).toBeHidden();
+    await expect(toggle).toBeFocused();
+  });
+
+  test('a correction keeps the drawer open and focuses its result, and closing that focuses the next message', async ({
+    page,
+  }) => {
+    await openValidationsDrawer(page);
+    const firstItem = page.locator('clippy-sidebar[open] clippy-validation-item').first();
+    const corrected = (await firstItem.getByRole('heading').textContent())!;
+
+    await firstItem.locator('clippy-button[purpose="primary"]').first().click();
+
+    await expect(firstItem.getByRole('heading')).not.toHaveText(corrected);
+    const result = page.locator('clippy-sidebar[open] clippy-correction-result');
+    await expect(result.getByRole('group')).toBeFocused();
+
+    await result.getByRole('button').click();
+    await expect(result).toBeHidden();
+    await expect(firstItem.getByRole('group')).toBeFocused();
+  });
 });

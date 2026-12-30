@@ -13,8 +13,8 @@ describe('paragraphShouldNotBeEntirelyItalic', () => {
 
     expect(violation).toEqual({
       corrections: [
-        { execute: expect.any(Function), label: 'Schuingedrukt verwijderen' },
-        { execute: expect.any(Function), label: 'Omzetten naar citaat' },
+        { execute: expect.any(Function), label: 'Schuingedrukt verwijderen', result: 'Schuingedrukt verwijderd' },
+        { execute: expect.any(Function), label: 'Omzetten naar citaat', result: 'Alinea omgezet naar citaat' },
       ],
       element: fragment.querySelector('p'),
       messages: getDocumentationComponentRuleById(paragraphShouldNotBeEntirelyItalic.documentationId),

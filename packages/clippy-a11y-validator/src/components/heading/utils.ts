@@ -36,6 +36,7 @@ export const changeHeadingLevelCorrections = (levels: number[]): ElementValidati
   levels.map((level) => ({
     execute: (heading) => () => changeTagName(heading, `h${level}`),
     label: { en: `Change to heading level ${level}`, nl: `Omzetten naar kopniveau ${level}` },
+    result: { en: `Heading changed to heading level ${level}`, nl: `Kop omgezet naar kopniveau ${level}` },
   }));
 
 export const containsEmphasis: ValidationCondition = (element) =>

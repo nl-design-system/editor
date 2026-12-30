@@ -51,10 +51,14 @@ type SharedValidationDefinition<S extends Selector> = {
  *
  * Like `messages`, a label can name payload values as `{key}` placeholders; they go in as plain
  * text. A label is an imperative verb phrase naming an action, not a sentence about the element.
+ *
+ * `result` is what a host announces once the fix is applied, such as "Heading changed to heading level 3".
+ * Leave it out for a fix that is not finished when `execute` returns, such as one that opens a dialog.
  */
 export type ElementValidationCorrection<E extends HTMLElement = HTMLElement> = {
   execute: (element: E, context: ValidationContext) => CorrectViolationFunction;
   label?: ByLocale<string>;
+  result?: ByLocale<string>;
 };
 
 export type ElementValidationCorrectionList<E extends HTMLElement = HTMLElement> = ElementValidationCorrection<E>[];
@@ -93,10 +97,11 @@ export type DocumentValidation = DocumentValidationDefinition<Selector, HTMLElem
 
 export type Validation = ElementValidation | DocumentValidation;
 
-/** The correction a violation carries, with its label already resolved for the active locale. */
+/** The correction a violation carries, with its label and result already resolved for the active locale. */
 export type ViolationCorrection = {
   execute: CorrectViolationFunction;
   label?: string;
+  result?: string;
 };
 
 export type ViolationCorrectionList = ViolationCorrection[];

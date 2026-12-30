@@ -16,6 +16,7 @@ export const tableMustHaveHeadings = defineValidation({
         for (const cell of firstRow.children) changeTagName(cell, 'th');
       },
       label: { en: 'Make first row a header row', nl: 'Eerste rij omzetten naar koprij' },
+      result: { en: 'First row made a header row', nl: 'Eerste rij omgezet naar koprij' },
     },
   ],
   documentationId: 'ce51022e-eff9-454c-97ec-9c19ff86c18b',

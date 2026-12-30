@@ -54,6 +54,18 @@ test.describe('Page review on the preview page', () => {
     await expect(items(page).locator('.clippy-validation-item-actions').getByRole('button')).toHaveCount(7);
   });
 
+  test('closing the drawer returns focus to the gutter button that opened it', async ({ page }) => {
+    const toggle = page.locator('main clippy-validations-gutter').getByRole('button').nth(1);
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await expect(drawer(page)).toBeVisible();
+
+    await drawer(page).getByRole('button', { name: 'Sluiten' }).click();
+
+    await expect(drawer(page)).toBeHidden();
+    await expect(toggle).toBeFocused();
+  });
+
   test('reopening the validations drawer includes content added to main after load', async ({ page }) => {
     await expect(issueCount(page)).toHaveText(/\b7\b/);
 

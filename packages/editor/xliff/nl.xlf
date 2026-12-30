@@ -550,6 +550,10 @@
         <source>(required)</source>
         <target>(verplicht)</target>
       </trans-unit>
+      <trans-unit id="sd644ab5009ef7d10">
+        <source>Close message</source>
+        <target>Melding sluiten</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

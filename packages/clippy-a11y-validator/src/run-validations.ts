@@ -1,10 +1,12 @@
 import type { Fragment } from './types/fragment.ts';
 import type { ByLocale } from './types/messages.ts';
 import type {
+  ElementValidationCorrection,
   Validation,
   ValidationContext,
   ValidationCorrections,
   Violation,
+  ViolationCorrection,
   ViolationPayload,
 } from './types/validation.ts';
 import type { LocaleOptions, ValidatorRunOptions, ValidatorConfig } from './types/validator.ts';
@@ -12,15 +14,19 @@ import { matchingElements, DocumentContext } from './document-context.ts';
 import { resolveLocalised, resolveMessages } from './messages.ts';
 import { replaceTextPlaceholders } from './utils/html.ts';
 
-/** A correction's label, resolved for the run's locale and filled in from the payload. Absent when the rule names none. */
-const localisedLabel = (
-  label: ByLocale<string> | undefined,
+/** A correction's texts, resolved for the run's locale and filled in from the payload. */
+const localisedTexts = (
+  { label, result }: Pick<ElementValidationCorrection, 'label' | 'result'>,
   { fallbackLocale, locale }: Required<LocaleOptions>,
   payload: ViolationPayload | undefined,
-) =>
-  label === undefined
-    ? {}
-    : { label: replaceTextPlaceholders(resolveLocalised(label, locale, fallbackLocale), payload) };
+): Pick<ViolationCorrection, 'label' | 'result'> => {
+  const resolve = (text: ByLocale<string>) =>
+    replaceTextPlaceholders(resolveLocalised(text, locale, fallbackLocale), payload);
+  return {
+    ...(label === undefined ? {} : { label: resolve(label) }),
+    ...(result === undefined ? {} : { result: resolve(result) }),
+  };
+};
 
 const correctionList = (
   corrections: ValidationCorrections | undefined,
@@ -46,9 +52,9 @@ const validateElement = (
     const elementPayload = payload?.(element);
     const context = documentContext.for(element);
     return {
-      corrections: correctionList(corrections, element, context)?.map(({ execute, label }) => ({
+      corrections: correctionList(corrections, element, context)?.map(({ execute, ...texts }) => ({
         execute: execute(element, context),
-        ...localisedLabel(label, locales, elementPayload),
+        ...localisedTexts(texts, locales, elementPayload),
       })),
       focus: focus?.(element),
       payload: elementPayload,
@@ -61,9 +67,9 @@ const validateElement = (
 
   const documentPayload = payload?.(element, context);
   return {
-    corrections: correctionList(corrections, element, context)?.map(({ execute, label }) => ({
+    corrections: correctionList(corrections, element, context)?.map(({ execute, ...texts }) => ({
       execute: execute(element, context),
-      ...localisedLabel(label, locales, documentPayload),
+      ...localisedTexts(texts, locales, documentPayload),
     })),
     focus: focus?.(element, context),
     payload: documentPayload,
