@@ -1,4 +1,5 @@
 import type { Editor } from '@tiptap/core';
+import switchStyles from '@amsterdam/design-system-css/dist/switch/switch.css?inline';
 import { localized, msg } from '@lit/localize';
 import buttonCss from '@nl-design-system-candidate/button-css/button.css?inline';
 import { ClippyModal } from '@nl-design-system-community/clippy-components/clippy-modal';
@@ -37,6 +38,7 @@ declare global {
 @safeCustomElement(tag)
 export class ToolbarImageUpload extends LitElement {
   static override readonly styles = [
+    unsafeCSS(switchStyles),
     imageDialogStyles,
     unsafeCSS(buttonCss),
     unsafeCSS(formFieldStyles),
@@ -55,6 +57,7 @@ export class ToolbarImageUpload extends LitElement {
 
   @state() private src = '';
   @state() private alt = '';
+  @state() private decorative = false;
   @state() private width = '';
   @state() private height = '';
   @state() private constrainProportions = true;
@@ -74,6 +77,7 @@ export class ToolbarImageUpload extends LitElement {
       const attrs = this.editor.getAttributes('image');
       this.src = attrs['src'] ?? '';
       this.alt = attrs['alt'] ?? '';
+      this.decorative = attrs['decorative'] ?? false;
       this.width = attrs['width'] ? String(attrs['width']) : '';
       this.height = attrs['height'] ? String(attrs['height']) : '';
       this.#extractAspectRatio(this.src);
@@ -131,6 +135,7 @@ export class ToolbarImageUpload extends LitElement {
   #resetFields() {
     this.src = '';
     this.alt = '';
+    this.decorative = false;
     this.width = '';
     this.height = '';
     this.#aspectRatio = null;
@@ -139,6 +144,7 @@ export class ToolbarImageUpload extends LitElement {
   #prefillFromFile(file: ImageUpload) {
     this.src = file.url;
     this.alt = file.alt ?? '';
+    this.decorative = file.decorative ?? false;
     this.width = '';
     this.height = '';
     this.#extractAspectRatio(file.url);
@@ -181,8 +187,10 @@ export class ToolbarImageUpload extends LitElement {
       return;
     }
 
-    const attrs: Record<string, string | null> = {
-      alt: this.alt || null,
+    const alt = this.decorative ? '' : this.alt || null;
+    const attrs: Record<string, boolean | string | null> = {
+      alt,
+      decorative: this.decorative,
       height: this.height || null,
       src,
       width: this.width || null,
@@ -203,7 +211,7 @@ export class ToolbarImageUpload extends LitElement {
         this.editor
           ?.chain()
           .focus()
-          .setImage({ alt: this.alt || undefined, src })
+          .insertContent({ attrs: { alt, decorative: this.decorative, src }, type: 'image' })
           .run();
       }
     } catch (error) {
@@ -322,24 +330,47 @@ export class ToolbarImageUpload extends LitElement {
               </div>
             </div>
 
-            <div class="utrecht-form-field utrecht-form-field--text">
-              <div class="utrecht-form-field__label">
-                <label class="utrecht-form-label" for="clippy-image-alt">${msg('Alt text:')}</label>
-              </div>
-              <div class="utrecht-form-field__input toolbar-image__alt-row">
+            <div class="utrecht-form-field toolbar-image__decorative-row">
+              <div class="ams-switch">
                 <input
-                  id="clippy-image-alt"
-                  type="text"
-                  .value=${this.alt}
-                  class="utrecht-textbox utrecht-textbox--html-input"
-                  @input=${(e: Event) => {
-                    this.alt = (e.target as HTMLInputElement).value;
+                  id="clippy-image-decorative"
+                  class="ams-switch__input"
+                  type="checkbox"
+                  role="switch"
+                  .checked=${this.decorative}
+                  @change=${(e: Event) => {
+                    this.decorative = (e.target as HTMLInputElement).checked;
                   }}
-                  placeholder=${msg('Describe the image for screen readers')}
                 />
-                <clippy-alt-text-wizard-button @click=${this.#openWizard}></clippy-alt-text-wizard-button>
+                <label class="ams-switch__label" for="clippy-image-decorative"></label>
               </div>
+              <label class="utrecht-form-label" for="clippy-image-decorative">${msg('Decorative image')}</label>
             </div>
+
+            ${
+              this.decorative
+                ? nothing
+                : html`
+                    <div class="utrecht-form-field utrecht-form-field--text">
+                      <div class="utrecht-form-field__label">
+                        <label class="utrecht-form-label" for="clippy-image-alt">${msg('Alt text:')}</label>
+                      </div>
+                      <div class="utrecht-form-field__input toolbar-image__alt-row">
+                        <input
+                          id="clippy-image-alt"
+                          type="text"
+                          .value=${this.alt}
+                          class="utrecht-textbox utrecht-textbox--html-input"
+                          @input=${(e: Event) => {
+                            this.alt = (e.target as HTMLInputElement).value;
+                          }}
+                          placeholder=${msg('Describe the image for screen readers')}
+                        />
+                        <clippy-alt-text-wizard-button @click=${this.#openWizard}></clippy-alt-text-wizard-button>
+                      </div>
+                    </div>
+                  `
+            }
 
             <fieldset class="toolbar-image__dimensions-fieldset">
               <legend class="toolbar-image__dimensions-legend utrecht-form-label">${msg('Dimensions')}</legend>

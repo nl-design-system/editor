@@ -1,3 +1,5 @@
+import type { ViewMutationRecord } from '@tiptap/pm/view';
+import { isDecorative } from '@nl-design-system-community/clippy-a11y-validator';
 import { ResizableNodeView } from '@tiptap/core';
 import Image from '@tiptap/extension-image';
 
@@ -38,6 +40,11 @@ export const ResizableImage = Image.extend({
           return style ? { style } : {};
         },
       },
+      decorative: {
+        default: false,
+        parseHTML: (image) => isDecorative(image as HTMLImageElement),
+        renderHTML: ({ decorative }) => (decorative ? { role: 'none' } : {}),
+      },
     };
   },
 
@@ -73,7 +80,25 @@ export const ResizableImage = Image.extend({
         return updated;
       };
 
-      return nodeView;
+      // ProseMirror does not read DOM changes inside a node view, so the correction that marks the image as decorative is stored here.
+      const storeDecorative = () => {
+        const position = props.getPos();
+        if (
+          position === undefined ||
+          nodeView.node.attrs['decorative'] ||
+          !isDecorative(nodeView.element as HTMLImageElement)
+        )
+          return;
+        const { state, view } = props.editor;
+        view.dispatch(state.tr.setNodeAttribute(position, 'alt', '').setNodeAttribute(position, 'decorative', true));
+      };
+
+      return Object.assign(nodeView, {
+        ignoreMutation: ({ target, type }: ViewMutationRecord) => {
+          if (type === 'attributes' && target === nodeView.element) queueMicrotask(storeDecorative);
+          return type !== 'selection';
+        },
+      });
     };
   },
 });

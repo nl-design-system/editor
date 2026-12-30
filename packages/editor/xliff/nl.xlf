@@ -550,6 +550,10 @@
         <source>(required)</source>
         <target>(verplicht)</target>
       </trans-unit>
+      <trans-unit id="s94d1fb4e977ef43e">
+        <source>Decorative image</source>
+        <target>Decoratieve afbeelding</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

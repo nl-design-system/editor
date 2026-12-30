@@ -318,6 +318,13 @@ describe('Allowed HTML in Clippy Editor', () => {
   });
 
   describe('Image (<img>)', () => {
+    it.each(['role="none"', 'aria-hidden="true"'])('keeps an image with %s decorative', async (attribute) => {
+      editor = await createTestEditor(`<img src="https://example.com/img.png" alt="" ${attribute}>`);
+      const html = editor.getHTML();
+      expect(html).toContain('role="none"');
+      expect(html).toContain('alt=""');
+    });
+
     it('renders with class "utrecht-image"', async () => {
       editor = await createTestEditor('<img src="https://example.com/img.png" alt="Example image">');
       const html = editor.getHTML();

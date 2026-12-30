@@ -76,6 +76,43 @@ describe('<clippy-toolbar-image>', () => {
     expect(html).not.toContain('alt=');
   });
 
+  const decorativeSwitch = () => page.getByRole('switch', { name: 'Decoratieve afbeelding' });
+  const toggleDecorative = () => user.click(page.getByText('Decoratieve afbeelding'));
+
+  it('inserts an image marked as decorative with role="none" and an empty alt text', async () => {
+    const toolbar = document.querySelector<ToolbarImageUpload>('clippy-toolbar-image')!;
+    const files: ImageUpload[] = [{ type: 'image/png', url: 'https://example.com/lijn.png' }];
+    globalThis.dispatchEvent(new CustomEvent(CustomEvents.OPEN_IMAGE_DIALOG, { detail: { files, position: 0 } }));
+    await vi.waitFor(() => expect(page.getByLabelText('Bron (verplicht)')).toHaveValue('https://example.com/lijn.png'));
+    await expect.element(decorativeSwitch()).not.toBeChecked();
+    await user.fill(page.getByLabelText('Alt-tekst:'), 'Een lijn');
+
+    await toggleDecorative();
+
+    await expect.element(page.getByLabelText('Alt-tekst:')).not.toBeInTheDocument();
+    await user.click(page.getByRole('button', { name: 'Afbeelding invoegen' }));
+    const html = toolbar.editor!.getHTML();
+    expect(html).toContain('role="none"');
+    expect(html).toContain('alt=""');
+  });
+
+  it('shows an existing decorative image as such, and removes the role when it is switched off', async () => {
+    const toolbar = document.querySelector<ToolbarImageUpload>('clippy-toolbar-image')!;
+    toolbar.editor!.commands.setContent('<img src="https://example.com/a.png" alt="" role="none">');
+    toolbar.editor!.commands.setNodeSelection(0);
+    await user.keyboard('{Escape}');
+    await user.click(page.getByRole('button', { name: 'Afbeelding', exact: true }));
+    await expect.element(decorativeSwitch()).toBeChecked();
+
+    await toggleDecorative();
+    await user.fill(page.getByLabelText('Alt-tekst:'), 'Een kat');
+    await user.click(page.getByRole('button', { name: 'Bijwerken' }));
+
+    const html = toolbar.editor!.getHTML();
+    expect(html).toContain('alt="Een kat"');
+    expect(html).not.toContain('role=');
+  });
+
   it('resizes an existing image when its dimensions are changed, and restores it on undo', async () => {
     const toolbar = document.querySelector<ToolbarImageUpload>('clippy-toolbar-image')!;
     toolbar
