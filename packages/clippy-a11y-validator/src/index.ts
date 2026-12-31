@@ -4,7 +4,7 @@ export { getAlternativeCorrections, getPrimaryCorrection } from './corrections.t
 export { coreValidationRules, coreValidations } from './components/index.ts';
 export type { CoreValidationRule } from './components/index.ts';
 export { hasTextContent } from './utils/content.ts';
-export { hasAltText } from './components/image/utils.ts';
+export { hasAltText, isDecorative } from './components/image/utils.ts';
 export { isEntirelyBold, resemblesListItem } from './components/paragraph/utils.ts';
 export { and, not, or } from './utils/combinators.ts';
 export { changeTagName, ownDescendants, textLines, trimmedText, unwrapElement, visibleTextNodes } from './utils/dom.ts';

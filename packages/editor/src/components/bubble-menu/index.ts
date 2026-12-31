@@ -105,7 +105,7 @@ export class ImageBubbleMenu extends LitElement {
   readonly #editImage = () => {
     const selection = (this.editor?.state.selection as NodeSelection) || null;
     if (!selection) return;
-    const { alt, src } = selection.node.attrs;
+    const { alt, decorative, src } = selection.node.attrs;
     globalThis.dispatchEvent(
       new CustomEvent(CustomEvents.OPEN_IMAGE_DIALOG, {
         bubbles: true,
@@ -114,6 +114,7 @@ export class ImageBubbleMenu extends LitElement {
           files: [
             {
               alt,
+              decorative,
               type: '',
               url: src,
             },

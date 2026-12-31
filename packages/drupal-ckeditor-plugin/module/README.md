@@ -16,14 +16,19 @@ drush pm:enable clippy
 
 The Extend page and `drush pm:list` show the installed version.
 
+A text format that limits the allowed HTML tags also has to allow `<img role="none">`; otherwise Drupal removes the role from the rendered page. The module adds it to every format with the image button when you install it. If the site keeps its configuration in code, export it afterwards.
+
 ## CKEditor plugins
 
-Two CKEditor 5 plugins are registered:
+Three CKEditor 5 plugins are registered:
 
-| Plugin id                | Configurable | Purpose                                                                                         |
-| ------------------------ | ------------ | ----------------------------------------------------------------------------------------------- |
-| `clippy_validation`      | no           | Accessibility feedback in the editor.                                                           |
-| `clippy_alt_text_wizard` | no           | An Alt-text wizard button in the image alt-text balloon. Only in formats with the image plugin. |
+| Plugin id                 | Configurable | Purpose                                                                                                                       |
+| ------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `clippy_validation`       | no           | Accessibility feedback in the editor.                                                                                         |
+| `clippy_alt_text_wizard`  | no           | An Alt-text wizard button in the image alt-text balloon. Only in formats with the image plugin.                               |
+| `clippy_decorative_image` | no           | Saves an image as `role="none"` when _Decorative image_ is on in the alt-text balloon. Only in formats with the image plugin. |
+
+Images from the Media Library have their own alt-text balloon, which does not save the role.
 
 ## Page review
 

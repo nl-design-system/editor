@@ -87,6 +87,7 @@
 's8bea2885ff2d1272': `Commando`,
 's8f4be9f086eb530f': `Ongedaan maken`,
 's94914694fc9dfbc7': `Link invoegen/bewerken`,
+'s94d1fb4e977ef43e': `Decoratieve afbeelding`,
 's9631312039bb9736': `Alternatieve tekst toevoegen`,
 's99f110d27e30b289': `Titel`,
 's9ac7f1d0c67c0118': `Afbeelding bewerken`,

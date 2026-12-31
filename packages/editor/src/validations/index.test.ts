@@ -161,6 +161,16 @@ describe('runValidation', () => {
     expect(dom.querySelector('img')).not.toBeNull();
   });
 
+  it('offers to mark an image as decorative after adding an alt text', () => {
+    const map = validate('<h1>Titel</h1><p><img src="lijn.png" alt=""></p>');
+    const result = [...map.values()].find(({ rule }) => rule === coreValidationRules.IMAGE_MUST_HAVE_ALT_TEXT);
+
+    expect(result?.corrections).toHaveLength(2);
+    expect(result?.corrections?.[1]?.label).toBe('Markeer als decoratief');
+    result?.corrections?.[1]?.execute();
+    expect(dom.querySelector('img')).toHaveAttribute('role', 'none');
+  });
+
   it('keeps the alternative corrections of the validator package after the primary one', () => {
     const map = validate('<h1>Titel</h1><p><em>Volledig schuingedrukt.</em></p>');
     const result = [...map.values()].find(

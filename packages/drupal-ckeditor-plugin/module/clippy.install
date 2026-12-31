@@ -2,14 +2,43 @@
 
 declare(strict_types=1);
 
+use Drupal\ckeditor5\HTMLRestrictions;
 use Drupal\clippy\PageReview;
+use Drupal\editor\Entity\Editor;
 
 /**
  * Implements hook_install().
  */
 function clippy_install(bool $is_syncing): void {
-  if (!$is_syncing && \Drupal::entityTypeManager()->getStorage('user_role')->load('content_editor')) {
+  if ($is_syncing) {
+    return;
+  }
+  if (\Drupal::entityTypeManager()->getStorage('user_role')->load('content_editor')) {
     user_role_grant_permissions('content_editor', [PageReview::PERMISSION]);
+  }
+  _clippy_allow_decorative_image_role();
+}
+
+/**
+ * Allows role="none" on images in text formats that limit the allowed HTML tags.
+ *
+ * Drupal only does this itself when the CKEditor 5 settings of a format change.
+ */
+function _clippy_allow_decorative_image_role(): void {
+  foreach (Editor::loadMultiple() as $editor) {
+    if ($editor->getEditor() !== 'ckeditor5' || !in_array('drupalInsertImage', $editor->getSettings()['toolbar']['items'], TRUE)) {
+      continue;
+    }
+    $format = $editor->getFilterFormat();
+    $filter = $format->filters('filter_html');
+    if (!$filter->status) {
+      continue;
+    }
+    $configuration = $filter->getConfiguration();
+    $configuration['settings']['allowed_html'] = HTMLRestrictions::fromFilterPluginInstance($filter)
+      ->merge(HTMLRestrictions::fromString('<img role="none">'))
+      ->toFilterHtmlAllowedTagsString();
+    $format->setFilterConfig('filter_html', $configuration)->save();
   }
 }
 

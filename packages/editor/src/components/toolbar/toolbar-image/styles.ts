@@ -38,6 +38,31 @@ export const imageDialogStyles = css`
     flex: 1;
   }
 
+  .toolbar-image__decorative-row {
+    --ams-switch-background-color: var(--basis-color-default-color-subtle);
+    --ams-switch-checked-background-color: var(--basis-color-action-1-inverse-bg-default);
+    --ams-switch-cursor: var(--basis-action-activate-cursor);
+    --ams-switch-inline-size: var(--basis-size-md);
+    --ams-switch-label-border-width: var(--basis-border-width-md);
+    --ams-switch-outline-offset: var(--basis-focus-outline-offset);
+    --ams-switch-thumb-background-color: var(--basis-color-default-bg-document);
+    --ams-switch-thumb-block-size: var(--basis-size-xs);
+    --ams-switch-thumb-hover-box-shadow: none;
+    --ams-switch-thumb-inline-size: var(--basis-size-xs);
+
+    align-items: center;
+    display: flex;
+    gap: var(--basis-space-inline-md);
+  }
+
+  .toolbar-image__decorative-row .ams-switch {
+    display: flex;
+  }
+
+  .toolbar-image__decorative-row .ams-switch__input:focus-visible + .ams-switch__label {
+    outline: var(--basis-focus-outline-color) var(--basis-focus-outline-style) var(--basis-focus-outline-width);
+  }
+
   .toolbar-image__dimensions-fieldset {
     border: var(--basis-border-width-sm) solid var(--basis-color-default-border-default);
     padding: var(--basis-space-block-md) var(--basis-space-inline-lg);

@@ -25,3 +25,17 @@ clippy_alt_text_wizard:
     conditions:
       plugins:
         - ckeditor5_image
+
+clippy_decorative_image:
+  ckeditor5:
+    plugins:
+      - clippyCkeditor.ClippyDecorativeImage
+  drupal:
+    label: "Decorative image"
+    library: "clippy/plugin"
+    elements:
+      - <img role="none">
+    toolbar_items: {}
+    conditions:
+      plugins:
+        - ckeditor5_image
