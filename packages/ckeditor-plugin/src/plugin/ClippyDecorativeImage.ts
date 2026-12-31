@@ -1,6 +1,7 @@
 import { ContextualBalloon, Plugin, SwitchButtonView, type ObservableChangeEvent, type View } from 'ckeditor5';
 import { adoptClippyStyles } from '../styles/';
 import { addFormRow, altInput, isAltTextForm, selectedImage, type AltTextFormView } from './altTextForm.ts';
+import { getDecorativeToggle } from './decorativeToggle.ts';
 
 const DECORATIVE = 'decorative';
 
@@ -38,7 +39,7 @@ export class ClippyDecorativeImage extends Plugin {
   /** Turns the switch on or off without saving. */
   setDraft(form: AltTextFormView, decorative: boolean): void {
     const toggle = this._toggle!;
-    // the balloon is not visible yet, so nothing in it can get focus
+    // wait until the balloon is visible, for the focus, and until a CMS has set its own toggle
     queueMicrotask(() => {
       toggle.isOn = decorative;
       (decorative ? toggle : altInput(form)!).focus();
@@ -82,7 +83,7 @@ export class ClippyDecorativeImage extends Plugin {
     if (this._toggle) {
       return;
     }
-    this._toggle = this._addToggle(form);
+    this._toggle = getDecorativeToggle(form) ?? this._addToggle(form);
 
     // the form changes size, so the balloon has to be repositioned
     this.listenTo(this._toggle, 'change:isOn', () => this.editor.ui.update());
