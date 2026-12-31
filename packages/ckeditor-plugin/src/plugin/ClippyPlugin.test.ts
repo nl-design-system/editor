@@ -12,6 +12,7 @@ import {
 } from 'ckeditor5';
 import { afterEach, describe, expect, it } from 'vitest';
 import { page } from 'vitest/browser';
+import { runValidations } from '../utils/correction.ts';
 import { ClippyPlugin } from './ClippyPlugin.ts';
 
 let editor: Editor | undefined;
@@ -124,6 +125,26 @@ describe('ClippyPlugin', () => {
     expect(violation.corrections?.[0]?.label).toBe('Alternatieve tekst toevoegen');
     expect(instance.model.document.selection.getSelectedElement()?.name).toBe('imageBlock');
     await expect.element(document.querySelector<HTMLElement>('.ck-text-alternative-form')).toBeVisible();
+  });
+
+  it('marks the image as decorative for the second correction of a missing alt text, as an undoable step', async () => {
+    const image = '<figure class="image"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></figure>';
+    const instance = await createEditor(image, [Image, ImageTextAlternative]);
+    const plugin = instance.plugins.get(ClippyPlugin) as unknown as {
+      _patchCorrectionsForCKEditor: (map: ViolationsMap) => ViolationsMap;
+      _violationsMap: ViolationsMap;
+    };
+    const violations = runValidations(instance.ui.getEditableElement()!);
+    plugin._violationsMap = violations;
+    plugin._patchCorrectionsForCKEditor(violations);
+    const violation = [...violations.values()].find(({ rule }) => rule === 'IMAGE_MUST_HAVE_ALT_TEXT');
+
+    violation?.corrections?.[1]?.execute();
+
+    expect(instance.getData()).toContain('role="none"');
+    expect(instance.getData()).toContain('alt=""');
+    instance.execute('undo');
+    expect(instance.getData()).toBe(image);
   });
 
   it('routes every alternative correction through the model, keeping its label', async () => {

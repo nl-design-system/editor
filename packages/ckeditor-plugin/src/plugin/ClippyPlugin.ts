@@ -27,10 +27,15 @@ import {
 import { adoptClippyStyles } from '../styles/';
 import { findMatchingCorrection, findOccurrenceIndex, runValidations } from '../utils/correction.ts';
 import { getAltTextButton } from './altTextButton.ts';
+import { ClippyDecorativeImage } from './ClippyDecorativeImage.ts';
 
 export class ClippyPlugin extends Plugin {
   static get pluginName() {
     return 'ClippyPlugin' as const;
+  }
+
+  static get requires() {
+    return [ClippyDecorativeImage] as const;
   }
 
   private _editableEl: HTMLElement | null = null;
@@ -165,9 +170,11 @@ export class ClippyPlugin extends Plugin {
       }
 
       if (rule === coreValidationRules.IMAGE_MUST_HAVE_ALT_TEXT) {
-        violation.corrections = corrections.map((correction) => ({
+        // CKEditor does not have the image dialog of Clippy, so a correction without an edit opens the alt text form
+        const openAltTextForm = () => this._openAltTextForm(element);
+        violation.corrections = corrections.map((correction, correctionIndex) => ({
           ...correction,
-          execute: () => this._openAltTextForm(element),
+          execute: this._modelCorrectionFactory(openAltTextForm, rule, range, correctionIndex),
         }));
         continue;
       }

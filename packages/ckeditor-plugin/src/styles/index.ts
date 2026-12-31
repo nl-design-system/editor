@@ -14,6 +14,12 @@ const CLIPPY_STYLES = css`
   clippy-accessibility-notifications:last-child {
     margin-inline-start: auto !important;
   }
+
+  /* A decorative image has no alt text to write */
+  .ck-text-alternative-form:has(.ck-switchbutton.ck-on) .ck-labeled-field-view,
+  .ck-text-alternative-form:has(.ck-switchbutton.ck-on) .clippy-alt-text-wizard-row {
+    display: none !important;
+  }
 `;
 
 const sheet = new CSSStyleSheet();
