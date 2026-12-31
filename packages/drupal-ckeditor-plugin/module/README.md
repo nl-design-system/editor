@@ -16,6 +16,8 @@ drush pm:enable clippy
 
 The Extend page and `drush pm:list` show the installed version.
 
+A text format that limits the allowed HTML tags also has to allow `<img role="none">`; otherwise Drupal removes the role from the rendered page. The module adds it to every format with the image button when you install it. If the site keeps its configuration in code, export it afterwards.
+
 ## CKEditor plugins
 
 Three CKEditor 5 plugins are registered:
