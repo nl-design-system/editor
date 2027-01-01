@@ -46,7 +46,7 @@
     "@utrecht/design-tokens": "8.2.0"
   },
   "devDependencies": {
-    "@fontsource/fira-sans": "5.3.0",
+    "@fontsource/fira-sans": "6.0.2",
     "@fontsource/source-sans-pro": "5.3.0",
     "@lit/react": "1.0.8",
     "@nl-design-system-community/ma-design-tokens": "9.1.0",
