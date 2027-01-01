@@ -197,7 +197,7 @@
     "hono": "4.13.23",
     "postcss-lit": "1.4.2",
     "query-selector-shadow-dom": "1.0.1",
-    "typescript": "6.0.3",
+    "typescript": "7.1.2",
     "vite": "8.4.1",
     "vite-plugin-dts": "5.1.2",
     "vitest": "5.1.2"
