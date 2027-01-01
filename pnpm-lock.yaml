@@ -364,8 +364,8 @@ importers:
         specifier: 5.3.0
         version: 5.3.0
       '@fontsource/source-sans-pro':
-        specifier: 5.3.0
-        version: 5.3.0
+        specifier: 6.0.3
+        version: 6.0.3
       '@lit/localize-tools':
         specifier: 0.8.2
         version: 0.8.2
@@ -634,8 +634,8 @@ importers:
         specifier: 5.3.0
         version: 5.3.0
       '@fontsource/source-sans-pro':
-        specifier: 5.3.0
-        version: 5.3.0
+        specifier: 6.0.3
+        version: 6.0.3
       '@hono/node-server':
         specifier: 2.1.11
         version: 2.1.11(hono@4.13.23)
@@ -727,8 +727,8 @@ importers:
         specifier: 5.3.0
         version: 5.3.0
       '@fontsource/source-sans-pro':
-        specifier: 5.3.0
-        version: 5.3.0
+        specifier: 6.0.3
+        version: 6.0.3
       '@nl-design-system-candidate/button-css':
         specifier: 2.0.0
         version: 2.0.0
@@ -834,8 +834,8 @@ importers:
         specifier: 5.3.0
         version: 5.3.0
       '@fontsource/source-sans-pro':
-        specifier: 5.3.0
-        version: 5.3.0
+        specifier: 6.0.3
+        version: 6.0.3
       '@lit/react':
         specifier: 1.0.8
         version: 1.0.8(@types/react@19.3.3)
@@ -1839,8 +1839,9 @@ packages:
   '@fontsource/fira-sans@5.3.0':
     resolution: {integrity: sha512-z1SKSG7eRhm3srlb7rQ3j77QP4TP7OFxCZ4wUWhCdt+3hOF9K0AyvybpAsz6+JWNcCVV7AqC7dbOT3e67P2r5A==}
 
-  '@fontsource/source-sans-pro@5.3.0':
-    resolution: {integrity: sha512-nd96qXI4stbyRPNEygS2cNhMkAc1kkW9+ORmIOK0oelPTyiitRPk/+9+HUuUYuEjwRRkK/+Gat2J9/NMJest/A==}
+  '@fontsource/source-sans-pro@6.0.3':
+    resolution: {integrity: sha512-f71LSSswNEl46Jkob3hnPmr6qQXSSa40QjN0Q6/3Wf7DgsI+cngWqYXH64C5h9zp+WOQ3xdPQoUS6hXAnTBVcQ==}
+    deprecated: This family will no longer receive updates. Use @fontsource-variable/source-sans-3 instead. https://fontsource.org/fonts/source-sans-pro
 
   '@gemeente-denhaag/descriptionlist@4.1.2':
     resolution: {integrity: sha512-O5FTWu6LLqTPYqIRhdu62k3jGFgIlB5UkHGNElzH4FDuPwBOAHtfM8HJumh148SD6y/LSrtNuKVxyGBj5rFsbg==}
@@ -10051,7 +10052,7 @@ snapshots:
 
   '@fontsource/fira-sans@5.3.0': {}
 
-  '@fontsource/source-sans-pro@5.3.0': {}
+  '@fontsource/source-sans-pro@6.0.3': {}
 
   '@gemeente-denhaag/descriptionlist@4.1.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -14235,7 +14236,7 @@ snapshots:
 
   date-fns@2.30.0:
     dependencies:
-      '@babel/runtime': 7.29.2
+      '@babel/runtime': 7.29.7
 
   dayjs@1.11.23: {}
 
