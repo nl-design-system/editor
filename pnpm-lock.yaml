@@ -309,7 +309,7 @@ importers:
         version: 1.9.0
       '@nl-design-system-unstable/documentation':
         specifier: 2.2.1
-        version: 2.2.1(@babel/runtime@7.29.7)(@types/react@19.3.3)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(date-fns@2.30.0)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(yaml@2.9.1))(vitest@5.1.2)
+        version: 2.2.1(@babel/runtime@7.29.7)(@types/react@19.3.4)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(date-fns@2.30.0)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(yaml@2.9.1))(vitest@5.1.2)
       diff:
         specifier: 9.0.0
         version: 9.0.0
@@ -716,7 +716,7 @@ importers:
         version: 8.1.6(astro@7.4.14(@types/node@26.6.11)(yaml@2.9.1))
       '@astrojs/react':
         specifier: 7.1.9
-        version: 7.1.9(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.1(@types/node@26.6.11)(yaml@2.9.1))
+        version: 7.1.9(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.1(@types/node@26.6.11)(yaml@2.9.1))
       '@astrojs/sitemap':
         specifier: 3.7.7
         version: 3.7.7
@@ -769,11 +769,11 @@ importers:
         specifier: 3.55.0
         version: 3.55.0
       '@types/react':
-        specifier: 19.3.3
-        version: 19.3.3
+        specifier: 19.3.4
+        version: 19.3.4
       '@types/react-dom':
         specifier: 19.3.0
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.4)
       '@utrecht/component-library-css':
         specifier: 9.0.17
         version: 9.0.17(@babel/runtime@7.29.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -838,7 +838,7 @@ importers:
         version: 5.3.0
       '@lit/react':
         specifier: 1.0.8
-        version: 1.0.8(@types/react@19.3.3)
+        version: 1.0.8(@types/react@19.3.4)
       '@nl-design-system-community/ma-design-tokens':
         specifier: 9.1.0
         version: 9.1.0
@@ -849,11 +849,11 @@ importers:
         specifier: 26.6.11
         version: 26.6.11
       '@types/react':
-        specifier: 19.3.3
-        version: 19.3.3
+        specifier: 19.3.4
+        version: 19.3.4
       '@types/react-dom':
         specifier: 19.3.0
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.4)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -3337,8 +3337,8 @@ packages:
     peerDependencies:
       '@types/react': ^19.3.0
 
-  '@types/react@19.3.3':
-    resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
+  '@types/react@19.3.4':
+    resolution: {integrity: sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==}
 
   '@types/sax@1.2.7':
     resolution: {integrity: sha512-rO73L89PJxeYM3s3pPPjiPgVVcymqU490g0YO5n5By0k2Erzj6tay/4lr1CHAAU4JyOWd1rpQ8bCf6cZfHU96A==}
@@ -8857,12 +8857,12 @@ snapshots:
     dependencies:
       prismjs: 1.30.0
 
-  '@astrojs/react-renderer@0.1.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.1(@types/node@26.6.11)(yaml@2.9.1))':
+  '@astrojs/react-renderer@0.1.4(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.1(@types/node@26.6.11)(yaml@2.9.1))':
     dependencies:
       '@astrojs/internal-helpers': 0.13.3
       '@astrojs/runtime': 0.1.3
-      '@types/react': 19.3.3
-      '@types/react-dom': 19.3.0(@types/react@19.3.3)
+      '@types/react': 19.3.4
+      '@types/react-dom': 19.3.0(@types/react@19.3.4)
       '@vitejs/plugin-react': 6.3.1(vite@8.4.1(@types/node@26.6.11)(yaml@2.9.1))
       entities: 9.0.0
       react: 19.3.1
@@ -8874,12 +8874,12 @@ snapshots:
       - oxc-transform-react
       - vite
 
-  '@astrojs/react@7.1.9(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.1(@types/node@26.6.11)(yaml@2.9.1))':
+  '@astrojs/react@7.1.9(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.1(@types/node@26.6.11)(yaml@2.9.1))':
     dependencies:
       '@astrojs/internal-helpers': 0.13.2
-      '@astrojs/react-renderer': 0.1.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.1(@types/node@26.6.11)(yaml@2.9.1))
-      '@types/react': 19.3.3
-      '@types/react-dom': 19.3.0(@types/react@19.3.3)
+      '@astrojs/react-renderer': 0.1.4(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.1(@types/node@26.6.11)(yaml@2.9.1))
+      '@types/react': 19.3.4
+      '@types/react-dom': 19.3.0(@types/react@19.3.4)
       '@vitejs/plugin-react': 6.3.1(vite@8.4.1(@types/node@26.6.11)(yaml@2.9.1))
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -10476,9 +10476,9 @@ snapshots:
     dependencies:
       lit: 3.3.3
 
-  '@lit/react@1.0.8(@types/react@19.3.3)':
+  '@lit/react@1.0.8(@types/react@19.3.4)':
     dependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
   '@lit/reactive-element@2.1.2':
     dependencies:
@@ -10764,7 +10764,7 @@ snapshots:
       es-toolkit: 1.53.2
       zod: 4.6.7
 
-  '@nl-design-system-community/documentation-components@2.0.0(@babel/runtime@7.29.7)(@types/react@19.3.3)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(date-fns@2.30.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(yaml@2.9.1))(vitest@5.1.2)':
+  '@nl-design-system-community/documentation-components@2.0.0(@babel/runtime@7.29.7)(@types/react@19.3.4)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(date-fns@2.30.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(yaml@2.9.1))(vitest@5.1.2)':
     dependencies:
       '@amsterdam/design-system-css': 4.4.0
       '@amsterdam/design-system-react': 4.4.0(@amsterdam/design-system-css@4.4.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -10858,7 +10858,7 @@ snapshots:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
       react-hook-form: 7.71.1(react@18.3.1)
-      react-markdown: 10.1.0(@types/react@19.3.3)(react@18.3.1)(supports-color@7.2.0)
+      react-markdown: 10.1.0(@types/react@19.3.4)(react@18.3.1)(supports-color@7.2.0)
       unist-util-visit: 5.1.0
     transitivePeerDependencies:
       - '@amsterdam/design-system-assets'
@@ -10939,7 +10939,7 @@ snapshots:
 
   '@nl-design-system-unstable/basis-design-tokens@3.1.1': {}
 
-  '@nl-design-system-unstable/documentation@2.2.1(@babel/runtime@7.29.7)(@types/react@19.3.3)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(date-fns@2.30.0)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(yaml@2.9.1))(vitest@5.1.2)':
+  '@nl-design-system-unstable/documentation@2.2.1(@babel/runtime@7.29.7)(@types/react@19.3.4)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(date-fns@2.30.0)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(yaml@2.9.1))(vitest@5.1.2)':
     dependencies:
       '@nl-design-system-candidate/button-docs': 1.0.2
       '@nl-design-system-candidate/button-tokens': 1.0.0
@@ -10966,7 +10966,7 @@ snapshots:
       '@nl-design-system-candidate/paragraph-tokens': 1.1.3
       '@nl-design-system-candidate/skip-link-docs': 1.2.1
       '@nl-design-system-candidate/skip-link-tokens': 1.0.4
-      '@nl-design-system-community/documentation-components': 2.0.0(@babel/runtime@7.29.7)(@types/react@19.3.3)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(date-fns@2.30.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(yaml@2.9.1))(vitest@5.1.2)
+      '@nl-design-system-community/documentation-components': 2.0.0(@babel/runtime@7.29.7)(@types/react@19.3.4)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(date-fns@2.30.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(yaml@2.9.1))(vitest@5.1.2)
       '@nl-design-system-unstable/basis-design-tokens': 3.1.1
       '@nl-design-system/component-progress': 1.1.21
       clsx: 2.1.1
@@ -11702,11 +11702,11 @@ snapshots:
 
   '@types/query-selector-shadow-dom@1.0.4': {}
 
-  '@types/react-dom@19.3.0(@types/react@19.3.3)':
+  '@types/react-dom@19.3.0(@types/react@19.3.4)':
     dependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
-  '@types/react@19.3.3':
+  '@types/react@19.3.4':
     dependencies:
       csstype: 3.2.3
 
@@ -14235,7 +14235,7 @@ snapshots:
 
   date-fns@2.30.0:
     dependencies:
-      '@babel/runtime': 7.29.2
+      '@babel/runtime': 7.29.7
 
   dayjs@1.11.23: {}
 
@@ -16952,11 +16952,11 @@ snapshots:
 
   react-is@17.0.2: {}
 
-  react-markdown@10.1.0(@types/react@19.3.3)(react@18.3.1)(supports-color@7.2.0):
+  react-markdown@10.1.0(@types/react@19.3.4)(react@18.3.1)(supports-color@7.2.0):
     dependencies:
       '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
       devlop: 1.1.0
       hast-util-to-jsx-runtime: 2.3.7(supports-color@7.2.0)
       html-url-attributes: 3.0.1
