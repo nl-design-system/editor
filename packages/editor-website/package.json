@@ -37,7 +37,7 @@
     "@nl-design-system-community/drupal-ckeditor-plugin": "workspace:*",
     "@nl-design-system-community/editor": "workspace:*",
     "@nl-design-system-community/editor-react": "workspace:*",
-    "@nl-design-system-community/ma-design-tokens": "9.1.0",
+    "@nl-design-system-community/ma-design-tokens": "11.1.0",
     "@nl-design-system-community/typo3-ckeditor-plugin": "workspace:*",
     "@tabler/icons": "3.55.0",
     "@types/react": "19.3.3",
