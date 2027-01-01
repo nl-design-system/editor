@@ -42,7 +42,7 @@
   "dependencies": {
     "@clack/prompts": "1.9.0",
     "@nl-design-system-unstable/documentation": "2.2.1",
-    "diff": "9.0.0",
+    "diff": "10.0.1",
     "happy-dom": "21.0.4"
   },
   "devDependencies": {
