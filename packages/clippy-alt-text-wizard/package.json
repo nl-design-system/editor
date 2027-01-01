@@ -43,7 +43,7 @@
   },
   "dependencies": {
     "@lit/localize": "0.12.2",
-    "@nl-design-system-community/clippy-components": "3.16.0",
+    "@nl-design-system-community/clippy-components": "3.16.1",
     "lit": "3.3.3",
     "xstate": "5.33.5"
   },
@@ -60,8 +60,8 @@
     "@nl-design-system-candidate/paragraph-css": "3.0.0",
     "@nl-design-system-community/ma-design-tokens": "9.1.0",
     "@nl-design-system/tsconfig": "1.0.5",
-    "@tabler/icons": "3.55.0",
-    "@types/node": "26.6.11",
+    "@tabler/icons": "3.65.0",
+    "@types/node": "26.6.12",
     "@utrecht/design-tokens": "8.2.0",
     "@utrecht/form-field-css": "3.0.1",
     "@utrecht/form-field-description-css": "3.0.1",

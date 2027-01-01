@@ -40,16 +40,16 @@
     "test": "vitest --run"
   },
   "dependencies": {
-    "@clack/prompts": "1.9.0",
+    "@clack/prompts": "1.9.1",
     "@nl-design-system-unstable/documentation": "2.2.1",
     "diff": "9.0.0",
     "happy-dom": "21.0.4"
   },
   "devDependencies": {
     "@nl-design-system/tsconfig": "1.0.5",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@vitest/browser-playwright": "5.1.2",
-    "playwright": "1.65.2",
+    "playwright": "1.66.1",
     "typescript": "6.0.3",
     "vite": "8.4.1",
     "vite-plugin-dts": "5.1.2",
