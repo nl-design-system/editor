@@ -194,7 +194,7 @@
     "@vitest/browser-playwright": "5.1.2",
     "@vitest/coverage-v8": "5.1.2",
     "cross-env": "10.1.0",
-    "hono": "4.13.23",
+    "hono": "5.0.7",
     "postcss-lit": "1.4.2",
     "query-selector-shadow-dom": "1.0.1",
     "typescript": "6.0.3",
