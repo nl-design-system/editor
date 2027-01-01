@@ -44,7 +44,7 @@
     "@types/react-dom": "19.3.0",
     "@utrecht/component-library-css": "9.0.17",
     "@utrecht/design-tokens": "8.2.0",
-    "astro": "7.4.14",
+    "astro": "7.5.7",
     "ckeditor5": "49.2.0",
     "mermaid": "12.4.1",
     "react": "19.3.1",
